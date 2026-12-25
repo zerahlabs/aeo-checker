@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case studies: what AI-search audits find in practice — AEO Checker</title>
+<meta name="description" content="Real scans of github.com, PyPI and GitHub's pricing page, a controlled before/after fixture where the score moves from 41.9 to 92.3, and the literature's own natural experiments treated as case studies.">
+<meta name="author" content="Zerah Labs">
+<link rel="canonical" href="https://aeo-checker.workers.dev/case-study">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Case studies: four pages, one controlled test, five natural experiments">
+<meta property="og:description" content="What the audit finds on large, well-built sites — and what one honest before/after looks like.">
+<meta property="og:site_name" content="AEO Checker">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/favicon.svg">
+<link rel="stylesheet" href="/assets/app.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Case studies: four pages, one controlled test, and five natural experiments",
+      "datePublished": "2026-12-22",
+      "dateModified": "2026-12-25",
+      "author": { "@type": "Organization", "name": "Zerah Labs" },
+      "publisher": { "@type": "Organization", "name": "Zerah Labs" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why do big, well-built sites only score in the 70s?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Because the AEO and GEO pillars measure answer extractability, which marketing and product templates rarely optimise for: no byline, no question headings, no quotable passage, no visible update date. GitHub's homepage scores 73.2 with 1,106 words of copy and zero passages that survive being lifted out." }
+        },
+        {
+          "@type": "Question",
+          "name": "How much can fixing a page move the score?",
+          "acceptedAnswer": { "@type": "Answer", "text": "In the controlled fixture pair, rewriting a single page moved the total from 41.9 to 92.3 — a 50.4-point swing — with the SEO pillar moving from 39.7 to 92.8 and GEO from 27.9 to 85.2. The page is the only variable." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="brand-mark">A</span><b>AEO</b><span>Checker</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/">Audit</a>
+      <a href="/research">Research</a>
+      <a href="/case-study" aria-current="page">Case study</a>
+      <a href="/engines">Engines</a>
+      <a href="/methodology">Method</a>
+      <a class="nav-cta" href="https://github.com/zerahlabs/aeo-checker">Source</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Case study · scans run 25 December 2026</p>
+      <h1>Four real pages, one controlled test, five natural experiments.</h1>
+      <p class="lede">
+        An audit is only worth reading if it changes something. So this page does two things. It scans three
+        large, professionally built pages and reports exactly what the tool found — including the results that
+        are unflattering to a simplistic model of AI search. Then it runs one controlled before/after on a
+        single page, where the page is the only variable.
+      </p>
+      <div class="pill-row">
+        <span class="chip">3 live scans, full reports in the repo</span>
+        <span class="chip">1 controlled A/B: 41.9 → 92.3</span>
+        <span class="chip">reproducible with one command</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap with-toc">
+    <aside class="toc" aria-label="Contents">
+      <p class="tiny mono faint" style="text-transform:uppercase;letter-spacing:.12em;margin:2.4rem 0 .6rem">Contents</p>
+      <ol>
+        <li><a href="#method">Method</a></li>
+        <li><a href="#github">GitHub homepage</a></li>
+        <li><a href="#pypi">PyPI project page</a></li>
+        <li><a href="#pricing">GitHub pricing</a></li>
+        <li><a href="#pattern">The pattern across all three</a></li>
+        <li><a href="#ab">The controlled A/B</a></li>
+        <li><a href="#engines">Five engine scores</a></li>
+        <li><a href="#natural">Five natural experiments</a></li>
+        <li><a href="#limits">What this does not prove</a></li>
+      </ol>
+    </aside>
+
+    <article class="prose">
+      <h2 id="method">1. Method, and why these pages</h2>
+      <p>
+        Each page was fetched once, as a generic crawler user agent, on 25 December 2026, with no JavaScript
+        execution. The tool then read <code>robots.txt</code>, <code>llms.txt</code> and the sitemap, and scored
+        51 checks across four pillars. Full JSON reports are committed in
+        <code>research/scans/</code> so the numbers can be checked line by line, and
+        <code>node research/run-case-study.mjs</code> regenerates them.
+      </p>
+      <p>
+        The three pages were chosen because nobody can accuse them of being badly made. GitHub and PyPI are
+        fast, HTTPS-only, fully crawlable, heavily linked, and maintained by teams who care about the web. If a
+        page like that scores in the seventies, the gap is not competence — it is that
+        <strong>answer extractability was never a design requirement</strong> for a product page in 2019.
+      </p>
+      <div class="note">
+        <b>One scan is a snapshot, not a trend.</b> Each report carries its own limitations section. The most
+        important one: a 2026 study found only 14–29% of citations survived ten weeks, because engines reissue
+        their searches constantly. Re-scan; do not trust a single reading.
+      </div>
+
+      <h2 id="github">2. github.com — 73.2 / 100 (C), homepage</h2>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Pillar</th><th>Score</th><th>Weight</th><th>What the scan measured</th></tr></thead>
+          <tbody>
+            <tr><td>Crawl access</td><td class="num">100</td><td class="num">20%</td><td>robots.txt allows Googlebot, Bingbot, OAI-SearchBot, Claude-SearchBot and PerplexityBot. Only Bytespider is blocked.</td></tr>
+            <tr><td>SEO foundation</td><td class="num">74.1</td><td class="num">30%</td><td>1,106 words, 29 headings (1 H1, 13 H2), 133 list items. No JSON-LD at all, so no Article, Organization or Person entity.</td></tr>
+            <tr><td>AEO — answer readiness</td><td class="num">46.7</td><td class="num">22%</td><td>One question-shaped heading. No summary block. The page opens with a product slogan, not an answer.</td></tr>
+            <tr><td>GEO — generative visibility</td><td class="num">74.0</td><td class="num">28%</td><td>27 outbound links but zero to a primary or institutional source; five quoted spans; no visible publish or update date.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        The most interesting single number is not the score. It is
+        <strong>zero citation-ready passages</strong> — passages of 30–95 words that are self-contained, name
+        their subject and carry a fact. A homepage has almost no such passages by construction: every bullet is
+        a fragment, every sentence points at a feature page. That is a perfectly good homepage. It is also a
+        page that a generative engine can describe but cannot usefully quote.
+      </p>
+      <p>
+        The second interesting number is <strong>54 numeric expressions in 1,106 words</strong>, which the tool
+        reports and then ignores, because most of them are version numbers, prices with no context, and list
+        counts. This is a real weakness in automated GEO scoring and it is written down here rather than hidden:
+        a number is not a statistic unless it carries a unit, a date and a source. The statistics check rewards
+        density; the citations check is what stops density alone from earning a good GEO score.
+      </p>
+
+      <h2 id="pypi">3. PyPI — <code>/project/requests/</code> — 73.6 / 100 (C)</h2>
+      <p>
+        PyPI's package page is the opposite failure mode: enormous, genuinely useful, and almost entirely
+        unquotable. The scan found 3,066 words, <strong>223 headings</strong> (2 H1s, 33 H2s, 171 H3s), 4 tables,
+        44 citations to primary sources, and <strong>one</strong> citation-ready passage.
+      </p>
+      <div class="callout-grid">
+        <div class="callout"><div class="k">AEO 62.3</div><h4>Zero question headings</h4><p>A page about installing and using a library has no section phrased as the question a person types: “how do I install requests?”</p></div>
+        <div class="callout"><div class="k">GEO 66.4</div><h4>No author, no entity</h4><p>No byline, no Organization or SoftwareApplication markup, no <code>sameAs</code>. The page has no stated author for an engine to weigh.</p></div>
+        <div class="callout"><div class="k">225 days</div><h4>Freshest date</h4><p>The newest machine-readable date was a release timestamp 225 days old, with no <code>dateModified</code> on the page itself.</p></div>
+      </div>
+      <p>
+        171 H3 headings are mostly API method names inside a README. This is the “structure is not
+        comprehension” case: heading count is maximal, and the audit still marks answer-readiness as weak,
+        because none of those headings correspond to a question, and the prose around them depends on the
+        section above. It is also the case where the industry studies genuinely disagree — SISTRIX-style
+        matched pairs would reward 223 headings, while the University of Toronto work found heading count flat
+        once retrieval rank is held constant. The tool splits the difference: heading structure earns SEO points,
+        question-shaped headings earn AEO points.
+      </p>
+
+      <h2 id="pricing">4. GitHub pricing — 73.5 / 100 (C)</h2>
+      <p>
+        A pricing page is the highest-intent page most companies own, and it is the page generative engines get
+        asked about most often (“how much does X cost?”). The scan found
+        <strong>no <code>&lt;table&gt;</code> element</strong> — the pricing grid is built from divs — plus 155 list
+        items, zero quotations, zero question headings, and no structured data. Its SEO pillar is the strongest
+        of the three pages (82.1) and its GEO pillar the weakest (60.2).
+      </p>
+      <blockquote>
+        “If the page compares two or more things, put the comparison in a table with a header row.”
+        <cite>From the audit’s own fix text — matched-pair data puts a header-row table at about 1.5× citation odds</cite>
+      </blockquote>
+      <p>
+        Whether GitHub should care is a business question, not a technical one, and it is worth naming: GitHub’s
+        brand is so strong that it is cited on model knowledge alone, without retrieval. That is exactly why
+        a scan of a famous domain is a poor test of GEO. For a company nobody has heard of, the retrieval path is
+        the only path, and the pricing table is the difference between being quoted and being guessed at.
+      </p>
+
+      <h2 id="pattern">5. The pattern across all three</h2>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>Signal</th><th>github.com</th><th>pypi.org/project/requests</th><th>github.com/pricing</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Crawl access</td><td class="num">100</td><td class="num">100</td><td class="num">100</td></tr>
+            <tr><td>JSON-LD types</td><td class="num">none</td><td class="num">none</td><td class="num">none</td></tr>
+            <tr><td>Question headings</td><td class="num">1</td><td class="num">0</td><td class="num">0</td></tr>
+            <tr><td>Quotation-ready passages</td><td class="num">0</td><td class="num">1</td><td class="num">3</td></tr>
+            <tr><td>Visible update date</td><td class="num">none</td><td class="num">225 days old</td><td class="num">none</td></tr>
+            <tr><td>Named author</td><td class="num">none</td><td class="num">none</td><td class="num">none</td></tr>
+            <tr><td>Total</td><td class="num">73.2</td><td class="num">73.6</td><td class="num">73.5</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Three well-made pages, three scores within three points of each other, and the same four gaps every
+        time. <strong>Crawl access was never the problem.</strong> Every one of these sites is fully open to the
+        AI retrieval crawlers. The gap is downstream: no entity markup, no author, no visible date, no
+        question-shaped answers, and very few passages that survive being lifted out of context.
+      </p>
+      <p>
+        That ordering matters for anyone deciding what to do first. The instinct is to check robots.txt and then
+        buy an “AI visibility” dashboard. The data says the crawler is fine and the sentences are the problem.
+      </p>
+
+      <h2 id="ab">6. The controlled A/B: one page, rewritten, 41.9 → 92.3</h2>
+      <p>
+        Scanning famous sites cannot show what a fix is worth. So the repository contains two versions of the
+        same page — a fictional heat-pump installer — served from a local server with identical
+        <code>robots.txt</code>, <code>llms.txt</code> and sitemap. The only variable is the HTML of the page.
+      </p>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead><tr><th></th><th>Before</th><th>After</th><th>What changed</th></tr></thead>
+          <tbody>
+            <tr><td>Crawl access</td><td class="num">84.2</td><td class="num">92.9</td><td>Canonical and snippet directives added; both copies lose the same 4 HTTPS points because the fixture runs on localhost.</td></tr>
+            <tr><td>SEO foundation</td><td class="num">39.7</td><td class="num">92.8</td><td>Title, description, one H1, four H2s, JSON-LD Article + Person + Organization + FAQPage, language and viewport.</td></tr>
+            <tr><td>AEO — answer readiness</td><td class="num">24.4</td><td class="num">100</td><td>Answer in the first two sentences, question-shaped H2s, one real table, key-takeaways block, short paragraphs.</td></tr>
+            <tr><td>GEO — generative visibility</td><td class="num">27.9</td><td class="num">85.2</td><td>15 measurable statistics, four sourced outbound citations, a named quotation, an author with credentials, a visible update date, sameAs profiles.</td></tr>
+            <tr><td><b>Overall</b></td><td class="num"><b>41.9 (E)</b></td><td class="num"><b>92.3 (A)</b></td><td>+50.4 points, same server, same day, same crawler.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        The honest caveat is the important one: <strong>this measures the instrument, not the market.</strong> A
+        50.4-point move proves the audit discriminates between a page that is structurally answerable and one
+        that is not. It does not prove that a page would earn 50.4 points of additional citations, because nobody
+        has run that experiment at that scale with a control group. What the literature offers instead is
+        direction and magnitude: quotation addition +40.9% visibility in the GEO paper, current year in the title
+        at 2.7× odds in SISTRIX’s matched pairs, +88% odds for an update within twelve months in TJ Digital’s
+        2026 sample.
+      </p>
+      <p>
+        The fixture is deliberately fictional and deliberately in a YMYL-adjacent category (home heating pricing),
+        where the studies find credibility signals matter most. Its numbers — 312 jobs, £7,400 median, a 3.2
+        COP — are invented for the fixture and labelled as such in the file.
+      </p>
+
+      <h2 id="engines">7. The same three pages, read by five engines</h2>
+      <p>
+        Model v2 scores each page once per answer surface, using only the checks that engine is documented or
+        measured to use. The interesting result is not the ranking — it is the spread, because the spread is the
+        amount of engine-specific work available.
+      </p>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Page</th><th>Google</th><th>ChatGPT</th><th>Copilot</th><th>Perplexity</th><th>Claude</th><th>Spread</th></tr></thead>
+          <tbody>
+            <tr><td>github.com</td><td class="num">78.0</td><td class="num">71.8</td><td class="num">67.6</td><td class="num">82.0</td><td class="num">68.6</td><td class="num">14.4</td></tr>
+            <tr><td>pypi.org/project/requests</td><td class="num">73.2</td><td class="num">82.4</td><td class="num">71.0</td><td class="num">83.8</td><td class="num">84.3</td><td class="num">13.3</td></tr>
+            <tr><td>github.com/pricing</td><td class="num">76.3</td><td class="num">80.5</td><td class="num">62.1</td><td class="num">74.0</td><td class="num">70.7</td><td class="num">18.4</td></tr>
+            <tr><td><i>heat-pump fixture, before</i></td><td class="num">51.5</td><td class="num">49.3</td><td class="num">50.9</td><td class="num">37.8</td><td class="num">44.6</td><td class="num">13.7</td></tr>
+            <tr><td><i>heat-pump fixture, after</i></td><td class="num">93.7</td><td class="num">92.2</td><td class="num">94.0</td><td class="num">86.2</td><td class="num">86.5</td><td class="num">7.8</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Two things to read out of that table. First, <strong>Copilot is the harshest judge of all three live
+        pages</strong>, and the reason is documented: Bing's 2026 guidelines ask for facts stated explicitly and
+        independently verifiable on the URL, one topic per page, and essential information near the top. A product
+        homepage that opens with a slogan fails the third test before anything else is measured. Second, the
+        rewritten fixture has the smallest spread — because a page that does the basics well stops being an
+        engine-by-engine problem. The spread is where the work is, not a permanent feature of the page.
+      </p>
+      <p>
+        The per-engine leverage lists also differ, which is the part a blended score hides. On github.com the
+        biggest Copilot gap is the missing answer-first opening plus a 0.55 hidden-text score — GitHub keeps prose
+        inside hidden containers, which is normal for dialogs and still counts as invisible text. Perplexity's
+        biggest gap on the same page is in-paragraph attribution: 55 numeric expressions, almost none with a source
+        in the sentence that carries them.
+      </p>
+
+      <h2 id="natural">8. Five natural experiments worth more than any single client story</h2>
+      <p>
+        The strongest case studies in this field are not agency results. They are accidental experiments, where
+        something changed at platform scale and someone measured the world before and after.
+      </p>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Experiment</th><th>What changed</th><th>What was measured</th><th>Lesson</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><b>Google’s late-August 2026 AI Mode change</b><br><span class="tiny faint">third-party tracking</span></td>
+              <td>Sources per answer fell from 16.3 to 4.3 after Google changed how AI Mode assembles answers</td>
+              <td>Only 9.3% of previously cited pages kept the citation; top-3 ranked pages kept it 46.2% of the time, pages outside the top 20 kept 8.3%</td>
+              <td>Rank still decides most of it. On-page craft is the tiebreak, not the ticket.</td>
+            </tr>
+            <tr>
+              <td><b>Pew’s 68,879 searches</b><br><span class="tiny faint">March 2025</span></td>
+              <td>An AI summary appears (18% of queries)</td>
+              <td>Clicks to a result fall from 15% to 8% of visits; clicks inside the summary: 1%</td>
+              <td>The unit of competition moved from “rank 3” to “the sentence the model repeats”.</td>
+            </tr>
+            <tr>
+              <td><b>The GEO paper’s simultaneous run</b><br><span class="tiny faint">KDD 2024</span></td>
+              <td>All five competing sources optimised at once</td>
+              <td>Rank-5 page +115.1% visibility from adding citations; rank-1 page −30.3%</td>
+              <td>Share of answer is zero-sum. Evidence density is how a low-ranked page takes share from a high-ranked one.</td>
+            </tr>
+            <tr>
+              <td><b>Anthropic’s web search</b><br><span class="tiny faint">2025 → Q3 2026</span></td>
+              <td>Claude gained clickable citations</td>
+              <td>Crawl-to-refer ratio fell from ~36,551:1 to ~988:1 — still ~200× worse than Google’s ~4.9:1</td>
+              <td>Being crawled is not the same as being cited, and neither is the same as being visited.</td>
+            </tr>
+            <tr>
+              <td><b>Ahrefs’ llms.txt census</b><br><span class="tiny faint">2026</span></td>
+              <td>28% of 137,210 domains published an llms.txt</td>
+              <td>97% of those files received zero requests in a month</td>
+              <td>The most-published file in AI SEO is read by almost nobody. Publishing it is cheap; expecting ranking from it is not.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="limits">9. What this does not prove</h2>
+      <ul>
+        <li><strong>That a high score means more traffic.</strong> It does not. The score measures the structural
+          preconditions for being quoted. Conversion from a citation to a visit was 1% of visits in Pew’s data.</li>
+        <li><strong>That famous sites need this.</strong> GitHub is cited on model knowledge. A twelve-person
+          company is not. The tool is most useful where retrieval is the only route in.</li>
+        <li><strong>That one scan is stable.</strong> Citation sets rotate; the fixtures are deterministic, the
+          live web is not.</li>
+        <li><strong>That we can see your CDN.</strong> We fetch as an honest generic bot. A hostname-level block on
+          Googlebot or on GPTBot’s IP ranges is invisible from outside — verify with Search Console’s URL
+          Inspection and your server logs.</li>
+      </ul>
+      <p class="mt2"><a class="btn" href="/">Run your own scan →</a> &nbsp; <a class="btn ghost" href="/methodology">Read the weights</a></p>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <a class="brand" href="/"><span class="brand-mark">A</span><b>AEO</b><span>Checker</span></a>
+      <p class="mt1">Scans run 25 December 2026. Full reports in <code>research/scans/</code>; regenerate with <code>node research/run-case-study.mjs</code>.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="/research">Research note</a>
+      <a href="/case-study">Case studies</a>
+      <a href="/methodology">Method &amp; weights</a>
+      <a href="https://github.com/zerahlabs/aeo-checker">GitHub</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

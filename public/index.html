@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AEO Checker — audit any page for SEO, AEO and GEO in one scan</title>
+<meta name="description" content="Paste a URL and get an evidence-weighted audit of how well the page can be found by Google and quoted by ChatGPT, Perplexity, Claude and Google AI Overviews. Every check cites its research.">
+<meta name="author" content="Zerah Labs">
+<link rel="canonical" href="https://aeo-checker.workers.dev/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AEO Checker — SEO, AEO and GEO audit in one scan">
+<meta property="og:description" content="An evidence-weighted audit of how findable — and how quotable — a page is in AI search.">
+<meta property="og:site_name" content="AEO Checker">
+<link rel="alternate" hreflang="x-default" href="https://aeo-checker.workers.dev/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/favicon.svg">
+<link rel="stylesheet" href="/assets/app.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "AEO Checker",
+      "applicationCategory": "SEO Tool",
+      "operatingSystem": "Any",
+      "description": "Evidence-weighted SEO, AEO and GEO audit for a single web page, with every finding tied to published research.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "publisher": { "@type": "Organization", "name": "Zerah Labs", "url": "https://github.com/zerahlabs/aeo-checker" },
+      "datePublished": "2026-12-18",
+      "dateModified": "2026-12-25"
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://aeo-checker.workers.dev/#org",
+      "name": "Zerah Labs",
+      "url": "https://github.com/zerahlabs/aeo-checker",
+      "sameAs": [
+        "https://github.com/zerahlabs/aeo-checker",
+        "https://github.com/zerahlabs"
+      ],
+      "knowsAbout": ["search engine optimization", "generative engine optimization", "answer engine optimization", "retrieval-augmented generation"]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://aeo-checker.workers.dev/#site",
+      "name": "AEO Checker",
+      "url": "https://aeo-checker.workers.dev/",
+      "publisher": { "@id": "https://aeo-checker.workers.dev/#org" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the difference between SEO, AEO and GEO?",
+          "acceptedAnswer": { "@type": "Answer", "text": "SEO optimises for ranked retrieval in a result list. AEO optimises for being the extracted answer. GEO, named in a 2023 paper published at KDD 2024, optimises a page so a generative engine reuses it in a synthesised answer with a citation." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does llms.txt help with Google?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Google states that Search ignores llms.txt and that publishing one will neither harm nor help rankings. It is still reported here because other agents and tools may read it." }
+        },
+        {
+          "@type": "Question",
+          "name": "How is the score calculated?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Four weighted pillars — crawl access 20%, SEO 30%, AEO 22%, GEO 28% — each built from checks carrying evidence-strength weights. Nothing is model-generated, so the same HTML always produces the same score." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#audit">Skip to the audit</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="brand-mark">A</span><b>AEO</b><span>Checker</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/" aria-current="page">Audit</a>
+      <a href="/research">Research</a>
+      <a href="/case-study">Case study</a>
+      <a href="/engines">Engines</a>
+      <a href="/methodology">Method</a>
+      <a class="nav-cta" href="https://github.com/zerahlabs/aeo-checker">Source</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap">
+      <div class="grid-hero">
+        <div>
+          <p class="eyebrow">SEO · AEO · GEO — one scan</p>
+          <h1>Will an AI answer <em>use</em> your page?</h1>
+          <p class="lede">
+            Paste a URL. This tool reads the page the way a crawler does — robots rules, structured data,
+            answer structure, evidence density, freshness — and scores how likely it is to be
+            <strong>found</strong> by Google and <strong>quoted</strong> by ChatGPT, Perplexity, Claude and
+            Google AI Overviews. Every check names the research behind it, including the checks where the
+            research says <em>stop bothering</em>.
+          </p>
+
+          <p class="small" style="border-left:2px solid var(--lime-dim);padding-left:.9rem;margin:-1rem 0 2rem;color:#dbe6cd;max-width:62ch">
+            <b>In one line:</b> 51 checks across crawl access, SEO, answer readiness and generative visibility, five
+            engine-readiness scores (Google, ChatGPT, Copilot, Perplexity, Claude) and a simulated query set —
+            each check carrying the evidence it is based on, including the ones where Google says the tactic
+            does not work. Deterministic, reproducible from the same HTML, no model calls.
+          </p>
+
+          <form class="audit-form" id="audit-form" novalidate>
+            <div class="input-row">
+              <span class="prefix" aria-hidden="true">https://</span>
+              <label for="url" class="hidden">Website URL</label>
+              <input id="url" name="url" type="text" inputmode="url" autocomplete="url" spellcheck="false"
+                     placeholder="yourdomain.com/pricing" required aria-describedby="form-hint">
+              <button type="submit" id="submit-btn">Audit page</button>
+            </div>
+            <div class="form-hint" id="form-hint">
+              <span class="faint">Try:</span>
+              <button type="button" class="chip" data-fill="github.com">github.com</button>
+              <button type="button" class="chip" data-fill="pypi.org/project/requests/">pypi.org/project/requests</button>
+              <button type="button" class="chip" data-fill="github.com/pricing">github.com/pricing</button>
+              <span class="faint">· ~40 checks · no key · nothing stored</span>
+            </div>
+            <div class="progress" id="progress" aria-live="polite">
+              <span id="progress-text">Fetching the page…</span>
+              <div class="bar"><i></i></div>
+            </div>
+            <div class="error-box hidden" id="error" role="alert"></div>
+          </form>
+        </div>
+
+        <aside class="stat-stack" aria-label="Why this exists">
+          <div class="stat">
+            <div class="num">8% <span class="faint">vs</span> 15%</div>
+            <div class="cap">Share of visits that click a result when a Google AI summary is present, against when it is not.</div>
+            <div class="src">Pew Research Center, 68,879 searches</div>
+          </div>
+          <div class="stat">
+            <div class="num">+40.9%</div>
+            <div class="cap">Visibility gain from adding quotations to a page — the strongest single method measured in the GEO paper.</div>
+            <div class="src">Aggarwal et al., KDD 2024</div>
+          </div>
+          <div class="stat">
+            <div class="num">51.5%</div>
+            <div class="cap">Generated sentences that AI search engines could actually support with the citation they attached.</div>
+            <div class="src">Liu, Zhang &amp; Liang, Stanford / EMNLP 2023</div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="results" hidden aria-live="polite">
+    <div class="wrap">
+      <div class="result-head">
+        <div>
+          <h2 id="result-url">—</h2>
+          <div class="result-meta" id="result-meta"></div>
+        </div>
+        <div class="result-actions">
+          <button type="button" class="ghost small" id="copy-md">Copy report</button>
+          <button type="button" class="ghost small" id="download-json">JSON</button>
+          <button type="button" class="ghost small" id="rescan">Re-scan</button>
+        </div>
+      </div>
+
+      <div class="score-grid">
+        <div>
+          <div class="gauge">
+            <svg viewBox="0 0 120 120" role="img" aria-labelledby="gauge-title">
+              <title id="gauge-title">Overall AI search readiness score</title>
+              <circle class="track" cx="60" cy="60" r="52"></circle>
+              <circle class="value" id="gauge-arc" cx="60" cy="60" r="52" stroke-dasharray="326.7" stroke-dashoffset="326.7"></circle>
+            </svg>
+            <div class="inner">
+              <div class="score" id="score-value">0<small>/100</small></div>
+              <div class="grade" id="score-grade">—</div>
+            </div>
+          </div>
+          <p class="center small faint mt1" id="score-caption">—</p>
+        </div>
+        <div class="pillar-list" id="pillar-list"></div>
+      </div>
+
+      <div class="panel section-gap">
+        <div class="panel-head">
+          <h3>Engine readiness</h3>
+          <span class="tiny mono faint" id="engine-note">one page, five readers</span>
+        </div>
+        <div class="engine-grid" id="engine-grid"></div>
+        <div class="panel-pad" style="border-top:1px solid var(--line-soft)">
+          <p class="small dim" style="margin:0" id="engine-summary"></p>
+        </div>
+      </div>
+
+      <div class="panel section-gap">
+        <div class="panel-head">
+          <h3>Queries this page can win</h3>
+          <span class="tiny mono faint">lexical simulation, not a ranking forecast</span>
+        </div>
+        <div id="query-list"></div>
+        <div class="panel-pad" style="border-top:1px solid var(--line-soft)">
+          <div class="tiny mono faint" style="text-transform:uppercase;letter-spacing:.08em;margin-bottom:.5rem">evidence the page already carries</div>
+          <div class="chips" id="query-signals"></div>
+          <div id="query-gaps" style="margin-top:1rem"></div>
+        </div>
+      </div>
+
+      <div class="panel section-gap">
+        <div class="panel-head">
+          <h3>AI permission surface</h3>
+          <span class="tiny mono faint">what you have already switched off</span>
+        </div>
+        <div class="table-scroll">
+          <table class="matrix">
+            <thead>
+              <tr><th>Control</th><th>State</th><th>What it changes</th></tr>
+            </thead>
+            <tbody id="controls-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel section-gap">
+        <div class="panel-head">
+          <h3>Crawler access</h3>
+          <span class="tiny mono faint" id="robots-note"></span>
+        </div>
+        <div class="table-scroll">
+          <table class="matrix">
+            <thead>
+              <tr><th>Crawler</th><th>Operator</th><th>Why it matters</th><th>robots.txt</th><th>Verdict</th></tr>
+            </thead>
+            <tbody id="matrix-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel section-gap">
+        <div class="panel-head">
+          <h3>Fix in this order</h3>
+          <span class="tiny mono faint">points weighted by evidence strength</span>
+        </div>
+        <div class="fix-list" id="fix-list"></div>
+      </div>
+
+      <div class="panel section-gap">
+        <div class="panel-head">
+          <h3>Passages an engine could quote</h3>
+          <span class="tiny mono faint">self-contained · 30–95 words · carries a fact</span>
+        </div>
+        <div class="passages" id="passage-list"></div>
+      </div>
+
+      <div class="panel section-gap">
+        <div class="panel-head">
+          <h3>Every check</h3>
+          <div class="filters" role="group" aria-label="Filter checks">
+            <button type="button" class="chip" data-filter="all">All</button>
+            <button type="button" class="chip" data-filter="fail">Failing</button>
+            <button type="button" class="chip" data-filter="warn">Warnings</button>
+            <button type="button" class="chip" data-filter="crawl">Crawl</button>
+            <button type="button" class="chip" data-filter="seo">SEO</button>
+            <button type="button" class="chip" data-filter="aeo">AEO</button>
+            <button type="button" class="chip" data-filter="geo">GEO</button>
+          </div>
+        </div>
+        <div id="check-groups"></div>
+      </div>
+
+      <div class="panel section-gap">
+        <div class="panel-head"><h3>What the page is made of</h3></div>
+        <div class="datagrid" id="data-grid"></div>
+      </div>
+
+      <div class="panel section-gap">
+        <div class="panel-head"><h3>What this scan cannot see</h3></div>
+        <div class="panel-pad">
+          <ul class="small dim" id="limit-list" style="margin:0;padding-left:1.1rem"></ul>
+          <div class="note" style="margin-top:1rem">
+            <b>Read the score as a conversation starter, not a verdict.</b> It measures one page, on one
+            day, from the outside. The research it is built on — including the parts where published
+            studies disagree — is written up in <a href="/research">the research note</a>, and the weights
+            are argued in <a href="/methodology">the method</a>.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" style="padding: 4rem 0 1rem">
+    <h2 id="how">How the scan works</h2>
+    <p class="dim small" style="max-width:60ch;margin-top:-.4rem">Five steps, no black box: fetch, measure, weigh, attribute, then re-score per engine.</p>
+    <div class="callout-grid">
+      <div class="callout">
+        <div class="k">01 — Fetch</div>
+        <h3>One request, as an honest bot</h3>
+        <p>We fetch the page, robots.txt, llms.txt and the sitemap with a generic crawler user agent. No browser, no JavaScript execution, no cookies.</p>
+      </div>
+      <div class="callout">
+        <div class="k">02 — Measure</div>
+        <h3>Structure, not vibes</h3>
+        <p>Headings, tables, lists, statistics, quotations, attributions, bylines, dates, JSON-LD and the passages that would survive being lifted out.</p>
+      </div>
+      <div class="callout">
+        <div class="k">03 — Weigh</div>
+        <h3>Evidence-weighted points</h3>
+        <p>Each check carries the strength of the evidence behind it. Replicated findings earn points; contested ones earn few; llms.txt earns two, because Google ignores it.</p>
+      </div>
+      <div class="callout">
+        <div class="k">04 — Attribute</div>
+        <h3>Every claim has a source</h3>
+        <p>Open any check to see the paper or documentation behind it — Google Search Central, the GEO paper, Stanford's verifiability study, Pew, Cloudflare Radar.</p>
+      </div>
+      <div class="callout">
+        <div class="k">05 — Re-score</div>
+        <h3>Five engines, one page</h3>
+        <p>The same measurements are re-weighted for Google, ChatGPT, Copilot, Perplexity and Claude, using only the
+          checks each one is documented or measured to use — then capped if that engine's crawler is blocked. The
+          <a href="/engines">engines reference</a> shows the evidence for every weight.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" style="padding: 2rem 0 1rem">
+    <h2 id="findings">What the scan found on three well-built pages</h2>
+    <p class="dim" style="max-width:64ch">
+      We scanned github.com, PyPI's project page and GitHub's pricing page on 25 December 2026 and published the
+      full reports. All three allow every AI retrieval crawler. None of them had a single line of structured data,
+      a named author, or a visible update date — and their answer-readiness scores sat between 46 and 62.
+    </p>
+    <div class="callout-grid">
+      <div class="callout">
+        <div class="k">73.2 / 100 — github.com</div>
+        <h3>1,106 words, zero quotable passages</h3>
+        <p>Twenty-nine headings and 133 list items, but no passage of 30–95 words that survives being lifted out
+          of the page. A homepage describes; an answer needs a sentence.</p>
+      </div>
+      <div class="callout">
+        <div class="k">73.6 / 100 — pypi.org/project/requests</div>
+        <h3>223 headings, one citable paragraph</h3>
+        <p>Enormous, genuinely useful, and almost unquotable: no question-shaped headings, no author, no entity
+          markup. Structure is not comprehension.</p>
+      </div>
+      <div class="callout">
+        <div class="k">41.9 → 92.3 — controlled A/B</div>
+        <h3>What a rewrite is worth on this instrument</h3>
+        <p>The same page, rewritten with question headings, a table, sourced statistics, a quotation, an author
+          and a visible date, moves 50.4 points. That measures the tool, not the market — and we say so.</p>
+      </div>
+    </div>
+    <p class="small"><a href="/case-study">Read the case studies, including the parts that are unflattering to the model →</a></p>
+  </section>
+
+  <section class="wrap" style="padding: 3rem 0 2rem">
+    <h2 id="questions">Common questions</h2>
+    <div class="prose" style="padding-top:1.4rem;max-width:760px">
+      <h3>What is the difference between SEO, AEO and GEO?</h3>
+      <p>SEO optimises for ranked retrieval in a result list. AEO optimises for being the extracted answer — the
+        snippet, the voice answer, the AI summary. GEO, named in a 2023 paper published at KDD 2024, optimises a
+        page so a generative engine reuses it inside a synthesised answer, with a citation. Retrieval still gates
+        both of the newer ones, which is why the audit weighs SEO highest.</p>
+
+      <h3>Does llms.txt help with Google?</h3>
+      <p>No. Google's generative-AI guidance states that Search does not use AI text files, and that publishing an
+        llms.txt "will neither harm nor help" rankings. Ahrefs measured 137,210 domains in 2026: 28% publish one,
+        and 97% of those files received zero requests in a month. The file is still reported here, because other
+        agents may read it — but it carries 2 points out of 400.</p>
+
+      <h3>Which single change has the strongest evidence behind it?</h3>
+      <p>Adding direct quotations from named people: +40.9% position-adjusted visibility in the GEO paper, the
+        largest single effect measured anywhere in the literature. The cheapest change with strong evidence is a
+        visible update date and the current year in the title — a 2.7× odds ratio in SISTRIX's matched pairs and
+        +88% in TJ Digital's 2026 sample.</p>
+
+      <h3>Why do large, well-made sites only score in the seventies?</h3>
+      <p>Because crawl access is rarely the problem and answer readiness almost always is. Templates built before
+        2023 have no byline, no question-shaped headings, no visible date and no quotable passage. Those are the
+        four gaps in all three of our scans, and they are content decisions rather than engineering ones.</p>
+
+      <h3>Can I use the API?</h3>
+      <p>Yes. <code>GET /api/audit?url=https://example.com/page</code> returns the same JSON the interface
+        renders, and adding <code>&amp;format=md</code> returns Markdown. There is no key, no quota beyond a
+        ten-minute per-URL cache, and the source is MIT licensed.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <a class="brand" href="/"><span class="brand-mark">A</span><b>AEO</b><span>Checker</span></a>
+      <p class="mt1">An open-source audit tool for the AI-search era. Built as a single Cloudflare Worker. No accounts, no tracking, no model calls in the scoring path.</p>
+      <p class="tiny">Scores are deterministic. Sources are cited. Where the evidence is thin, the tool says so.</p>
+      <p class="tiny mono">Updated 25 December 2026 · scoring model v1.0</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="/research">Research note</a>
+      <a href="/case-study">Case studies</a>
+      <a href="/methodology">Method &amp; weights</a>
+      <a href="/api/audit?url=https://github.com">API</a>
+      <a href="https://github.com/zerahlabs/aeo-checker">GitHub</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="/assets/app.js" type="module"></script>
+</body>
+</html>

@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How each AI engine finds, reads and cites a page — AEO Checker</title>
+<meta name="description" content="Engine by engine reference: which crawler decides whether Google AI Overviews, ChatGPT, Copilot, Perplexity and Claude can cite a page, what each one weighs, and which controls in 2026 actually switch it off.">
+<meta name="author" content="Zerah Labs">
+<link rel="canonical" href="https://aeo-checker.workers.dev/engines">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How each AI engine finds, reads and cites a page">
+<meta property="og:description" content="Five engines, five retrieval paths, and the 2026 controls that decide whether any of them can quote you.">
+<meta property="og:site_name" content="AEO Checker">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/favicon.svg">
+<link rel="stylesheet" href="/assets/app.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "How each AI engine finds, reads and cites a page",
+      "description": "Engine-by-engine reference on retrieval paths, citation behaviour and permission controls for AI answer surfaces.",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "en",
+      "author": { "@type": "Organization", "name": "Zerah Labs", "url": "https://github.com/zerahlabs/aeo-checker" },
+      "publisher": { "@type": "Organization", "name": "Zerah Labs" },
+      "about": ["AI Overviews", "ChatGPT search", "Microsoft Copilot", "Perplexity", "Claude", "robots.txt", "generative engine optimization"]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does blocking GPTBot remove a site from ChatGPT search?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. OpenAI publishes three separate crawlers. GPTBot is the training crawl, OAI-SearchBot builds the index used for ChatGPT search, and ChatGPT-User fetches pages when a person asks for something specific. Blocking GPTBot removes the training use only. Blocking OAI-SearchBot is what keeps a site out of ChatGPT search answers, and OpenAI says the change can take about 24 hours to apply." }
+        },
+        {
+          "@type": "Question",
+          "name": "What does NOARCHIVE do to Copilot?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Bing's February 2026 guidelines say NOARCHIVE prevents a page's content being used in Copilot answers. NOCACHE is softer: it limits what Copilot can show to the URL, title and snippet. NOSNIPPET and DATA-NOSNIPPET limit citation quality rather than removing the page entirely." }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I control Microsoft's AI use in robots.txt?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Only for training. Since the October 2026 split, AI training can be set in robots.txt and at page level, while AI grounding (Copilot, Bing AI, and the grounding API) is page-level only, using meta name=Bingbot content=ai-grounding:disallow or the equivalent X-Robots-Tag. There is no robots.txt setting for grounding." }
+        },
+        {
+          "@type": "Question",
+          "name": "Do AI crawlers respect robots.txt?",
+          "acceptedAnswer": { "@type": "Answer", "text": "It depends on the crawler, not the vendor. Google, Bing and the search crawlers of OpenAI, Anthropic and Perplexity do. User-triggered fetchers generally do not: OpenAI says robots.txt may not apply to ChatGPT-User, Perplexity says Perplexity-User generally ignores it, and Google's user-triggered fetchers do not consult it. Anthropic's Claude-User is the exception and does honour robots.txt." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="brand-mark">A</span><b>AEO</b><span>Checker</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/">Audit</a>
+      <a href="/research">Research</a>
+      <a href="/case-study">Case study</a>
+      <a href="/engines" aria-current="page">Engines</a>
+      <a href="/methodology">Method</a>
+      <a class="nav-cta" href="https://github.com/zerahlabs/aeo-checker">Source</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Reference · updated 25 December 2026</p>
+      <h1>Five engines. Five different doors into your page.</h1>
+      <p class="lede">
+        "AI search" is not one system. A page can be cited by ChatGPT and ignored by Copilot in the same week,
+        and the reason is usually a retrieval gate rather than the writing. This page documents, engine by engine,
+        which crawler decides access, what each surface is documented or measured to weigh, and which switch in 2026
+        turns it off. Where a vendor has published the rule, it is quoted. Where the evidence is a study, it says so.
+      </p>
+      <p class="small dim">
+        Every rule here is implemented in the <a href="/">audit</a> as a numbered check, with the point value and
+        the evidence class shown in <a href="/methodology">the method</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="wrap narrow">
+    <h2 id="table">The matrix, in one table</h2>
+    <p>
+      The first column that matters is <b>retrieval</b>: the crawler a site has to allow before anything else can
+      happen. The second is <b>reporting</b>: what the vendor will actually tell you about the resulting citations.
+      Almost everything else is downstream of those two.
+    </p>
+    <div class="table-scroll">
+      <table class="matrix">
+        <thead>
+          <tr><th>Surface</th><th>Index behind it</th><th>Crawler that gates it</th><th>What it tends to cite</th><th>Reporting</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="ua">Google AI Overviews / AI Mode</td>
+            <td>Google Search</td>
+            <td class="ua">Googlebot <span class="tag search">search</span></td>
+            <td>Pages that already rank for a fan-out sub-query; 85–92% of retrieved pages were cited in one 2026 sample</td>
+            <td>Search Console generative-AI report (impressions, and from late 2026 clicks and CTR)</td>
+          </tr>
+          <tr>
+            <td class="ua">ChatGPT Search</td>
+            <td>OpenAI's own search index</td>
+            <td class="ua">OAI-SearchBot <span class="tag search">search</span></td>
+            <td>About 26 pages consulted per question, 3 cited; 43.8% of its own rank-1 results, 3.5% of ranks 11–20</td>
+            <td>None public. Citation sets have to be sampled from answers</td>
+          </tr>
+          <tr>
+            <td class="ua">Microsoft Copilot</td>
+            <td>Bing index + grounding service</td>
+            <td class="ua">Bingbot <span class="tag search">search</span></td>
+            <td>Short generated queries (median four words) against the Bing index; heavy on freshness and explicit facts</td>
+            <td>Bing Webmaster Tools AI Performance (citations, citation share, sample queries)</td>
+          </tr>
+          <tr>
+            <td class="ua">Perplexity</td>
+            <td>Live retrieval at question time</td>
+            <td class="ua">PerplexityBot <span class="tag search">search</span></td>
+            <td>Many sources per answer (18–22 in 2026 counts), recency-weighted, Reddit-heavy</td>
+            <td>None public at page level</td>
+          </tr>
+          <tr>
+            <td class="ua">Claude (web search)</td>
+            <td>Anthropic search index + live fetches</td>
+            <td class="ua">Claude-SearchBot <span class="tag search">search</span></td>
+            <td>Fewer, longer quotes; attribution next to the claim matters more than volume</td>
+            <td>None public</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small faint">
+      Citation-share and per-answer counts come from the 2026 measurement wave — Toronto (Chen &amp; Koudas),
+      Onely, TJ Digital, AirOps — not from vendor documentation. They are samples with different prompts,
+      languages and dates, which is why they are given as ranges.
+    </p>
+  </section>
+
+  <section class="wrap narrow">
+    <h2 id="google">1. Google AI Overviews and AI Mode</h2>
+    <p>
+      <b>How it retrieves.</b> Google has never introduced an AI-specific crawler for these surfaces. Retrieval runs on
+      the same index and the same Googlebot, and the generative features assemble an answer by decomposing the question
+      into sub-queries — "fan-out" — then retrieving for each. Google's own guidance says there are no additional
+      requirements beyond being indexed and eligible for a snippet.
+    </p>
+    <p>
+      <b>What that means for the page.</b> Classic SEO is not legacy work here; it <em>is</em> the retrieval layer.
+      The checks that carry the most weight in our Google profile are therefore crawl access, indexability,
+      snippet eligibility, server-rendered text, title, depth and internal linking — plus authorship, because
+      Google's quality systems read the page the same way a ranking system does.
+    </p>
+    <p>
+      <b>What switches it off.</b> A robots.txt block on Googlebot, a <code>noindex</code>, <code>nosnippet</code>
+      (Google states it also stops the content being used as a direct input for AI Overviews and AI Mode),
+      or removing the property from the generative-AI surfaces in Search Console. That last one is per-property and
+      invisible from outside the site, which is a real limit on any external audit.
+    </p>
+    <p class="small dim">
+      Sources: Google Search Central, <i>Optimizing your website for generative AI features</i> (July 2026);
+      Google Search Console help, generative-AI performance report; Pew Research Center (2025).
+    </p>
+  </section>
+
+  <section class="wrap narrow">
+    <h2 id="chatgpt">2. ChatGPT Search</h2>
+    <p>
+      <b>How it retrieves.</b> ChatGPT does not search Google. It runs its own searches through an index built by
+      OAI-SearchBot, and it rewrites the user's question into its own query strings before it does. The Toronto study
+      put the funnel at roughly 26 pages consulted per question and 3 cited — which is why "top 10 rankings" is the
+      wrong mental model here: being 30th and being 300th are the same outcome.
+    </p>
+    <p>
+      <b>What it weighs.</b> Two measured effects dominate the published data. First, the title: cited pages had a
+      0.602 title–prompt similarity against 0.484 for uncited ones (Ahrefs, 1.4M prompts). Second, position inside
+      the page: the majority of sampled citations come from the first third of the document. That is the empirical
+      justification for the answer-first and answer-placement checks.
+    </p>
+    <p>
+      <b>What switches it off.</b> A <code>Disallow</code> for <code>OAI-SearchBot</code>. OpenAI's documentation is
+      explicit that this removes the site from ChatGPT search answers, though a navigational link can still appear;
+      changes take about a day to propagate. Blocking GPTBot instead does nothing to search visibility — it only
+      affects training. And <code>ChatGPT-User</code> is a different thing again: it fetches on a person's behalf,
+      and OpenAI says robots.txt "may not apply" to it.
+    </p>
+    <p class="small dim">
+      Sources: OpenAI crawler documentation (2026); Chen &amp; Koudas, <i>What Drives AI Citations?</i> (2026);
+      Ahrefs prompt-similarity analysis (2026).
+    </p>
+  </section>
+
+  <section class="wrap narrow">
+    <h2 id="copilot">3. Microsoft Copilot</h2>
+    <p>
+      <b>How it retrieves.</b> Copilot has no crawler of its own. It queries Bing, and the Bing index doubles as the
+      grounding pool. Bing rewrote its webmaster guidelines in February 2026 to cover this explicitly, naming
+      generative engine optimization and stating that grounding is not the same as ranking and comes with no guarantee
+      of inclusion.
+    </p>
+    <p>
+      <b>What it asks of a page.</b> The 2026 guidelines read like a specification for extractable prose: keep one topic
+      per URL, put essential information near the top, make facts explicit and independently verifiable on the page
+      itself, use consistent entity naming, and keep dates accurate. They warn that stale facts in grounding
+      "can directly produce wrong answers" — freshness is not cosmetic here, it is a correctness input.
+    </p>
+    <p>
+      <b>What switches it off.</b> This is the one surface where a two-decade-old robots directive still bites.
+      <code>NOARCHIVE</code> prevents content being used in Copilot answers; <code>NOCACHE</code> limits the citation
+      to URL, title and snippet; <code>NOSNIPPET</code> and <code>DATA-NOSNIPPET</code> degrade citation quality.
+      Since October 2026 Microsoft also splits AI training from AI grounding: training can be set in robots.txt and at
+      page level, grounding is page level only, via <code>&lt;meta name="Bingbot" content="ai-grounding:disallow"&gt;</code>
+      or the equivalent <code>X-Robots-Tag</code>. There is no robots.txt token for grounding, and from 2027 Microsoft
+      retires NOARCHIVE and NOCACHE as AI preferences.
+    </p>
+    <p class="small dim">
+      Sources: Bing Webmaster Guidelines (rewritten February 2026); Bing AI Performance report (Webmaster Tools);
+      Bing Webmaster Blog on the 2026 AI preference split.
+    </p>
+  </section>
+
+  <section class="wrap narrow">
+    <h2 id="perplexity">4. Perplexity</h2>
+    <p>
+      <b>How it retrieves.</b> Closest to a live research assistant: retrieval happens at question time and answers
+      carry far more sources than the others — 18.2 per answer in one 2026 count, 21.9 in another. Independent
+      replication of the GEO methods on Perplexity reproduced the ordering from the original KDD paper: quotations
+      and statistics helped, keyword stuffing hurt.
+    </p>
+    <p>
+      <b>What it weighs.</b> Recency, citation density and the presence of quotable, self-contained passages. Our
+      Perplexity profile weights freshness highest of the five — four times the weight of authorship — because that is
+      where the measured behaviour points.
+    </p>
+    <p>
+      <b>What switches it off.</b> <code>PerplexityBot</code> in robots.txt. Note the asymmetry:
+      <code>Perplexity-User</code>, the fetcher triggered by a person asking a question, is documented as generally
+      ignoring robots.txt. If a publisher wants to stop that, robots.txt is not the mechanism — network policy is.
+    </p>
+    <p class="small dim">
+      Sources: Onely citation study (November 2026); Aggarwal et al., <i>GEO</i> (KDD 2024) and its 2026 replications;
+      Perplexity crawler documentation.
+    </p>
+  </section>
+
+  <section class="wrap narrow">
+    <h2 id="claude">5. Claude</h2>
+    <p>
+      <b>How it retrieves.</b> Anthropic runs three separate bots — <code>ClaudeBot</code> for training,
+      <code>Claude-SearchBot</code> for the search index, <code>Claude-User</code> for live fetches — plus
+      <code>Claude-Agent</code>, added in November 2026 for hosted browsers acting on a user's behalf. It publishes a
+      single IP list at <code>claude.com/crawling/bots.json</code>.
+    </p>
+    <p>
+      <b>What it weighs.</b> In our profile, extraction quality dominates: self-contained passages, in-paragraph
+      attribution, quotations and paragraph discipline. A model that quotes longer spans is a model that cares whether
+      the span still makes sense without the rest of the page.
+    </p>
+    <p>
+      <b>What switches it off — and what does not.</b> Blocking <code>Claude-SearchBot</code>; Anthropic warns this
+      "may reduce your site's visibility and accuracy in user search results". Unlike OpenAI's user fetcher,
+      <code>Claude-User</code> <em>does</em> honour robots.txt — a detail worth knowing before you hand-copy a robots
+      snippet between vendors. Since 30 October 2026 Anthropic also reads the IETF <code>aipref</code> "no AI training"
+      preference, with a named ClaudeBot rule taking priority over it. Blocking Anthropic's IP ranges rather than using
+      robots.txt can stop it reading robots.txt at all.
+    </p>
+    <p class="small dim">
+      Sources: Anthropic crawler documentation and bots.json (2026); AI user-agent reference (November 2026).
+    </p>
+  </section>
+
+  <section class="wrap narrow">
+    <h2 id="controls">The controls cheat-sheet</h2>
+    <p>
+      Every row below changes whether an engine can <em>use</em> a page, not how it ranks. Most of them are set for
+      other reasons — a stale cache directive copied from 2014, a privacy review, a default in a CMS — and then quietly
+      cost citations for years.
+    </p>
+    <div class="table-scroll">
+      <table class="matrix">
+        <thead><tr><th>Control</th><th>Where</th><th>Effect on AI answers</th></tr></thead>
+        <tbody>
+          <tr><td class="ua">noarchive</td><td>robots meta / X-Robots-Tag</td><td>Bing: content cannot be used in Copilot answers. Google: no cached copy</td></tr>
+          <tr><td class="ua">nocache</td><td>robots meta</td><td>Bing: citation limited to URL, title, snippet. Retired as an AI preference after 2027-03-01</td></tr>
+          <tr><td class="ua">nosnippet / data-nosnippet</td><td>robots meta, inline attribute</td><td>No text snippet; Google also stops using the page as a direct input for AI Overviews and AI Mode</td></tr>
+          <tr><td class="ua">max-snippet: 0</td><td>robots meta</td><td>Same as nosnippet, but scoped by number of characters</td></tr>
+          <tr><td class="ua">data-snippet</td><td>inline attribute on an element</td><td>Bing: marks the exact passage that should be treated as citable</td></tr>
+          <tr><td class="ua">ai-grounding: disallow</td><td>&lt;meta name="Bingbot"&gt; or X-Robots-Tag</td><td>Microsoft: out of Copilot, Bing AI, Web IQ and the Foundry grounding API; classic Bing unaffected</td></tr>
+          <tr><td class="ua">__usage_ai-training</td><td>robots.txt</td><td>Microsoft: training only. Separate from grounding by design</td></tr>
+          <tr><td class="ua">Google-Extended</td><td>robots.txt</td><td>Gemini training and grounding. Google states no effect on Search inclusion or ranking</td></tr>
+          <tr><td class="ua">OAI-SearchBot / Claude-SearchBot / PerplexityBot</td><td>robots.txt</td><td>The retrieval gate for those three surfaces. Blocking = no citations there</td></tr>
+          <tr><td class="ua">ChatGPT-User / Perplexity-User / Google-Agent</td><td>—</td><td>User-triggered fetchers that generally ignore robots.txt. Only a firewall or WAF rule applies</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="wrap narrow">
+    <h2 id="measure">Measuring any of this</h2>
+    <p>
+      Citation data is the scarcest input in this field, and it is worth knowing exactly how scarce.
+      <b>Google</b> shipped a generative-AI performance report in Search Console: it launched in June 2026, went
+      worldwide at the end of August, and is broken down by page, country, date and device. Coverage in August–October
+      2026 described it as impressions only, with no queries, position or AI-Overviews-vs-AI-Mode split; Google's own
+      help page, updated in December 2026, lists clicks and CTR as well. Treat any third-party write-up of this report
+      as dated, including ours — the primary page is the source of truth and it keeps changing.
+    </p>
+    <p>
+      <b>Microsoft</b> went the other way and published citations, not clicks: the AI Performance report in Bing
+      Webmaster Tools (public preview February 2026) shows citations, cited pages per day, sample grounding queries —
+      median length four words, which is a useful reminder of what a grounding query actually looks like — and since
+      June 2026, intents, topics and citation share.
+      <b>OpenAI, Anthropic and Perplexity</b> publish no citation reporting at all. For those, the only measurement
+      is sampling answers and recording what got quoted.
+    </p>
+    <p>
+      The practical consequence for benchmarking: an "AI visibility score" that mixes a Search Console impression
+      series with a sampled citation rate across five engines is comparing a census with a poll. We keep them apart,
+      and the audit reports page readiness rather than pretending to know your citations.
+    </p>
+  </section>
+
+  <section class="wrap narrow">
+    <h2 id="use">How this page is used by the audit</h2>
+    <p>
+      The audit scores the same page five times, once per engine, using only the checks that engine is documented or
+      measured to use — 10 to 15 each. Then it applies the hard gate: if that engine's retrieval crawler is blocked in
+      robots.txt, or the page is not indexable, the engine score is capped no matter how good the HTML is. The result
+      is a spread that tells you whether engine-specific work would change anything, and a per-engine "biggest lever"
+      when it would.
+    </p>
+    <p>
+      What it cannot do: see your Search Console property settings, your CDN firewall rules, or your actual citation
+      share. Those need either your own export or sampling. Everything the audit does claim is deterministic — the
+      same HTML produces the same numbers — and the weights are argued in <a href="/methodology">the method</a>.
+    </p>
+    <p class="mt2"><a class="btn" href="/">Audit a page against all five</a> &nbsp; <a class="btn ghost" href="/research">Read the research note</a></p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="small faint">AEO Checker — an open instrument by Zerah Labs. Scores are deterministic and derived from one fetched page.</p>
+    <p class="small faint"><a href="/">Audit</a> · <a href="/research">Research</a> · <a href="/case-study">Case study</a> · <a href="/engines">Engines</a> · <a href="/methodology">Method</a> · <a href="https://github.com/zerahlabs/aeo-checker">Source</a></p>
+  </div>
+</footer>
+</body>
+</html>

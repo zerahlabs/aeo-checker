@@ -1,0 +1,2321 @@
+{
+  "ok": true,
+  "input": "http://localhost:33999/strong",
+  "url": "http://localhost:33999/strong",
+  "host": "localhost",
+  "fetchedAt": "2026-12-25T08:46:44.426Z",
+  "durationMs": 75,
+  "scores": {
+    "overall": 92.3,
+    "grade": "A",
+    "crawl": 92.9,
+    "seo": 92.8,
+    "aeo": 100,
+    "geo": 85.2
+  },
+  "pillars": [
+    {
+      "id": "crawl",
+      "label": "Crawl access",
+      "blurb": "Can search and AI crawlers fetch, index and quote the page at all?",
+      "weight": 0.2,
+      "score": 92.9,
+      "earned": 79,
+      "max": 85,
+      "checks": 12,
+      "fails": 1,
+      "warns": 1
+    },
+    {
+      "id": "seo",
+      "label": "SEO foundation",
+      "blurb": "Classic ranking signals. Retrieval still gates every AI citation.",
+      "weight": 0.3,
+      "score": 92.8,
+      "earned": 98.4,
+      "max": 106,
+      "checks": 15,
+      "fails": 0,
+      "warns": 3
+    },
+    {
+      "id": "aeo",
+      "label": "AEO — answer readiness",
+      "blurb": "Can a machine lift one clean, correct answer out of the page?",
+      "weight": 0.22,
+      "score": 100,
+      "earned": 103,
+      "max": 103,
+      "checks": 11,
+      "fails": 0,
+      "warns": 0
+    },
+    {
+      "id": "geo",
+      "label": "GEO — generative visibility",
+      "blurb": "Evidence density, attribution and freshness: the things engines quote.",
+      "weight": 0.28,
+      "score": 85.2,
+      "earned": 90.3,
+      "max": 106,
+      "checks": 13,
+      "fails": 1,
+      "warns": 3
+    }
+  ],
+  "checks": [
+    {
+      "id": "http-status",
+      "pillar": "crawl",
+      "label": "Page returns a usable HTTP status",
+      "points": 8,
+      "earned": 8,
+      "score": 1,
+      "status": "pass",
+      "weight": 8,
+      "evidence": [
+        "HTTP 200",
+        "No redirects",
+        "Fetched in 6 ms, 7 KB of HTML"
+      ],
+      "fix": null,
+      "strength": "strong",
+      "sources": [
+        {
+          "label": "Google Search Central — Optimizing your website for generative AI features (first published 2026-05-15, updated 2026-07-10)",
+          "url": "https://developers.google.com/search/docs/appearance/ai-features"
+        }
+      ],
+      "measured": null
+    },
+    {
+      "id": "search-crawler-access",
+      "pillar": "crawl",
+      "label": "Search crawlers are allowed in robots.txt",
+      "points": 10,
+      "earned": 10,
+      "score": 1,
+      "status": "pass",
+      "weight": 10,
+      "evidence": [
+        "Googlebot: allowed — no rule in group \"*\" matches /strong",
+        "Bingbot: allowed — no rule in group \"*\" matches /strong",
+        "Applebot: allowed — no rule in group \"*\" matches /strong"
+      ],
+      "fix": null,
+      "strength": "strong",
+      "sources": [
+        {
+          "label": "Google Search Central — Optimizing your website for generative AI features (first published 2026-05-15, updated 2026-07-10)",
+          "url": "https://developers.google.com/search/docs/appearance/ai-features"
+        },
+        {
+          "label": "Google Search Central — robots.txt specifications",
+          "url": "https://developers.google.com/search/docs/crawling-indexing/robots/intro"
+        }
+      ],
+      "measured": null
+    },
+    {
+      "id": "ai-retrieval-access",
+      "pillar": "crawl",
+      "label": "AI retrieval crawlers are allowed (ChatGPT, Claude, Perplexity search)",
+      "points": 9,
+      "earned": 9,
+      "score": 1,
+      "status": "pass",
+      "weight": 9,
+      "evidence": [
+        "OAI-SearchBot: allowed — no rule in group \"*\" matches /strong",
+        "Claude-SearchBot: allowed — no rule in group \"*\" matches /strong",
+        "PerplexityBot: allowed — no rule in group \"*\" matches /strong"
+      ],
+      "fix": null,
+      "strength": "strong",
+      "sources": [
+        {
+          "label": "Google Search Central — Optimizing your website for generative AI features (first published 2026-05-15, updated 2026-07-10)",
+          "url": "https://developers.google.com/search/docs/appearance/ai-features"
+        },
+        {
+          "label": "Cloudflare — crawl-to-refer ratios for AI crawlers",
+          "url": "https://blog.cloudflare.com/crawlers-click-ai-bots-training"
+        }
+      ],
+      "measured": null
+    },
+    {
+      "id": "indexable",
+      "pillar": "crawl",
+      "label": "Page is indexable",
+      "points": 10,
+      "earned": 10,
+      "score": 1,
+      "status": "pass",
+      "weight": 10,
+      "evidence": [
+        "No noindex in meta robots or X-Robots-Tag",
+        "index,follow,max-snippet:-1,max-image-preview:large"
+      ],
+      "fix": null,
+      "strength": "strong",
+      "sources": [
+        {
+          "label": "Google Search Central — Optimizing your website for generative AI features (first published 2026-05-15, updated 2026-07-10)",
+          "url": "https://developers.google.com/search/docs/appearance/ai-features"
+        }
+      ],
+      "measured": null
+    },
+    {
+      "id": "snippet-eligible",
+      "pillar": "crawl",
+      "label": "Snippet-eligible (AI features can use the text)",
+      "points": 7,
+      "earned": 7,
+      "score": 1,
+      "status": "pass",
+      "weight": 7,
+      "evidence": [
+        "No nosnippet, data-nosnippet or max-snippet limits",
+        "Google: a page must be “eligible to be shown in Google Search with a snippet” to appear in AI Overviews or AI Mode"
+      ],
+      "fix": null,
+      "strength": "strong",
+      "sources": [
+        {
+          "label": "Google Search Central — Optimizing your website for generative AI features (first published 2026-05-15, updated 2026-07-10)",
+          "url": "https://developers.google.com/search/docs/appearance/ai-features"
+        },
+        {
+          "label": "Google Search Central — Meta robots / nosnippet, data-nosnippet, max-snippet",
+          "url": "https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag"
+        }
+      ],
+      "measured": null
+    },
+    {
+      "id": "copilot-controls",
+      "pillar": "crawl",
+      "label": "Copilot / grounding permissions are open",
+      "points": 6,
+      "earned": 6,
+      "score": 1,
+      "status": "pass",
+      "weight": 6,
+      "evidence": [
+        "No NOARCHIVE and no ai-grounding: disallow",
+        "No NOCACHE, NOSNIPPET or unavailable_after",
+        "No page-level AI preference set — Microsoft’s default is to allow both grounding and training",
+        "No data-snippet markup (Bing supports it since 2025-10-15; it marks the passage Copilot should quote)"
+      ],
+      "fix": null,
+      "strength": "strong",
+      "sources": [
+        {
+          "label": "Bing Webmaster Guidelines, rewritten February 2026 (covers Bing search, Copilot and the grounding API)",
+          "url": "https://www.bing.com/webmasters/help/webmasters-guidelines-30fba23a"
+        },
+        {
+          "label": "Bing Webmaster tools — AI Performance report and the 2026 AI preference controls (grounding vs training)",
+          "url": "https://blogs.bing.com/webmaster"
+        },
+        {
+          "label": "Google Search Central — Meta robots / nosnippet, data-nosnippet, max-snippet",
+          "url": "https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag"
+        }
+      ],
+      "measured": null
+    },
+    {
+      "id": "crawler-policy-explicit",
+      "pillar": "crawl",
+      "label": "robots.txt names the retrieval crawlers explicitly",
+      "points": 4,
+      "earned": 2,
+      "score": 0.5,
+      "status": "warn",
+      "weight": 4,
+      "evidence": [
+        "No retrieval crawler named; only wildcard rules or none",
+        "8 retrieval tokens checked: Googlebot, Bingbot, MSNbot, OAI-SearchBot, Claude-SearchBot, PerplexityBot, Applebot, DuckAssistBot…"
+      ],
+      "fix": "Name the crawlers you actually mean (OAI-SearchBot, Claude-SearchBot, PerplexityBot, Bingbot) instead of relying on a wildcard. A wildcard is a decision you did not make.",
+      "strength": "strong",
+      "sources": [
+        {
+          "label": "OpenAI — Overview of OpenAI crawlers (2026)",
+          "url": "https://platform.openai.com/docs/bots"
+        },
+        {
+          "label": "Anthropic — Crawler documentation and bots.json (2026)",
+          "url": "https://support.claude.com/en/articles/8896518"
+        },
+        {
+          "label": "RFC 9309 — Robots Exclusion Protocol",
+          "url": "https://www.rfc-editor.org/rfc/rfc9309"
+        }
+      ],
+      "measured": null
+    },
+    {
+      "id": "canonical",
+      "pillar": "crawl",
+      "label": "Canonical points at this page",
+      "points": 6,
+      "earned": 6,
+      "score": 1,
+      "status": "pass",
+      "weight": 6,
+      "evidence": [
+        "rel=canonical → http://localhost:33999/strong"
+      ],
+      "fix": null,
+      "strength": "mixed",
+      "sources": [
+        {
+          "label": "Google Search Central — Optimizing your website for generative AI features (first published 2026-05-15, updated 2026-07-10)",
+          "url": "https://developers.google.com/search/docs/appearance/ai-features"
+        }
+      ],
+      "measured": null
+    },
+    {
+      "id": "text-in-html",
+      "pillar": "crawl",
+      "label": "Content is in the HTML, not only in JavaScript",
+      "points": 11,
+      "earned": 11,
+      "score": 1,
+      "status": "pass",
+      "weight": 11,
+      "evidence": [
+        "658 readable words in the fetched HTML",
+        "1 script tags, 1 KB inline JS"
+      ],
+      "fix": null,
+      "strength": "strong",
+      "sources": [
+        {
+          "label": "Google Search Central — Optimizing your website for generative AI features (first published 2026-05-15, updated 2026-07-10)",
+          "url": "https://developers.google.com/search/docs/appearance/ai-features"
+        },
+        {
+          "label": "Kumar et al., GEO-16: audit framework for AI citation (arXiv 2509.10762)",
+          "url": "https://arxiv.org/abs/2509.10762"
+        }
+      ],
+      "measured": null
+    },
+    {
+      "id": "robots-txt",
+      "pillar": "crawl",
+      "label": "robots.txt exists and is not a blanket block",
+      "points": 5,
+      "earned": 5,
+      "score": 1,
+      "status": "pass",
+      "weight": 5,
+      "evidence": [
+        "robots.txt: 200, 67 bytes, 1 user-agent groups"
+      ],
+      "fix": null,
+      "strength": "strong",
+      "sources": [
+        {
+          "label": "RFC 9309 — Robots Exclusion Protocol",
+          "url": "https://www.rfc-editor.org/rfc/rfc9309"
+        },
+        {
+          "label": "Google Search Central — robots.txt specifications",
+          "url": "https://developers.google.com/search/docs/crawling-indexing/robots/intro"
+        }
+      ],
+      "measured": null
+    },
+    {
+      "id": "sitemap",
+      "pillar": "crawl",
+      "label": "XML sitemap declared and reachable",
+      "points": 5,
+      "earned": 5,
+      "score": 1,
+      "status": "pass",
+      "weight": 5,
+      "evidence": [
+        "Declared in robots.txt: http://localhost:33999/sitemap.xml",
+        "2 URLs listed",
+        "Newest lastmod: 2026-12-02"
+      ],
+      "fix": null,
+      "strength": "strong",
+      "sources": [
+        {
+          "label": "Google Search Central — robots.txt specifications",
+          "url": "https://developers.google.com/search/docs/crawling-indexing/robots/intro"
+        }
+      ],
+      "measured": null
+    },
+    {
+      "id": "https-hsts",
+      "pillar": "crawl",
+      "label": "HTTPS with HSTS",
+      "points": 4,
+      "earned": 0,
+      "score": 0,
+      "status": "fail",
+      "weight": 4,
+      "evidence": [
+        "Not HTTPS",
+        "No Strict-Transport-Security header"
+      ],
+      "fix": "Serve over HTTPS.",
+      "strength": "mixed",
+      "sources": [
+        {
+          "label": "Google Search Central — Optimizing your website for generative AI features (first published 2026-05-15, updated 2026-07-10)",
+          "url": "https://developers.google.com/search/docs/appearance/ai-features"
+        }
+      ],
+      "measured": null
+    },
+    {
+      "id": "title",
+      "pillar": "seo",
+      "label": "Title tag is present, specific and the right length",
+      "points": 12,
+      "earned": 9,
+      "score": 0.75,
+      "status": "warn",
+      "weight": 12,
+      "evidence": [
+        "“How much does a heat pump cost in 2026? Measured install prices | Northline”",
+        "75 characters, 13 words",
+        "Uses a separator (brand or qualifier present)"
+      ],
+      "fix": "Write a title that names the thing and the qualifier a person would type — 50–60 characters. Cited pages’ titles match the prompt far more closely than uncited ones (Ahrefs: 0.602 vs 0.484 similarity).",
+      "strength": "strong",
+      "sources": [
+        {
+          "label": "Google Search Central — Optimizing your website for generative AI features (first published 2026-05-15, updated 2026-07-10)",
+          "url": "https://developers.google.com/search/docs/appearance/ai-features"
+        },
+        {
+          "label": "AirOps, From Retrieved to Cited — 7,500 prompts / 217,508 pages (2026)"
+        }
+      ],
+      "measured": {
+        "length": 75
+      }
+    },
+    {
+      "id": "meta-description",
+      "pillar": "seo",
+      "label": "Meta description exists and is sized for a snippet",
+      "points": 9,
+      "earned": 9,
+      "score": 1,
+      "status": "pass",
+      "weight": 9,
+      "evidence": [
+        "153 characters",
+        "Air-source heat pump installs cost £7,400 on average across 312 jobs we completed in 2026, from £4,900 for a 5 kW system to £14,200 for a 14 kW retrofit."
+      ],
+      "fix": null,
+      "strength": "mixed",
+      "sources": [
+        {
+          "label": "Google Search Central — Optimizing your website for generative AI features (first published 2026-05-15, updated 2026-07-10)",
+          "url": "https://developers.google.com/search/docs/appearance/ai-features"
+        }
+      ],
+      "measured": null
+    },
+    {
+      "id": "h1",
+      "pillar": "seo",
+      "label": "Exactly one H1 that names the topic",
+      "points": 9,
+      "earned": 9,
+      "score": 1,
+      "status": "pass",
+      "weight": 9,
+      "evidence": [
+        "1 H1 element(s)",
+        "“How much does a heat pump cost in 2026?”"
+      ],
+      "fix": null,
+      "strength": "mixed",
+      "sources": [
+        {
+          "label": "Kumar et al., GEO-16: audit framework for AI citation (arXiv 2509.10762)",
+          "url": "https://arxiv.org/abs/2509.10762"
+        }
+      ],
+      "measured": null
+    },
+    {
+      "id": "heading-structure",
+      "pillar": "seo",
+      "label": "Heading hierarchy is complete",
+      "points": 9,
+      "earned": 9,
+      "score": 1,
+      "status": "pass",
+      "weight": 9,
+      "evidence": [
+        "13 headings: h1:1 h2:9 h3:3 h4:0 h5:0 h6:0",
+        "No level skips"
+      ],
+      "fix": null,
+      "strength": "strong",
+      "sources": [
+        {
+          "label": "SISTRIX matched-pair study, 96,418 URLs / 17,380 domains (Q2 2026)"
+        },
+        {
+          "label": "Kumar et al., GEO-16: audit framework for AI citation (arXiv 2509.10762)",
+          "url": "https://arxiv.org/abs/2509.10762"
+        }
+      ],
+      "measured": null
+    },
+    {
+      "id": "content-depth",
+      "pillar": "seo",
+      "label": "Enough substance to answer the question",
+      "points": 7,
+      "earned": 5.6,
+      "score": 0.8,
+      "status": "warn",
+      "weight": 7,
+      "evidence": [
+        "~628 words of main content",
+        "22 text blocks"
+      ],
+      "fix": null,
+      "strength": "mixed",
+      "sources": [
+        {
+          "label": "Ahrefs — 17M citation dates, freshness analysis (2026)"
+        },
+        {
+          "label": "Google Search Central — Optimizing your website for generative AI features (first published 2026-05-15, updated 2026-07-10)",
+          "url": "https://developers.google.com/search/docs/appearance/ai-features"
+        }
+      ],
+      "measured": null
+    },
+    {
+      "id": "internal-links",
+      "pillar": "seo",
+      "label": "Internal links with descriptive anchors",
+      "points": 8,
+      "earned": 4.8,
+      "score": 0.6,
+      "status": "warn",
+      "weight": 8,
+      "evidence": [
+        "8 internal links",
+        "1 with 2+ word anchors"
+      ],
+      "fix": "Link related pages by name (“pricing”, “the 2026 benchmark”), not “click here”. Internal links are how both crawlers and query fan-out find the rest of the topic.",
+      "strength": "strong",
+      "sources": [
+        {
+          "label": "Google Search Central — Optimizing your website for generative AI features (first published 2026-05-15, updated 2026-07-10)",
+          "url": "https://developers.google.com/search/docs/appearance/ai-features"
+        }
+      ],
+      "measured": null
+    },
+    {
+      "id": "image-alt",
+      "pillar": "seo",
+      "label": "Images carry alt text",
+      "points": 5,
+      "earned": 5,
+      "score": 1,
+      "status": "pass",
+      "weight": 5,
+      "evidence": [
+        "1 images, 0 with no alt attribute at all"
+      ],
+      "fix": null,
+      "strength": "mixed",
+      "sources": [
+        {
+          "label": "Google Search Central — Optimizing your website for generative AI features (first published 2026-05-15, updated 2026-07-10)",
+          "url": "https://developers.google.com/search/docs/appearance/ai-features"
+        }
+      ],
+      "measured": null
+    },
+    {
+      "id": "structured-data",
+      "pillar": "seo",
+      "label": "Structured data describes the page",
+      "points": 9,
+      "earned": 9,
+      "score": 1,
+      "status": "pass",
+      "weight": 9,
+      "evidence": [
+        "1 JSON-LD block(s)",
+        "Types: article, person, organization, faqpage, question"
+      ],
+      "fix": null,
+      "strength": "mixed",
+      "sources": [
+        {
+          "label": "Google Search Central — Optimizing your website for generative AI features (first published 2026-05-15, updated 2026-07-10)",
+          "url": "https://developers.google.com/search/docs/appearance/ai-features"
+        },
+        {
+          "label": "Ahrefs — schema markup A/B, 1,885 pages vs 4,000 controls (2026)"
+        },
+        {
+          "label": "Kumar et al., GEO-16: audit framework for AI citation (arXiv 2509.10762)",
+          "url": "https://arxiv.org/abs/2509.10762"
+        }
+      ],
+      "measured": null
+    },
+    {
+      "id": "schema-matches-text",
+      "pillar": "seo",
+      "label": "Structured data matches the visible text",
+      "points": 6,
+      "earned": 6,
+      "score": 1,
+      "status": "pass",
+      "weight": 6,
+      "evidence": [
+        "Headline and author in markup appear in the page text",
+        "Google lists this explicitly as a best practice for AI features"
+      ],
+      "fix": null,
+      "strength": "strong",
+      "sources": [
+        {
+          "label": "Google Search Central — Optimizing your website for generative AI features (first published 2026-05-15, updated 2026-07-10)",
+          "url": "https://developers.google.com/search/docs/appearance/ai-features"
+        }
+      ],
+      "measured": null
+    },
+    {
+      "id": "document-basics",
+      "pillar": "seo",
+      "label": "Language, viewport and encoding declared",
+      "points": 5,
+      "earned": 5,
+      "score": 1,
+      "status": "pass",
+      "weight": 5,
+      "evidence": [
+        "lang=\"en\"",
+        "viewport present",
+        "charset: utf-8"
+      ],
+      "fix": null,
+      "strength": "strong",
+      "sources": [
+        {
+          "label": "Kumar et al., GEO-16: audit framework for AI citation (arXiv 2509.10762)",
+          "url": "https://arxiv.org/abs/2509.10762"
+        }
+      ],
+      "measured": null
+    },
+    {
+      "id": "social-cards",
+      "pillar": "seo",
+      "label": "Open Graph / Twitter card metadata",
+      "points": 5,
+      "earned": 5,
+      "score": 1,
+      "status": "pass",
+      "weight": 5,
+      "evidence": [
+        "og:title present",
+        "og:image present",
+        "twitter:card=summary_large_image"
+      ],
+      "fix": null,
+      "strength": "mixed",
+      "sources": [
+        {
+          "label": "Google Search Central — Optimizing your website for generative AI features (first published 2026-05-15, updated 2026-07-10)",
+          "url": "https://developers.google.com/search/docs/appearance/ai-features"
+        }
+      ],
+      "measured": null
+    },
+    {
+      "id": "page-experience",
+      "pillar": "seo",
+      "label": "Page-weight and loading proxies",
+      "points": 8,
+      "earned": 8,
+      "score": 1,
+      "status": "pass",
+      "weight": 8,
+      "evidence": [
+        "7 KB of HTML",
+        "1 external/script tags",
+        "0 render-blocking"
+      ],
+      "fix": null,
+      "strength": "mixed",
+      "sources": [
+        {
+          "label": "Google Search Central — Optimizing your website for generative AI features (first published 2026-05-15, updated 2026-07-10)",
+          "url": "https://developers.google.com/search/docs/appearance/ai-features"
+        },
+        {
+          "label": "Kumar et al., GEO-16: audit framework for AI citation (arXiv 2509.10762)",
+          "url": "https://arxiv.org/abs/2509.10762"
+        }
+      ],
+      "measured": null
+    },
+    {
+      "id": "hidden-text",
+      "pillar": "seo",
+      "label": "No hidden text and no prompt injection",
+      "points": 6,
+      "earned": 6,
+      "score": 1,
+      "status": "pass",
+      "weight": 6,
+      "evidence": [
+        "No display:none / visibility:hidden / aria-hidden text blocks found",
+        "No instruction-like phrases aimed at a model"
+      ],
+      "fix": null,
+      "strength": "strong",
+      "sources": [
+        {
+          "label": "Bing Webmaster Guidelines, rewritten February 2026 (covers Bing search, Copilot and the grounding API)",
+          "url": "https://www.bing.com/webmasters/help/webmasters-guidelines-30fba23a"
+        },
+        {
+          "label": "Google Search Central — Meta robots / nosnippet, data-nosnippet, max-snippet",
+          "url": "https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag"
+        }
+      ],
+      "measured": null
+    },
+    {
+      "id": "url-quality",
+      "pillar": "seo",
+      "label": "URL is readable and stable",
+      "points": 4,
+      "earned": 4,
+      "score": 1,
+      "status": "pass",
+      "weight": 4,
+      "evidence": [
+        "Path: /strong",
+        "1 segment(s)"
+      ],
+      "fix": null,
+      "strength": "mixed",
+      "sources": [
+        {
+          "label": "AirOps, From Retrieved to Cited — 7,500 prompts / 217,508 pages (2026)"
+        }
+      ],
+      "measured": null
+    },
+    {
+      "id": "hreflang",
+      "pillar": "seo",
+      "label": "hreflang set is complete",
+      "points": 4,
+      "earned": 4,
+      "score": 1,
+      "status": "pass",
+      "weight": 4,
+      "evidence": [
+        "2 hreflang links",
+        "x-default present"
+      ],
+      "fix": null,
+      "strength": "mixed",
+      "sources": [
+        {
+          "label": "Google Search Central — Optimizing your website for generative AI features (first published 2026-05-15, updated 2026-07-10)",
+          "url": "https://developers.google.com/search/docs/appearance/ai-features"
+        }
+      ],
+      "measured": null
+    },
+    {
+      "id": "answer-first",
+      "pillar": "aeo",
+      "label": "The answer appears in the first paragraph",
+      "points": 12,
+      "earned": 12,
+      "score": 1,
+      "status": "pass",
+      "weight": 12,
+      "evidence": [
+        "Opening block: 42 words",
+        "“A typical air-source heat pump install cost £7,400 in 2026, based on 312 jobs our engineers completed between January and November. The range ran from £4,900 for a 5 kW system to £14,200 for…”"
+      ],
+      "fix": null,
+      "strength": "strong",
+      "sources": [
+        {
+          "label": "AirOps, From Retrieved to Cited — 7,500 prompts / 217,508 pages (2026)"
+        },
+        {
+          "label": "SISTRIX matched-pair study, 96,418 URLs / 17,380 domains (Q2 2026)"
+        }
+      ],
+      "measured": null
+    },
+    {
+      "id": "answer-placement",
+      "pillar": "aeo",
+      "label": "The first substantive claim sits near the top",
+      "points": 10,
+      "earned": 10,
+      "score": 1,
+      "status": "pass",
+      "weight": 10,
+      "evidence": [
+        "First substantive claim starts at word 9 — 1% into 658 words",
+        "26 quantified claim(s) in the first 150 words",
+        "Long-context accuracy is U-shaped: relevant passages at the start score best, the middle worst (75.8% → 53.8% on the same task in Liu et al.).",
+        "“A typical air-source heat pump install cost £7,400 in 2026, based on 312 jobs our engineers completed between January and November. The range ran from £4,900 fo”"
+      ],
+      "fix": null,
+      "strength": "mixed",
+      "sources": [
+        {
+          "label": "Liu, Zhang & Liang, Lost in the Middle: How Language Models Use Long Contexts (TACL 2024, arXiv 2307.03172)",
+          "url": "https://arxiv.org/abs/2307.03172"
+        },
+        {
+          "label": "Bing Webmaster Guidelines, rewritten February 2026 (covers Bing search, Copilot and the grounding API)",
+          "url": "https://www.bing.com/webmasters/help/webmasters-guidelines-30fba23a"
+        }
+      ],
+      "measured": null
+    },
+    {
+      "id": "question-headings",
+      "pillar": "aeo",
+      "label": "Headings are phrased as the questions people ask",
+      "points": 12,
+      "earned": 12,
+      "score": 1,
+      "status": "pass",
+      "weight": 12,
+      "evidence": [
+        "8 question-style H2–H4 out of 12",
+        "“What does a heat pump cost by system size?” · “Why is a heat pump more expensive in an old house?” · “How much does a heat pump cost to run?”"
+      ],
+      "fix": null,
+      "strength": "strong",
+      "sources": [
+        {
+          "label": "SISTRIX matched-pair study, 96,418 URLs / 17,380 domains (Q2 2026)"
+        },
+        {
+          "label": "Chen & Koudas, What Drives AI Citations? (University of Toronto, 2026)",
+          "url": "https://arxiv.org/abs/2610.15033"
+        }
+      ],
+      "measured": null
+    },
+    {
+      "id": "faq-block",
+      "pillar": "aeo",
+      "label": "A structured Q&A block exists",
+      "points": 8,
+      "earned": 8,
+      "score": 1,
+      "status": "pass",
+      "weight": 8,
+      "evidence": [
+        "FAQPage / QAPage schema present",
+        "9 question headings, 0 <details> blocks",
+        "FAQ rich results were retired in Google Search on 2026-05-07 — the Q&A structure still helps machines parse the page, the rich result does not exist anymore"
+      ],
+      "fix": null,
+      "strength": "mixed",
+      "sources": [
+        {
+          "label": "TJ Digital — 193,507 AI answers / 943,673 citations (Aug–Oct 2026)"
+        },
+        {
+          "label": "AirOps, From Retrieved to Cited — 7,500 prompts / 217,508 pages (2026)"
+        }
+      ],
+      "measured": null
+    },
+    {
+      "id": "paragraph-size",
+      "pillar": "aeo",
+      "label": "Paragraphs are short enough to extract",
+      "points": 10,
+      "earned": 10,
+      "score": 1,
+      "status": "pass",
+      "weight": 10,
+      "evidence": [
+        "Median paragraph: 33 words across 11 paragraphs",
+        "7 paragraphs read as self-contained (no dangling pronouns)"
+      ],
+      "fix": null,
+      "strength": "strong",
+      "sources": [
+        {
+          "label": "Liu, Zhang & Liang, Evaluating Verifiability in Generative Search Engines (EMNLP 2023 Findings)",
+          "url": "https://arxiv.org/abs/2304.09848"
+        },
+        {
+          "label": "AirOps, From Retrieved to Cited — 7,500 prompts / 217,508 pages (2026)"
+        }
+      ],
+      "measured": null
+    },
+    {
+      "id": "extractable-passages",
+      "pillar": "aeo",
+      "label": "Passages are citation-ready",
+      "points": 12,
+      "earned": 12,
+      "score": 1,
+      "status": "pass",
+      "weight": 12,
+      "evidence": [
+        "6 passages are self-contained, 30–95 words and carry a number or an attribution",
+        "Example: “A typical air-source heat pump install cost £7,400 in 2026, based on 312 jobs our engineers completed between January and November. The range ran from £4,900 for a 5 kW s…”",
+        "75% of ~170-word retrieval chunks would stand alone"
+      ],
+      "fix": null,
+      "strength": "strong",
+      "sources": [
+        {
+          "label": "Liu, Zhang & Liang, Evaluating Verifiability in Generative Search Engines (EMNLP 2023 Findings)",
+          "url": "https://arxiv.org/abs/2304.09848"
+        },
+        {
+          "label": "Aggarwal et al., GEO: Generative Engine Optimization (KDD 2024, arXiv 2311.09735)",
+          "url": "https://arxiv.org/abs/2311.09735"
+        }
+      ],
+      "measured": null
+    },
+    {
+      "id": "lists",
+      "pillar": "aeo",
+      "label": "Lists carry steps and options",
+      "points": 8,
+      "earned": 8,
+      "score": 1,
+      "status": "pass",
+      "weight": 8,
+      "evidence": [
+        "8 list items (1 ordered, 1 unordered)"
+      ],
+      "fix": null,
+      "strength": "strong",
+      "sources": [
+        {
+          "label": "SISTRIX matched-pair study, 96,418 URLs / 17,380 domains (Q2 2026)"
+        },
+        {
+          "label": "AirOps, From Retrieved to Cited — 7,500 prompts / 217,508 pages (2026)"
+        }
+      ],
+      "measured": null
+    },
+    {
+      "id": "tables",
+      "pillar": "aeo",
+      "label": "A real table is used for comparisons",
+      "points": 10,
+      "earned": 10,
+      "score": 1,
+      "status": "pass",
+      "weight": 10,
+      "evidence": [
+        "1 table(s), 5 rows, 4 header cells",
+        "Header row present — machine-readable"
+      ],
+      "fix": null,
+      "strength": "strong",
+      "sources": [
+        {
+          "label": "SISTRIX matched-pair study, 96,418 URLs / 17,380 domains (Q2 2026)"
+        },
+        {
+          "label": "TJ Digital — 193,507 AI answers / 943,673 citations (Aug–Oct 2026)"
+        }
+      ],
+      "measured": null
+    },
+    {
+      "id": "summary-block",
+      "pillar": "aeo",
+      "label": "A summary or TL;DR near the top",
+      "points": 8,
+      "earned": 8,
+      "score": 1,
+      "status": "pass",
+      "weight": 8,
+      "evidence": [
+        "Found at h2: “Key takeaways”"
+      ],
+      "fix": null,
+      "strength": "mixed",
+      "sources": [
+        {
+          "label": "SISTRIX matched-pair study, 96,418 URLs / 17,380 domains (Q2 2026)"
+        },
+        {
+          "label": "Chen & Koudas, What Drives AI Citations? (University of Toronto, 2026)",
+          "url": "https://arxiv.org/abs/2610.15033"
+        }
+      ],
+      "measured": null
+    },
+    {
+      "id": "readability",
+      "pillar": "aeo",
+      "label": "Sentences are readable",
+      "points": 8,
+      "earned": 8,
+      "score": 1,
+      "status": "pass",
+      "weight": 8,
+      "evidence": [
+        "Average sentence: 15 words",
+        "3% of sentences exceed 28 words",
+        "32 sentences measured"
+      ],
+      "fix": null,
+      "strength": "strong",
+      "sources": [
+        {
+          "label": "Aggarwal et al., GEO: Generative Engine Optimization (KDD 2024, arXiv 2311.09735)",
+          "url": "https://arxiv.org/abs/2311.09735"
+        },
+        {
+          "label": "AirOps, From Retrieved to Cited — 7,500 prompts / 217,508 pages (2026)"
+        }
+      ],
+      "measured": null
+    },
+    {
+      "id": "semantic-html",
+      "pillar": "aeo",
+      "label": "Semantic landmarks are used",
+      "points": 5,
+      "earned": 5,
+      "score": 1,
+      "status": "pass",
+      "weight": 5,
+      "evidence": [
+        "main:yes article:yes nav:yes footer:yes",
+        "ARIA labels present"
+      ],
+      "fix": null,
+      "strength": "strong",
+      "sources": [
+        {
+          "label": "Kumar et al., GEO-16: audit framework for AI citation (arXiv 2509.10762)",
+          "url": "https://arxiv.org/abs/2509.10762"
+        }
+      ],
+      "measured": null
+    },
+    {
+      "id": "statistics",
+      "pillar": "geo",
+      "label": "Quantitative claims, not adjectives",
+      "points": 12,
+      "earned": 12,
+      "score": 1,
+      "status": "pass",
+      "weight": 12,
+      "evidence": [
+        "82 numeric expressions in 658 words (62.3 per 500 words)",
+        "GEO paper: statistics addition +30.6% position-adjusted visibility, +22.8% subjective impression"
+      ],
+      "fix": null,
+      "strength": "strong",
+      "sources": [
+        {
+          "label": "Aggarwal et al., GEO: Generative Engine Optimization (KDD 2024, arXiv 2311.09735)",
+          "url": "https://arxiv.org/abs/2311.09735"
+        },
+        {
+          "label": "AirOps, From Retrieved to Cited — 7,500 prompts / 217,508 pages (2026)"
+        }
+      ],
+      "measured": null
+    },
+    {
+      "id": "claim-provenance",
+      "pillar": "geo",
+      "label": "Numbers carry their source in the same paragraph",
+      "points": 7,
+      "earned": 1.4,
+      "score": 0.2,
+      "status": "fail",
+      "weight": 7,
+      "evidence": [
+        "2 of 21 statistic-bearing paragraphs also name a source (10%)",
+        "Stanford verifiability study: only ~52% of generated citation sentences were fully supported by the cited source — engines prefer text that is checkable without a second fetch",
+        "Bing’s 2026 guidelines ask for facts that can be verified independently on the URL itself"
+      ],
+      "fix": "Put the source next to the number, not in a references list at the bottom. A quoting model will drop a figure it cannot attribute in the sentence it is copying.",
+      "strength": "mixed",
+      "sources": [
+        {
+          "label": "Liu, Zhang & Liang, Evaluating Verifiability in Generative Search Engines (EMNLP 2023 Findings)",
+          "url": "https://arxiv.org/abs/2304.09848"
+        },
+        {
+          "label": "Bing Webmaster Guidelines, rewritten February 2026 (covers Bing search, Copilot and the grounding API)",
+          "url": "https://www.bing.com/webmasters/help/webmasters-guidelines-30fba23a"
+        }
+      ],
+      "measured": null
+    },
+    {
+      "id": "citations",
+      "pillar": "geo",
+      "label": "Claims are attributed to sources",
+      "points": 12,
+      "earned": 5.4,
+      "score": 0.45,
+      "status": "warn",
+      "weight": 12,
+      "evidence": [
+        "2 outbound links to other sites, 0 to primary or institutional sources",
+        "4 attribution phrases (“according to”, “research from”, …)",
+        "GEO paper: cite sources +27.5% position-adjusted visibility"
+      ],
+      "fix": "Link the claim to the thing that made it: the study, the dataset, the price list. A citable page cites; that is what makes its own sentences quotable.",
+      "strength": "strong",
+      "sources": [
+        {
+          "label": "Aggarwal et al., GEO: Generative Engine Optimization (KDD 2024, arXiv 2311.09735)",
+          "url": "https://arxiv.org/abs/2311.09735"
+        },
+        {
+          "label": "Liu, Zhang & Liang, Evaluating Verifiability in Generative Search Engines (EMNLP 2023 Findings)",
+          "url": "https://arxiv.org/abs/2304.09848"
+        }
+      ],
+      "measured": null
+    },
+    {
+      "id": "quotations",
+      "pillar": "geo",
+      "label": "Direct quotations from named people",
+      "points": 10,
+      "earned": 10,
+      "score": 1,
+      "status": "pass",
+      "weight": 10,
+      "evidence": [
+        "1 <blockquote>, 2 quoted spans",
+        "Attribution language present near quotes",
+        "GEO paper’s single strongest method: quotation addition +40.9% visibility"
+      ],
+      "fix": null,
+      "strength": "strong",
+      "sources": [
+        {
+          "label": "Aggarwal et al., GEO: Generative Engine Optimization (KDD 2024, arXiv 2311.09735)",
+          "url": "https://arxiv.org/abs/2311.09735"
+        }
+      ],
+      "measured": null
+    },
+    {
+      "id": "original-data",
+      "pillar": "geo",
+      "label": "First-hand data or experience",
+      "points": 9,
+      "earned": 9,
+      "score": 1,
+      "status": "pass",
+      "weight": 9,
+      "evidence": [
+        "5 first-hand signal(s) (“we tested”, “our data”, …)",
+        "Google’s guidance asks for \"non-commodity\" content: first-hand experience, not restated common knowledge"
+      ],
+      "fix": null,
+      "strength": "strong",
+      "sources": [
+        {
+          "label": "Google Search Central — Optimizing your website for generative AI features (first published 2026-05-15, updated 2026-07-10)",
+          "url": "https://developers.google.com/search/docs/appearance/ai-features"
+        },
+        {
+          "label": "Aggarwal et al., GEO: Generative Engine Optimization (KDD 2024, arXiv 2311.09735)",
+          "url": "https://arxiv.org/abs/2311.09735"
+        }
+      ],
+      "measured": null
+    },
+    {
+      "id": "author",
+      "pillar": "geo",
+      "label": "A named author with credentials",
+      "points": 12,
+      "earned": 12,
+      "score": 1,
+      "status": "pass",
+      "weight": 12,
+      "evidence": [
+        "Author: Priya Raman (json-ld author)",
+        "4 sameAs profile links",
+        "Job title: Lead heating engineer"
+      ],
+      "fix": null,
+      "strength": "strong",
+      "sources": [
+        {
+          "label": "SISTRIX matched-pair study, 96,418 URLs / 17,380 domains (Q2 2026)"
+        },
+        {
+          "label": "TJ Digital — 193,507 AI answers / 943,673 citations (Aug–Oct 2026)"
+        }
+      ],
+      "measured": null
+    },
+    {
+      "id": "freshness",
+      "pillar": "geo",
+      "label": "Visible dates and recent updates",
+      "points": 12,
+      "earned": 12,
+      "score": 1,
+      "status": "pass",
+      "weight": 12,
+      "evidence": [
+        "Newest date found: 2026-12-02 (23 days old)",
+        "Current year (2026) appears in the title or H1",
+        "Matched pairs: current year in title >2× odds of citation; update within 12 months +88% odds"
+      ],
+      "fix": null,
+      "strength": "strong",
+      "sources": [
+        {
+          "label": "TJ Digital — 193,507 AI answers / 943,673 citations (Aug–Oct 2026)"
+        },
+        {
+          "label": "SISTRIX matched-pair study, 96,418 URLs / 17,380 domains (Q2 2026)"
+        },
+        {
+          "label": "Ahrefs — 17M citation dates, freshness analysis (2026)"
+        }
+      ],
+      "measured": null
+    },
+    {
+      "id": "entity",
+      "pillar": "geo",
+      "label": "The publisher entity is unambiguous",
+      "points": 8,
+      "earned": 8,
+      "score": 1,
+      "status": "pass",
+      "weight": 8,
+      "evidence": [
+        "Organization / WebSite entity in JSON-LD",
+        "sameAs: https://www.linkedin.com/in/priya-raman, https://github.com/priyaraman, https://www.linkedin.com/company/northline"
+      ],
+      "fix": null,
+      "strength": "mixed",
+      "sources": [
+        {
+          "label": "Google Search Central — Optimizing your website for generative AI features (first published 2026-05-15, updated 2026-07-10)",
+          "url": "https://developers.google.com/search/docs/appearance/ai-features"
+        },
+        {
+          "label": "Kumar et al., GEO-16: audit framework for AI citation (arXiv 2509.10762)",
+          "url": "https://arxiv.org/abs/2509.10762"
+        }
+      ],
+      "measured": null
+    },
+    {
+      "id": "topical-depth",
+      "pillar": "geo",
+      "label": "Covers the sub-questions, not only the head term",
+      "points": 7,
+      "earned": 7,
+      "score": 1,
+      "status": "pass",
+      "weight": 7,
+      "evidence": [
+        "9 H2 sections covering the topic",
+        "Query fan-out splits one question into several concurrent searches, so each sub-question is a separate slot to win"
+      ],
+      "fix": null,
+      "strength": "strong",
+      "sources": [
+        {
+          "label": "Google Search Central — Optimizing your website for generative AI features (first published 2026-05-15, updated 2026-07-10)",
+          "url": "https://developers.google.com/search/docs/appearance/ai-features"
+        }
+      ],
+      "measured": null
+    },
+    {
+      "id": "one-topic",
+      "pillar": "geo",
+      "label": "One topic per URL",
+      "points": 5,
+      "earned": 5,
+      "score": 1,
+      "status": "pass",
+      "weight": 5,
+      "evidence": [
+        "9 H2 sections; the largest holds 17% of the section text",
+        "Largest section: “Why is a heat pump more expensive in an old house?”",
+        "Bing’s 2026 guidelines: keep one topic per URL — a page that spans several intents is a weaker grounding match for each of them"
+      ],
+      "fix": null,
+      "strength": "mixed",
+      "sources": [
+        {
+          "label": "Bing Webmaster Guidelines, rewritten February 2026 (covers Bing search, Copilot and the grounding API)",
+          "url": "https://www.bing.com/webmasters/help/webmasters-guidelines-30fba23a"
+        }
+      ],
+      "measured": null
+    },
+    {
+      "id": "llms-txt",
+      "pillar": "geo",
+      "label": "llms.txt published (low impact, reported for completeness)",
+      "points": 2,
+      "earned": 2,
+      "score": 1,
+      "status": "pass",
+      "weight": 2,
+      "evidence": [
+        "/llms.txt found: 0 KB, 2 links",
+        "Google: publishing one “will neither harm nor help ... Google Search ignores them”",
+        "Ahrefs 2026: 28% of 137,210 domains publish one; 97% of those files received zero requests in a month"
+      ],
+      "fix": null,
+      "strength": "google-null",
+      "sources": [
+        {
+          "label": "Google Search Central — Optimizing your website for generative AI features (first published 2026-05-15, updated 2026-07-10)",
+          "url": "https://developers.google.com/search/docs/appearance/ai-features"
+        },
+        {
+          "label": "llmstxt.org — the llms.txt proposal (Jeremy Howard, Sept 2024)",
+          "url": "https://llmstxt.org/"
+        },
+        {
+          "label": "Ahrefs — 137,210 domains, llms.txt request data (2026)"
+        }
+      ],
+      "measured": null
+    },
+    {
+      "id": "keyword-stuffing",
+      "pillar": "geo",
+      "label": "No keyword stuffing",
+      "points": 4,
+      "earned": 2,
+      "score": 0.5,
+      "status": "warn",
+      "weight": 4,
+      "evidence": [
+        "Most repeated content word: “heat” ×8 (2.8% of 287 words)",
+        "GEO paper: keyword stuffing was the only tested method that scored below the unmodified baseline (−8.3%)"
+      ],
+      "fix": null,
+      "strength": "strong",
+      "sources": [
+        {
+          "label": "Aggarwal et al., GEO: Generative Engine Optimization (KDD 2024, arXiv 2311.09735)",
+          "url": "https://arxiv.org/abs/2311.09735"
+        },
+        {
+          "label": "Google Search Central — Optimizing your website for generative AI features (first published 2026-05-15, updated 2026-07-10)",
+          "url": "https://developers.google.com/search/docs/appearance/ai-features"
+        }
+      ],
+      "measured": null
+    },
+    {
+      "id": "chunkability",
+      "pillar": "geo",
+      "label": "Content survives being chunked",
+      "points": 6,
+      "earned": 4.5,
+      "score": 0.75,
+      "status": "warn",
+      "weight": 6,
+      "evidence": [
+        "4 approximate 170-word chunks, 3 stand alone (75%)",
+        "Google says there is “no requirement to break your content into tiny pieces” — this measures readability of the pieces, not a supposed chunk size"
+      ],
+      "fix": null,
+      "strength": "mixed",
+      "sources": [
+        {
+          "label": "Google Search Central — Optimizing your website for generative AI features (first published 2026-05-15, updated 2026-07-10)",
+          "url": "https://developers.google.com/search/docs/appearance/ai-features"
+        },
+        {
+          "label": "Liu, Zhang & Liang, Evaluating Verifiability in Generative Search Engines (EMNLP 2023 Findings)",
+          "url": "https://arxiv.org/abs/2304.09848"
+        }
+      ],
+      "measured": null
+    }
+  ],
+  "topFixes": [
+    {
+      "id": "citations",
+      "pillar": "geo",
+      "label": "Claims are attributed to sources",
+      "status": "warn",
+      "pointsLost": 6.6,
+      "fix": "Link the claim to the thing that made it: the study, the dataset, the price list. A citable page cites; that is what makes its own sentences quotable.",
+      "evidence": [
+        "2 outbound links to other sites, 0 to primary or institutional sources",
+        "4 attribution phrases (“according to”, “research from”, …)"
+      ],
+      "sources": [
+        {
+          "label": "Aggarwal et al., GEO: Generative Engine Optimization (KDD 2024, arXiv 2311.09735)",
+          "url": "https://arxiv.org/abs/2311.09735"
+        },
+        {
+          "label": "Liu, Zhang & Liang, Evaluating Verifiability in Generative Search Engines (EMNLP 2023 Findings)",
+          "url": "https://arxiv.org/abs/2304.09848"
+        }
+      ]
+    },
+    {
+      "id": "claim-provenance",
+      "pillar": "geo",
+      "label": "Numbers carry their source in the same paragraph",
+      "status": "fail",
+      "pointsLost": 5.6,
+      "fix": "Put the source next to the number, not in a references list at the bottom. A quoting model will drop a figure it cannot attribute in the sentence it is copying.",
+      "evidence": [
+        "2 of 21 statistic-bearing paragraphs also name a source (10%)",
+        "Stanford verifiability study: only ~52% of generated citation sentences were fully supported by the cited source — engines prefer text that is checkable without a second fetch"
+      ],
+      "sources": [
+        {
+          "label": "Liu, Zhang & Liang, Evaluating Verifiability in Generative Search Engines (EMNLP 2023 Findings)",
+          "url": "https://arxiv.org/abs/2304.09848"
+        },
+        {
+          "label": "Bing Webmaster Guidelines, rewritten February 2026 (covers Bing search, Copilot and the grounding API)",
+          "url": "https://www.bing.com/webmasters/help/webmasters-guidelines-30fba23a"
+        }
+      ]
+    },
+    {
+      "id": "https-hsts",
+      "pillar": "crawl",
+      "label": "HTTPS with HSTS",
+      "status": "fail",
+      "pointsLost": 4,
+      "fix": "Serve over HTTPS.",
+      "evidence": [
+        "Not HTTPS",
+        "No Strict-Transport-Security header"
+      ],
+      "sources": [
+        {
+          "label": "Google Search Central — Optimizing your website for generative AI features (first published 2026-05-15, updated 2026-07-10)",
+          "url": "https://developers.google.com/search/docs/appearance/ai-features"
+        }
+      ]
+    },
+    {
+      "id": "internal-links",
+      "pillar": "seo",
+      "label": "Internal links with descriptive anchors",
+      "status": "warn",
+      "pointsLost": 3.2,
+      "fix": "Link related pages by name (“pricing”, “the 2026 benchmark”), not “click here”. Internal links are how both crawlers and query fan-out find the rest of the topic.",
+      "evidence": [
+        "8 internal links",
+        "1 with 2+ word anchors"
+      ],
+      "sources": [
+        {
+          "label": "Google Search Central — Optimizing your website for generative AI features (first published 2026-05-15, updated 2026-07-10)",
+          "url": "https://developers.google.com/search/docs/appearance/ai-features"
+        }
+      ]
+    },
+    {
+      "id": "title",
+      "pillar": "seo",
+      "label": "Title tag is present, specific and the right length",
+      "status": "warn",
+      "pointsLost": 3,
+      "fix": "Write a title that names the thing and the qualifier a person would type — 50–60 characters. Cited pages’ titles match the prompt far more closely than uncited ones (Ahrefs: 0.602 vs 0.484 similarity).",
+      "evidence": [
+        "“How much does a heat pump cost in 2026? Measured install prices | Northline”",
+        "75 characters, 13 words"
+      ],
+      "sources": [
+        {
+          "label": "Google Search Central — Optimizing your website for generative AI features (first published 2026-05-15, updated 2026-07-10)",
+          "url": "https://developers.google.com/search/docs/appearance/ai-features"
+        },
+        {
+          "label": "AirOps, From Retrieved to Cited — 7,500 prompts / 217,508 pages (2026)"
+        }
+      ]
+    },
+    {
+      "id": "crawler-policy-explicit",
+      "pillar": "crawl",
+      "label": "robots.txt names the retrieval crawlers explicitly",
+      "status": "warn",
+      "pointsLost": 2,
+      "fix": "Name the crawlers you actually mean (OAI-SearchBot, Claude-SearchBot, PerplexityBot, Bingbot) instead of relying on a wildcard. A wildcard is a decision you did not make.",
+      "evidence": [
+        "No retrieval crawler named; only wildcard rules or none",
+        "8 retrieval tokens checked: Googlebot, Bingbot, MSNbot, OAI-SearchBot, Claude-SearchBot, PerplexityBot, Applebot, DuckAssistBot…"
+      ],
+      "sources": [
+        {
+          "label": "OpenAI — Overview of OpenAI crawlers (2026)",
+          "url": "https://platform.openai.com/docs/bots"
+        },
+        {
+          "label": "Anthropic — Crawler documentation and bots.json (2026)",
+          "url": "https://support.claude.com/en/articles/8896518"
+        },
+        {
+          "label": "RFC 9309 — Robots Exclusion Protocol",
+          "url": "https://www.rfc-editor.org/rfc/rfc9309"
+        }
+      ]
+    }
+  ],
+  "counts": {
+    "pass": 42,
+    "warn": 7,
+    "fail": 2,
+    "na": 0
+  },
+  "crawlerAccess": [
+    {
+      "ua": "Googlebot",
+      "label": "Googlebot",
+      "operator": "Google",
+      "purpose": "search",
+      "honors": "yes",
+      "impact": "Indexing and therefore AI Overviews and AI Mode. Google documents no separate AI crawler for these.",
+      "allowed": true,
+      "reason": "no rule in group \"*\" matches /strong"
+    },
+    {
+      "ua": "Google-Gemini",
+      "label": "Google-Gemini",
+      "operator": "Google",
+      "purpose": "user",
+      "honors": "no",
+      "impact": "Gemini fetching on a user’s behalf. Google’s user-triggered fetchers do not consult robots.txt.",
+      "allowed": true,
+      "reason": "no rule in group \"*\" matches /strong"
+    },
+    {
+      "ua": "Google-Agent",
+      "label": "Google-Agent",
+      "operator": "Google",
+      "purpose": "agent",
+      "honors": "no",
+      "impact": "Agentic browsing on a user’s behalf; robots.txt is not the control, network policy is.",
+      "allowed": true,
+      "reason": "no rule in group \"*\" matches /strong"
+    },
+    {
+      "ua": "Google-Extended",
+      "label": "Google-Extended",
+      "operator": "Google",
+      "purpose": "training",
+      "honors": "yes",
+      "impact": "Gemini training and grounding only. Google says it does not affect Search inclusion or ranking.",
+      "allowed": true,
+      "reason": "no rule in group \"*\" matches /strong"
+    },
+    {
+      "ua": "Google-CloudVertexBot",
+      "label": "Google-CloudVertexBot",
+      "operator": "Google",
+      "purpose": "training",
+      "honors": "yes",
+      "impact": "Crawls sites their owners have explicitly asked Vertex AI to visit (AI Applications).",
+      "allowed": true,
+      "reason": "no rule in group \"*\" matches /strong"
+    },
+    {
+      "ua": "Bingbot",
+      "label": "Bingbot",
+      "operator": "Microsoft",
+      "purpose": "search",
+      "honors": "yes",
+      "impact": "The Bing index, which is also the pool Copilot and the grounding API draw from. Bing says blocking it excludes the site from grounding.",
+      "allowed": true,
+      "reason": "no rule in group \"*\" matches /strong"
+    },
+    {
+      "ua": "MSNbot",
+      "label": "MSNbot",
+      "operator": "Microsoft",
+      "purpose": "search",
+      "honors": "yes",
+      "impact": "Legacy Bing token; the 2026 AI preference meta accepts MSNbot or Bingbot.",
+      "allowed": true,
+      "reason": "no rule in group \"*\" matches /strong"
+    },
+    {
+      "ua": "OAI-SearchBot",
+      "label": "OAI-SearchBot",
+      "operator": "OpenAI",
+      "purpose": "search",
+      "honors": "yes",
+      "impact": "ChatGPT search. Blocking it means the site is not shown in ChatGPT search answers, though a navigational link can still appear. Changes take up to ~24 h.",
+      "allowed": true,
+      "reason": "no rule in group \"*\" matches /strong"
+    },
+    {
+      "ua": "GPTBot",
+      "label": "GPTBot",
+      "operator": "OpenAI",
+      "purpose": "training",
+      "honors": "yes",
+      "impact": "OpenAI training. Independent of search: allowing one does not imply the other.",
+      "allowed": true,
+      "reason": "no rule in group \"*\" matches /strong"
+    },
+    {
+      "ua": "ChatGPT-User",
+      "label": "ChatGPT-User",
+      "operator": "OpenAI",
+      "purpose": "user",
+      "honors": "no",
+      "impact": "User-triggered fetch. OpenAI says robots.txt “may not apply”. Not used to decide search inclusion.",
+      "allowed": true,
+      "reason": "no rule in group \"*\" matches /strong"
+    },
+    {
+      "ua": "OAI-AdsBot",
+      "label": "OAI-AdsBot",
+      "operator": "OpenAI",
+      "purpose": "agent",
+      "honors": "yes",
+      "impact": "Fetches landing pages for ChatGPT ads; blocking it affects ad review, not organic answers.",
+      "allowed": true,
+      "reason": "no rule in group \"*\" matches /strong"
+    },
+    {
+      "ua": "ClaudeBot",
+      "label": "ClaudeBot",
+      "operator": "Anthropic",
+      "purpose": "training",
+      "honors": "yes",
+      "impact": "Anthropic training. Honours robots.txt and Crawl-delay; an explicit rule wins over the aipref preference.",
+      "allowed": true,
+      "reason": "no rule in group \"*\" matches /strong"
+    },
+    {
+      "ua": "Claude-SearchBot",
+      "label": "Claude-SearchBot",
+      "operator": "Anthropic",
+      "purpose": "search",
+      "honors": "yes",
+      "impact": "Anthropic’s index for search answers. Anthropic warns blocking it “may reduce visibility and accuracy in user search results”.",
+      "allowed": true,
+      "reason": "no rule in group \"*\" matches /strong"
+    },
+    {
+      "ua": "Claude-User",
+      "label": "Claude-User",
+      "operator": "Anthropic",
+      "purpose": "user",
+      "honors": "yes",
+      "impact": "Live fetch for a user’s question — and unlike OpenAI’s equivalent, Anthropic says it does consult robots.txt.",
+      "allowed": true,
+      "reason": "no rule in group \"*\" matches /strong"
+    },
+    {
+      "ua": "Claude-Agent",
+      "label": "Claude-Agent",
+      "operator": "Anthropic",
+      "purpose": "agent",
+      "honors": "yes",
+      "impact": "Hosted browsers acting on a user’s behalf (introduced November 2026).",
+      "allowed": true,
+      "reason": "no rule in group \"*\" matches /strong"
+    },
+    {
+      "ua": "PerplexityBot",
+      "label": "PerplexityBot",
+      "operator": "Perplexity",
+      "purpose": "search",
+      "honors": "yes",
+      "impact": "Surfacing and linking sites in Perplexity answers.",
+      "allowed": true,
+      "reason": "no rule in group \"*\" matches /strong"
+    },
+    {
+      "ua": "Perplexity-User",
+      "label": "Perplexity-User",
+      "operator": "Perplexity",
+      "purpose": "user",
+      "honors": "no",
+      "impact": "User-triggered fetch; Perplexity says it “generally ignores robots.txt”.",
+      "allowed": true,
+      "reason": "no rule in group \"*\" matches /strong"
+    },
+    {
+      "ua": "Amazonbot",
+      "label": "Amazonbot",
+      "operator": "Amazon",
+      "purpose": "user",
+      "honors": "yes",
+      "impact": "Alexa answers and Amazon search services.",
+      "allowed": true,
+      "reason": "no rule in group \"*\" matches /strong"
+    },
+    {
+      "ua": "Applebot",
+      "label": "Applebot",
+      "operator": "Apple",
+      "purpose": "search",
+      "honors": "yes",
+      "impact": "Siri, Spotlight and Safari suggestions.",
+      "allowed": true,
+      "reason": "no rule in group \"*\" matches /strong"
+    },
+    {
+      "ua": "Applebot-Extended",
+      "label": "Applebot-Extended",
+      "operator": "Apple",
+      "purpose": "training",
+      "honors": "yes",
+      "impact": "Apple generative model training.",
+      "allowed": true,
+      "reason": "no rule in group \"*\" matches /strong"
+    },
+    {
+      "ua": "CCBot",
+      "label": "CCBot",
+      "operator": "Common Crawl",
+      "purpose": "training",
+      "honors": "yes",
+      "impact": "The crawl corpus many models train on.",
+      "allowed": true,
+      "reason": "no rule in group \"*\" matches /strong"
+    },
+    {
+      "ua": "meta-externalagent",
+      "label": "meta-externalagent",
+      "operator": "Meta",
+      "purpose": "training",
+      "honors": "yes",
+      "impact": "Meta AI training crawl.",
+      "allowed": true,
+      "reason": "no rule in group \"*\" matches /strong"
+    },
+    {
+      "ua": "Bytespider",
+      "label": "Bytespider",
+      "operator": "ByteDance",
+      "purpose": "training",
+      "honors": "partial",
+      "impact": "ByteDance crawl; robots.txt compliance has been inconsistent in practice.",
+      "allowed": true,
+      "reason": "no rule in group \"*\" matches /strong"
+    },
+    {
+      "ua": "DuckAssistBot",
+      "label": "DuckAssistBot",
+      "operator": "DuckDuckGo",
+      "purpose": "search",
+      "honors": "yes",
+      "impact": "DuckDuckGo AI-assisted answers.",
+      "allowed": true,
+      "reason": "no rule in group \"*\" matches /strong"
+    },
+    {
+      "ua": "MistralAI-User",
+      "label": "MistralAI-User",
+      "operator": "Mistral",
+      "purpose": "user",
+      "honors": "yes",
+      "impact": "Le Chat fetching for a user’s question.",
+      "allowed": true,
+      "reason": "no rule in group \"*\" matches /strong"
+    },
+    {
+      "ua": "cohere-ai",
+      "label": "cohere-ai",
+      "operator": "Cohere",
+      "purpose": "training",
+      "honors": "yes",
+      "impact": "Cohere training crawl.",
+      "allowed": true,
+      "reason": "no rule in group \"*\" matches /strong"
+    }
+  ],
+  "engines": [
+    {
+      "id": "google",
+      "name": "Google AI Overviews & AI Mode",
+      "short": "Google",
+      "retrieval": "Googlebot → Search index, then query fan-out across sub-queries",
+      "score": 93.7,
+      "grade": "strong",
+      "gate": {
+        "crawler": "Googlebot",
+        "blocked": false,
+        "capped": null
+      },
+      "uses": 14,
+      "leverage": [
+        {
+          "id": "title",
+          "label": "Title tag is present, specific and the right length",
+          "pillar": "seo",
+          "weight": 3,
+          "lost": 0.8,
+          "score": 0.75,
+          "status": "warn",
+          "fix": "Write a title that names the thing and the qualifier a person would type — 50–60 characters. Cited pages’ titles match the prompt far more closely than uncited ones (Ahrefs: 0.602 vs 0.484 similarity)."
+        },
+        {
+          "id": "internal-links",
+          "label": "Internal links with descriptive anchors",
+          "pillar": "seo",
+          "weight": 2,
+          "lost": 0.8,
+          "score": 0.6,
+          "status": "warn",
+          "fix": "Link related pages by name (“pricing”, “the 2026 benchmark”), not “click here”. Internal links are how both crawlers and query fan-out find the rest of the topic."
+        },
+        {
+          "id": "content-depth",
+          "label": "Enough substance to answer the question",
+          "pillar": "seo",
+          "weight": 2,
+          "lost": 0.4,
+          "score": 0.8,
+          "status": "warn",
+          "fix": null
+        }
+      ],
+      "basis": "Google documents no AI-specific requirements: indexed, snippet-eligible, and included in the Search Console generative-AI control. Retrieval runs on the core ranking systems, so classic crawl and quality signals dominate.",
+      "sources": [
+        "Google Search Central, Optimizing your website for generative AI features (Jul 2026)",
+        "Pew Research Center (2025)"
+      ],
+      "caveats": [
+        "AI Overviews only trigger when Google judges them “additive to classic Search”.",
+        "AI Overviews and AI Mode use different models, so a link in one is not a link in the other.",
+        "Excluding a property in Search Console removes it regardless of on-page quality — we cannot see that setting."
+      ]
+    },
+    {
+      "id": "chatgpt",
+      "name": "ChatGPT Search",
+      "short": "ChatGPT",
+      "retrieval": "OAI-SearchBot → OpenAI’s own index; ChatGPT rewrites the question into its own searches",
+      "score": 92.2,
+      "grade": "strong",
+      "gate": {
+        "crawler": "OAI-SearchBot",
+        "blocked": false,
+        "capped": null
+      },
+      "uses": 13,
+      "leverage": [
+        {
+          "id": "citations",
+          "label": "Claims are attributed to sources",
+          "pillar": "geo",
+          "weight": 2,
+          "lost": 1.1,
+          "score": 0.45,
+          "status": "warn",
+          "fix": "Link the claim to the thing that made it: the study, the dataset, the price list. A citable page cites; that is what makes its own sentences quotable."
+        },
+        {
+          "id": "title",
+          "label": "Title tag is present, specific and the right length",
+          "pillar": "seo",
+          "weight": 3,
+          "lost": 0.8,
+          "score": 0.75,
+          "status": "warn",
+          "fix": "Write a title that names the thing and the qualifier a person would type — 50–60 characters. Cited pages’ titles match the prompt far more closely than uncited ones (Ahrefs: 0.602 vs 0.484 similarity)."
+        },
+        {
+          "id": "content-depth",
+          "label": "Enough substance to answer the question",
+          "pillar": "seo",
+          "weight": 2,
+          "lost": 0.4,
+          "score": 0.8,
+          "status": "warn",
+          "fix": null
+        }
+      ],
+      "basis": "Toronto (2026): for each question ChatGPT consults about 26 pages and cites 3; it cites 43.8% of the pages its own search ranks first and 3.5% of those at ranks 11–20. Ahrefs measured title–prompt similarity at 0.602 for cited pages against 0.484 for uncited ones.",
+      "sources": [
+        "Chen & Koudas, What Drives AI Citations? (2026)",
+        "Ahrefs, 1.4M prompt analysis (2026)"
+      ],
+      "caveats": [
+        "Blocking OAI-SearchBot means the site is not shown in ChatGPT search answers, though it can still appear as a navigational link (OpenAI).",
+        "A robots.txt change can take ~24 hours to reach OpenAI’s search systems.",
+        "ChatGPT-User fetches on a person’s behalf and OpenAI says robots.txt “may not apply” to it."
+      ]
+    },
+    {
+      "id": "copilot",
+      "name": "Microsoft Copilot (Bing grounding)",
+      "short": "Copilot",
+      "retrieval": "Bingbot → Bing index and grounding service; Copilot sends a short generated query to Bing",
+      "score": 94,
+      "grade": "strong",
+      "gate": {
+        "crawler": "Bingbot",
+        "blocked": false,
+        "capped": null
+      },
+      "uses": 15,
+      "leverage": [
+        {
+          "id": "claim-provenance",
+          "label": "Numbers carry their source in the same paragraph",
+          "pillar": "geo",
+          "weight": 2,
+          "lost": 1.6,
+          "score": 0.2,
+          "status": "fail",
+          "fix": "Put the source next to the number, not in a references list at the bottom. A quoting model will drop a figure it cannot attribute in the sentence it is copying."
+        },
+        {
+          "id": "crawler-policy-explicit",
+          "label": "robots.txt names the retrieval crawlers explicitly",
+          "pillar": "crawl",
+          "weight": 1,
+          "lost": 0.5,
+          "score": 0.5,
+          "status": "warn",
+          "fix": "Name the crawlers you actually mean (OAI-SearchBot, Claude-SearchBot, PerplexityBot, Bingbot) instead of relying on a wildcard. A wildcard is a decision you did not make."
+        }
+      ],
+      "basis": "Bing rewrote its Webmaster Guidelines in February 2026 to cover Copilot and grounding API results, and names GEO directly. They ask for facts that can be verified independently, one topic per URL, essential information near the top, and warn that stale facts “can directly produce wrong answers” in grounding.",
+      "sources": [
+        "Bing Webmaster Guidelines (rewritten Feb 2026)",
+        "Bing AI Performance report, Webmaster Tools (Feb 2026)"
+      ],
+      "caveats": [
+        "Copilot has no crawler of its own; Bingbot is the bot that matters.",
+        "NOARCHIVE prevents content being used in Copilot answers; NOCACHE limits citations to URL, title and snippet.",
+        "From 2027 Microsoft separates AI training from AI grounding, and grounding can only be set page by page."
+      ]
+    },
+    {
+      "id": "perplexity",
+      "name": "Perplexity",
+      "short": "Perplexity",
+      "retrieval": "PerplexityBot → live web retrieval at question time; many sources per answer",
+      "score": 86.2,
+      "grade": "strong",
+      "gate": {
+        "crawler": "PerplexityBot",
+        "blocked": false,
+        "capped": null
+      },
+      "uses": 11,
+      "leverage": [
+        {
+          "id": "citations",
+          "label": "Claims are attributed to sources",
+          "pillar": "geo",
+          "weight": 3,
+          "lost": 1.7,
+          "score": 0.45,
+          "status": "warn",
+          "fix": "Link the claim to the thing that made it: the study, the dataset, the price list. A citable page cites; that is what makes its own sentences quotable."
+        },
+        {
+          "id": "claim-provenance",
+          "label": "Numbers carry their source in the same paragraph",
+          "pillar": "geo",
+          "weight": 2,
+          "lost": 1.6,
+          "score": 0.2,
+          "status": "fail",
+          "fix": "Put the source next to the number, not in a references list at the bottom. A quoting model will drop a figure it cannot attribute in the sentence it is copying."
+        },
+        {
+          "id": "content-depth",
+          "label": "Enough substance to answer the question",
+          "pillar": "seo",
+          "weight": 1,
+          "lost": 0.2,
+          "score": 0.8,
+          "status": "warn",
+          "fix": null
+        }
+      ],
+      "basis": "Perplexity cites more sources per answer than the others (18.2 in one 2026 count, 21.9 in another) and weights recency heavily. GEO-bench replication on Perplexity found the same ordering as the simulated engine: quotations and statistics first, keyword stuffing last.",
+      "sources": [
+        "Onely citation study (Nov 2026)",
+        "Aggarwal et al., GEO (KDD 2024), Perplexity replication"
+      ],
+      "caveats": [
+        "Perplexity-User fetches for a live question and Perplexity says it “generally ignores robots.txt”.",
+        "PerplexityBot is documented as a search crawler, not a training crawler."
+      ]
+    },
+    {
+      "id": "claude",
+      "name": "Claude (web search)",
+      "short": "Claude",
+      "retrieval": "Claude-SearchBot → index for Claude search; Claude-User fetches live pages and honours robots.txt",
+      "score": 86.5,
+      "grade": "strong",
+      "gate": {
+        "crawler": "Claude-SearchBot",
+        "blocked": false,
+        "capped": null
+      },
+      "uses": 12,
+      "leverage": [
+        {
+          "id": "citations",
+          "label": "Claims are attributed to sources",
+          "pillar": "geo",
+          "weight": 3,
+          "lost": 1.7,
+          "score": 0.45,
+          "status": "warn",
+          "fix": "Link the claim to the thing that made it: the study, the dataset, the price list. A citable page cites; that is what makes its own sentences quotable."
+        },
+        {
+          "id": "claim-provenance",
+          "label": "Numbers carry their source in the same paragraph",
+          "pillar": "geo",
+          "weight": 2,
+          "lost": 1.6,
+          "score": 0.2,
+          "status": "fail",
+          "fix": "Put the source next to the number, not in a references list at the bottom. A quoting model will drop a figure it cannot attribute in the sentence it is copying."
+        },
+        {
+          "id": "content-depth",
+          "label": "Enough substance to answer the question",
+          "pillar": "seo",
+          "weight": 2,
+          "lost": 0.4,
+          "score": 0.8,
+          "status": "warn",
+          "fix": null
+        }
+      ],
+      "basis": "Anthropic runs three separate bots and says all three honour robots.txt — including Claude-User, unlike OpenAI’s user fetcher. Anthropic began recognising the IETF “no AI training” preference on 30 October 2026, with a named ClaudeBot rule taking priority.",
+      "sources": [
+        "Anthropic crawler documentation (2026)",
+        "AI user-agent reference (Nov 2026)"
+      ],
+      "caveats": [
+        "Blocking Claude-SearchBot “may reduce visibility and accuracy in user search results” (Anthropic).",
+        "Blocking Anthropic’s IP ranges rather than using robots.txt can stop it reading robots.txt at all."
+      ]
+    }
+  ],
+  "queries": {
+    "subject": "heat pump",
+    "queries": [
+      {
+        "query": "How much does a heat pump cost to run",
+        "intent": "howto",
+        "intentLabel": "How-to",
+        "source": "heading",
+        "score": 100,
+        "coverage": 97,
+        "missing": [],
+        "missingEvidence": [],
+        "answeredBy": {
+          "heading": "How much does a heat pump cost to run?",
+          "excerpt": "Running costs depend on the coefficient of performance. At a COP of 3.2 and an electricity price of 24.5p per kWh, a 9,000 kWh annual heat demand costs £690 a year, against £1,120 for a gas boiler at 6.2p per kWh."
+        }
+      },
+      {
+        "query": "How much does a heat pump cost installed",
+        "intent": "howto",
+        "intentLabel": "How-to",
+        "source": "heading",
+        "score": 100,
+        "coverage": 100,
+        "missing": [],
+        "missingEvidence": [],
+        "answeredBy": {
+          "heading": "How much does a heat pump cost installed?",
+          "excerpt": "Our 312 completed installs in 2026 averaged £7,400 before the Boiler Upgrade Scheme grant and £-100 after it."
+        }
+      },
+      {
+        "query": "what is heat pump",
+        "intent": "definition",
+        "intentLabel": "Definition",
+        "source": "generated",
+        "score": 100,
+        "coverage": 100,
+        "missing": [],
+        "missingEvidence": [],
+        "answeredBy": {
+          "heading": "How much does a heat pump cost in 2026?",
+          "excerpt": "A typical air-source heat pump install cost £7,400 in 2026, based on 312 jobs our engineers completed between January and November. The range ran from £4,900 for a 5 kW system to £14,200 for a 14 kW retrofit that needed new radiators."
+        }
+      },
+      {
+        "query": "heat pump cost",
+        "intent": "cost",
+        "intentLabel": "Cost",
+        "source": "generated",
+        "score": 100,
+        "coverage": 100,
+        "missing": [],
+        "missingEvidence": [],
+        "answeredBy": {
+          "heading": "How much does a heat pump cost in 2026?",
+          "excerpt": "A typical air-source heat pump install cost £7,400 in 2026, based on 312 jobs our engineers completed between January and November. The range ran from £4,900 for a 5 kW system to £14,200 for a 14 kW retrofit that needed new radiators."
+        }
+      },
+      {
+        "query": "heat pump",
+        "intent": "definition",
+        "intentLabel": "Definition",
+        "source": "navigational",
+        "score": 100,
+        "coverage": 100,
+        "missing": [],
+        "missingEvidence": [],
+        "answeredBy": {
+          "heading": "How much does a heat pump cost in 2026?",
+          "excerpt": "A typical air-source heat pump install cost £7,400 in 2026, based on 312 jobs our engineers completed between January and November. The range ran from £4,900 for a 5 kW system to £14,200 for a 14 kW retrofit that needed new radiators."
+        }
+      },
+      {
+        "query": "What does a heat pump cost by system size",
+        "intent": "question",
+        "intentLabel": "Question",
+        "source": "heading",
+        "score": 99,
+        "coverage": 94,
+        "missing": [],
+        "missingEvidence": [],
+        "answeredBy": {
+          "heading": "What does a heat pump cost by system size?",
+          "excerpt": "The price scales with output, but not linearly. A 5 kW system averages £4,900 while a 14 kW system averages £14,200, which is 2.9 times the cost for 2.8 times the capacity."
+        }
+      }
+    ],
+    "gaps": [],
+    "signals": [
+      "a price with a unit",
+      "a comparison table",
+      "an ordered procedure",
+      "quantified evidence",
+      "a named author",
+      "a visible date"
+    ],
+    "fanOut": "Google AI Mode decomposes one question into sub-queries and cites per sub-query; 6 plausible entry points are listed. Lexical match only — not a ranking prediction."
+  },
+  "controls": {
+    "noarchive": false,
+    "nocache": false,
+    "nosnippet": false,
+    "noindex": false,
+    "indexifembedded": false,
+    "maxSnippet": -1,
+    "unavailableAfter": false,
+    "aiGrounding": "unset",
+    "aiTraining": "unset",
+    "xRobotsTag": null,
+    "sources": [
+      "meta robots: index,follow,max-snippet:-1,max-image-preview:large"
+    ],
+    "dataSnippetMarkup": 0,
+    "googleExtended": true,
+    "searchConsoleOptOut": "unknown",
+    "note": "Page-level AI preferences as the HTML declares them. Search Console’s generative-AI opt-out and CDN firewall rules are per-property and invisible from outside."
+  },
+  "robots": {
+    "status": 200,
+    "exists": true,
+    "sitemaps": [
+      "http://localhost:33999/sitemap.xml"
+    ],
+    "contentSignals": [],
+    "groups": [
+      {
+        "agents": [
+          "*"
+        ],
+        "rules": [
+          {
+            "type": "allow",
+            "path": "/"
+          }
+        ]
+      }
+    ]
+  },
+  "llmsTxt": {
+    "status": 200,
+    "bytes": 140,
+    "title": "Northline Heating",
+    "links": 2
+  },
+  "sitemap": {
+    "status": 200,
+    "url": "http://localhost:33999/sitemap.xml",
+    "declared": true,
+    "urlCount": 2,
+    "lastmod": "2026-12-02",
+    "isIndex": false
+  },
+  "pageType": "article",
+  "content": {
+    "title": "How much does a heat pump cost in 2026? Measured install prices | Northline",
+    "description": "Air-source heat pump installs cost £7,400 on average across 312 jobs we completed in 2026, from £4,900 for a 5 kW system to £14,200 for a 14 kW retrofit.",
+    "lang": "en",
+    "words": 658,
+    "mainWords": 628,
+    "headings": {
+      "h1": 1,
+      "h2": 9,
+      "h3": 3,
+      "total": 13
+    },
+    "structure": {
+      "tables": 1,
+      "tableRows": 5,
+      "thCells": 4,
+      "listItems": 8,
+      "orderedLists": 1,
+      "unorderedLists": 1,
+      "blockquotes": 1,
+      "citeTags": 0,
+      "details": 0,
+      "definitionLists": 0,
+      "figures": 0,
+      "timeTags": 0,
+      "hasMain": true,
+      "hasArticle": true,
+      "hasHeader": true,
+      "hasNav": true,
+      "hasFooter": true,
+      "hasAside": true,
+      "hasAriaLabels": true,
+      "hasFigcaption": false
+    },
+    "jsonLdTypes": [
+      "article",
+      "person",
+      "organization",
+      "faqpage",
+      "question"
+    ],
+    "author": {
+      "name": "Priya Raman",
+      "source": "json-ld author",
+      "url": "http://localhost:33999/team/priya-raman",
+      "sameAs": [
+        "https://www.linkedin.com/in/priya-raman",
+        "https://github.com/priyaraman"
+      ],
+      "jobTitle": "Lead heating engineer"
+    },
+    "dates": {
+      "published": "2026-09-14",
+      "modified": "2026-12-02",
+      "newest": {
+        "raw": "2026-12-02",
+        "ageDays": 23
+      }
+    }
+  },
+  "signals": {
+    "stats": 82,
+    "statsPer500": 62.3,
+    "citations": 2,
+    "authoritativeCitations": 0,
+    "quotes": 2,
+    "questionHeadings": 8,
+    "tables": 1,
+    "lists": 8,
+    "citationReadyPassages": 6,
+    "chunkScore": 75,
+    "avgSentenceWords": 15,
+    "firstHandSignals": 5
+  },
+  "passages": [
+    {
+      "text": "A typical air-source heat pump install cost £7,400 in 2026, based on 312 jobs our engineers completed between January and November. The range ran from £4,900 for a 5 kW system to £14,200 for a 14 kW retrofit that needed new radiators.",
+      "wordCount": 42,
+      "heading": "How much does a heat pump cost in 2026?",
+      "hasStat": true,
+      "hasAttribution": false
+    },
+    {
+      "text": "The price scales with output, but not linearly. A 5 kW system averages £4,900 while a 14 kW system averages £14,200, which is 2.9 times the cost for 2.8 times the capacity.",
+      "wordCount": 32,
+      "heading": "What does a heat pump cost by system size?",
+      "hasStat": true,
+      "hasAttribution": false
+    },
+    {
+      "text": "Old houses need bigger radiators to move the same heat at a lower flow temperature. In our data, pre-1930 stone properties cost £3,100 more than post-1990 builds because of radiator and pipework changes.",
+      "wordCount": 33,
+      "heading": "Why is a heat pump more expensive in an old house?",
+      "hasStat": true,
+      "hasAttribution": false
+    },
+    {
+      "text": "Running costs depend on the coefficient of performance. At a COP of 3.2 and an electricity price of 24.5p per kWh, a 9,000 kWh annual heat demand costs £690 a year, against £1,120 for a gas boiler at 6.2p per kWh.",
+      "wordCount": 41,
+      "heading": "How much does a heat pump cost to run?",
+      "hasStat": true,
+      "hasAttribution": true
+    }
+  ],
+  "limits": [
+    "Engine scores re-weight the same measurements; they are relative emphasis, not a claim that any vendor published its ranking function.",
+    "Query simulation is lexical: it measures whether the page uses and proves the words an intent needs, not whether an engine ranks it.",
+    "One page, one snapshot. Citation sets rotate: in a 2026 study only 14–29% of citations were still there ten weeks later.",
+    "We fetch as an honest generic bot. We cannot verify what Googlebot or GPTBot receive from your CDN without Search Console or server logs.",
+    "Google’s Search Console “Search generative AI” setting is per-property and not publicly visible — if a site opted out, no on-page fix helps.",
+    "No model is called anywhere in this audit. Scores are deterministic and reproducible from the same HTML."
+  ]
+}

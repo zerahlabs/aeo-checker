@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Method: 51 checks, 400 points, and the evidence for each — AEO Checker</title>
+<meta name="description" content="How the AEO Checker score is built: four pillars, 51 checks, 400 points, five engine scores, three evidence classes, and the page-type rules that stop a homepage being scored for lacking a byline.">
+<meta name="author" content="Zerah Labs">
+<link rel="canonical" href="https://aeo-checker.workers.dev/methodology">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Method: the weights, the 51 checks and the evidence behind each">
+<meta property="og:description" content="Why llms.txt is worth 2 points out of 400, and why crawl access is worth 20%.">
+<meta property="og:site_name" content="AEO Checker">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/favicon.svg">
+<link rel="stylesheet" href="/assets/app.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Method: the weights, the 51 checks and the evidence behind each",
+  "datePublished": "2026-12-20",
+  "dateModified": "2026-12-25",
+  "author": { "@type": "Organization", "name": "Zerah Labs" },
+  "publisher": { "@type": "Organization", "name": "Zerah Labs" }
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="brand-mark">A</span><b>AEO</b><span>Checker</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/">Audit</a>
+      <a href="/research">Research</a>
+      <a href="/case-study">Case study</a>
+      <a href="/methodology" aria-current="page">Method</a>
+      <a class="nav-cta" href="https://github.com/zerahlabs/aeo-checker">Source</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Method · v1.0 · 25 December 2026</p>
+      <h1>Fifty-one checks, 400 points, and an argument for every one of them.</h1>
+      <p class="lede">
+        A score is an argument with a number attached. This page makes the argument explicit: the four pillars
+        and their weights, the full check catalogue, the three evidence classes that decide how many points a
+        check can carry, and the places where the tool deliberately refuses to score.
+      </p>
+    </div>
+  </section>
+
+  <div class="wrap with-toc">
+    <aside class="toc" aria-label="Contents">
+      <p class="tiny mono faint" style="text-transform:uppercase;letter-spacing:.12em;margin:2.4rem 0 .6rem">Contents</p>
+      <ol>
+        <li><a href="#pillars">The four pillars</a></li>
+        <li><a href="#classes">Evidence classes</a></li>
+        <li><a href="#catalogue">The catalogue</a></li>
+        <li><a href="#engines">Five engine scores</a></li>
+        <li><a href="#na">When it refuses to score</a></li>
+        <li><a href="#mechanics">Mechanics</a></li>
+        <li><a href="#blind">Blind spots</a></li>
+        <li><a href="#reproduce">Reproduce a scan</a></li>
+      </ol>
+    </aside>
+
+    <article class="prose">
+      <h2 id="pillars">1. The four pillars, and why those weights</h2>
+      <p>
+        The score is a weighted sum of four pillar scores. Each pillar score is the share of its points a page
+        earned. The weights are an opinion, stated openly so it can be argued with.
+      </p>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Pillar</th><th>Weight</th><th>Points</th><th>Why that weight</th></tr></thead>
+          <tbody>
+            <tr><td>Crawl access</td><td class="num">20%</td><td class="num">85</td><td>Binary preconditions. Everything downstream is worthless if a crawler is blocked, the page is noindex, or the text only exists inside JavaScript. It is a gate, not a gradient — but it is cheap to fix, so it should not dominate the score.</td></tr>
+            <tr><td>SEO foundation</td><td class="num">30%</td><td class="num">106</td><td>Retrieval still gates citation. The strongest predictor in the largest 2026 study was retrieval rank, not page craft: pages ChatGPT ranked first were cited 58.4% of the time against 14.2% at rank ten. Classic SEO earns the biggest single weight because it is the biggest single effect.</td></tr>
+            <tr><td>AEO — answer readiness</td><td class="num">22%</td><td class="num">103</td><td>Between retrieval and citation sits extraction: can a machine lift one clean answer? Question-shaped headings, short self-contained passages, tables and lists all have matched-pair evidence (≈1.3–1.5×). The weight is lower than SEO because most of these effects shrink once retrieval rank is controlled.</td></tr>
+            <tr><td>GEO — generative visibility</td><td class="num">28%</td><td class="num">106</td><td>The evidence an engine quotes: statistics, citations, quotations, authorship, freshness, entity clarity. This is where the GEO paper found its largest experimental effects (up to +40.9%), and it is the pillar an ordinary company can still win on because it does not require domain authority.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="sign">Model v2.0 · 51 checks · 400 points · pillar maxima: crawl 85, seo 106, aeo 103, geo 106</p>
+
+      <h2 id="classes">2. Three evidence classes decide the points</h2>
+      <p>
+        Not all findings deserve the same weight, so checks are graded before they are written. The class caps the
+        points and shows up in the interface as a badge next to every check.
+      </p>
+      <div class="callout-grid">
+        <div class="callout">
+          <div class="k">Class A · 7–12 points</div>
+          <h4>Replicated or Google-documented</h4>
+          <p>Crawl and snippet controls, text-rendered content, title/opening matching the query, question headings,
+            tables for comparisons, statistics with sources, quotations, authorship, visible freshness, internal links.
+            Multiple independent datasets, or an explicit platform statement.</p>
+        </div>
+        <div class="callout">
+          <div class="k">Class B · 4–9 points</div>
+          <h4>Mixed or contested</h4>
+          <p>Schema markup (null in a controlled A/B, positive in matched pairs), summary boxes, word count,
+            meta descriptions, Open Graph, page-weight proxies, chunkability, hreflang, canonicalisation. We score
+            them because they are cheap and usually correct, and we say the evidence is mixed.</p>
+        </div>
+        <div class="callout">
+          <div class="k">Class C · 0–4 points</div>
+          <h4>Platform says it does not matter</h4>
+          <p>llms.txt gets 2 points out of 400. Keyword stuffing is scored because it is measurably negative
+            (−8.3% in the GEO paper). Anything Google documents as unnecessary gets a badge that says so,
+            rather than silent omission — readers ask about these, and the honest answer is “it is here, it
+            is tiny, here is why”.</p>
+        </div>
+      </div>
+
+      <h2 id="catalogue">3. The catalogue</h2>
+      <p>
+        Every check, its point value and its evidence class. The label in the interface matches this table; the
+        measured evidence for each check is shown in the scan report itself.
+      </p>
+
+      <h3>Crawl access — 85 points</h3>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Check</th><th>Pts</th><th>Class</th><th>What it reads</th></tr></thead>
+          <tbody>
+            <tr><td>HTTP status</td><td class="num">8</td><td>A</td><td>Final status after up to five redirects</td></tr>
+            <tr><td>Search crawlers allowed</td><td class="num">10</td><td>A</td><td>robots.txt groups for Googlebot (0.6), Bingbot (0.3), Applebot (0.1)</td></tr>
+            <tr><td>AI retrieval crawlers allowed</td><td class="num">9</td><td>A</td><td>OAI-SearchBot, Claude-SearchBot, PerplexityBot — the citation crawlers, not the training crawlers</td></tr>
+            <tr><td>Page is indexable</td><td class="num">10</td><td>A</td><td>meta robots, X-Robots-Tag, <code>noindex</code>/<code>none</code></td></tr>
+            <tr><td>Snippet-eligible</td><td class="num">7</td><td>A</td><td><code>nosnippet</code>, <code>data-nosnippet</code>, <code>max-snippet:0</code></td></tr>
+            <tr><td>Canonical points at this page</td><td class="num">6</td><td>B</td><td>rel=canonical presence and host match</td></tr>
+            <tr><td>Content in the HTML, not only JS</td><td class="num">11</td><td>A</td><td>Readable words in the fetched HTML vs script weight</td></tr>
+            <tr><td>robots.txt exists and is not a blanket block</td><td class="num">5</td><td>A</td><td>Status, group count, site-wide <code>Disallow: /</code>, unrecognised directives</td></tr>
+            <tr><td>Sitemap declared and reachable</td><td class="num">5</td><td>A</td><td>Sitemap directive or <code>/sitemap.xml</code>, URL count, newest lastmod</td></tr>
+            <tr><td>HTTPS with HSTS</td><td class="num">4</td><td>B</td><td>Scheme and Strict-Transport-Security header</td></tr>
+            <tr><td>Copilot / grounding permissions open</td><td class="num">6</td><td>A</td><td><code>noarchive</code>, <code>nocache</code>, <code>nosnippet</code>, <code>unavailable_after</code>, <code>ai-grounding: disallow</code>, <code>data-snippet</code> markup</td></tr>
+            <tr><td>Retrieval crawlers named explicitly</td><td class="num">4</td><td>B</td><td>Whether robots.txt names OAI-SearchBot / Claude-SearchBot / PerplexityBot, and whether it still relies on retired tokens such as <code>anthropic-ai</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>SEO foundation — 106 points</h3>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Check</th><th>Pts</th><th>Class</th><th>What it reads</th></tr></thead>
+          <tbody>
+            <tr><td>Title tag</td><td class="num">12</td><td>A</td><td>Length, word count, separator, presence</td></tr>
+            <tr><td>Meta description</td><td class="num">9</td><td>B</td><td>Presence and 60–165 character band</td></tr>
+            <tr><td>One H1 naming the topic</td><td class="num">9</td><td>B</td><td>H1 count and length</td></tr>
+            <tr><td>Heading hierarchy</td><td class="num">9</td><td>A</td><td>H2 count, level skips</td></tr>
+            <tr><td>Content depth</td><td class="num">7</td><td>B</td><td>Main-content word count bands (explicitly discounted: r = 0.04)</td></tr>
+            <tr><td>Internal links</td><td class="num">8</td><td>A</td><td>Count and multi-word anchors</td></tr>
+            <tr><td>Image alt text</td><td class="num">5</td><td>B</td><td>Missing alt attributes (empty alt counts as intentional)</td></tr>
+            <tr><td>Structured data</td><td class="num">9</td><td>B</td><td>JSON-LD block count and recognised core types</td></tr>
+            <tr><td>Markup matches visible text</td><td class="num">6</td><td>A</td><td>Headline/author token overlap with the page text</td></tr>
+            <tr><td>Language, viewport, encoding</td><td class="num">5</td><td>A</td><td><code>lang</code>, viewport meta, charset</td></tr>
+            <tr><td>Open Graph / Twitter cards</td><td class="num">5</td><td>B</td><td>og:title, og:description, og:image, twitter:card</td></tr>
+            <tr><td>Page-weight proxies</td><td class="num">8</td><td>B</td><td>HTML size, render-blocking scripts, stylesheets, image dimensions</td></tr>
+            <tr><td>URL quality</td><td class="num">4</td><td>B</td><td>Depth, parameters, casing, underscores, hashes</td></tr>
+            <tr><td>hreflang completeness</td><td class="num">4</td><td>B</td><td>Only scored when hreflang links exist; x-default presence</td></tr>
+            <tr><td>No hidden text, no prompt injection</td><td class="num">6</td><td>A</td><td>Prose in <code>display:none</code>, <code>hidden</code> or <code>aria-hidden</code> containers (screen-reader classes excluded) and instruction-like phrases aimed at a model</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>AEO — answer readiness — 103 points</h3>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Check</th><th>Pts</th><th>Class</th><th>What it reads</th></tr></thead>
+          <tbody>
+            <tr><td>Answer in the first paragraph</td><td class="num">12</td><td>A</td><td>Intro length, first-sentence length, definition pattern</td></tr>
+            <tr><td>Question-shaped headings</td><td class="num">12</td><td>A</td><td>H2–H4 ending in “?” or opening with a question word</td></tr>
+            <tr><td>Structured Q&amp;A block</td><td class="num">8</td><td>B</td><td>FAQPage/QAPage schema, question headings, <code>&lt;details&gt;</code></td></tr>
+            <tr><td>Paragraph size</td><td class="num">10</td><td>A</td><td>Median paragraph 30–95 words; self-containment</td></tr>
+            <tr><td>Citation-ready passages</td><td class="num">12</td><td>A</td><td>Self-contained, 30–95 words, carries a number or attribution</td></tr>
+            <tr><td>Lists</td><td class="num">8</td><td>A</td><td><code>&lt;li&gt;</code> count, ordered vs unordered</td></tr>
+            <tr><td>Tables</td><td class="num">10</td><td>A</td><td>Table with header cells and at least four rows</td></tr>
+            <tr><td>Summary or TL;DR</td><td class="num">8</td><td>B</td><td>Marker headings, key-takeaway blocks, short lead paragraph</td></tr>
+            <tr><td>Readability</td><td class="num">8</td><td>A</td><td>Mean sentence length and share over 28 words</td></tr>
+            <tr><td>Semantic landmarks</td><td class="num">5</td><td>A</td><td><code>main</code>/<code>article</code>, nav, footer, ARIA labels</td></tr>
+            <tr><td>First substantive claim near the top</td><td class="num">10</td><td>B</td><td>Word offset of the first checkable claim as a share of the page, plus quantified claims in the first 150 words</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>GEO — generative visibility — 106 points</h3>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Check</th><th>Pts</th><th>Class</th><th>What it reads</th></tr></thead>
+          <tbody>
+            <tr><td>Quantitative claims</td><td class="num">12</td><td>A</td><td>Numeric expressions per 500 words, with an absolute-count floor for short pages</td></tr>
+            <tr><td>Claims attributed to sources</td><td class="num">12</td><td>A</td><td>Outbound links to non-social hosts, institutional links, attribution phrases</td></tr>
+            <tr><td>Direct quotations</td><td class="num">10</td><td>A</td><td><code>&lt;blockquote&gt;</code> and quoted spans, plus nearby attribution language</td></tr>
+            <tr><td>First-hand data or experience</td><td class="num">9</td><td>A</td><td>“we tested / our data / we measured” constructions</td></tr>
+            <tr><td>Named author with credentials</td><td class="num">12</td><td>A</td><td>JSON-LD author, meta author, visible byline, sameAs profiles</td></tr>
+            <tr><td>Visible dates and updates</td><td class="num">12</td><td>A</td><td>datePublished/dateModified, <code>&lt;time&gt;</code>, visible “updated” strings, year in title</td></tr>
+            <tr><td>Publisher entity clarity</td><td class="num">8</td><td>B</td><td>Organization/WebSite entity, sameAs set, about/contact links</td></tr>
+            <tr><td>Sub-question coverage</td><td class="num">7</td><td>A</td><td>H2 section count (query fan-out slots)</td></tr>
+            <tr><td>Keyword stuffing</td><td class="num">4</td><td>A</td><td>Repeated content words in prose paragraphs, brand terms excluded</td></tr>
+            <tr><td>Chunkability</td><td class="num">6</td><td>B</td><td>Share of ~170-word passages that read standalone</td></tr>
+            <tr><td>llms.txt present</td><td class="num">2</td><td>C</td><td>Status, size, title, link count — reported, barely weighted</td></tr>
+            <tr><td>Numbers carry their source in the same paragraph</td><td class="num">7</td><td>B</td><td>Share of statistic-bearing paragraphs that also name a source, not just pages with a references list</td></tr>
+            <tr><td>One topic per URL</td><td class="num">5</td><td>B</td><td>H2 section count against the share of text in the largest section — a structural proxy that only catches extreme grab-bag pages</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="engines">4. Scoring the same page five times</h2>
+      <p>
+        Model v2 adds a second read of the same measurements: one score per answer surface. Each engine profile
+        weights only the checks that engine is documented or measured to use — 10 to 15 of them — so the numbers
+        diverge where the engines actually differ instead of tracking the overall score.
+      </p>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Engine</th><th>Gate (crawler)</th><th>What it leans on</th><th>Why those weights</th></tr></thead>
+          <tbody>
+            <tr><td>Google AI Overviews &amp; AI Mode</td><td><code>Googlebot</code></td><td>Crawl access, indexability, snippet eligibility, title, depth, internal links, authorship</td><td>Google states there are no AI-specific requirements: retrieval runs on the core ranking systems, so classic signals carry the weight</td></tr>
+            <tr><td>ChatGPT Search</td><td><code>OAI-SearchBot</code></td><td>Title–query match, answer-first, answer placement, extractable passages, depth</td><td>Title similarity (0.602 vs 0.484) and opening-position concentration are the two largest measured effects; ~26 pages consulted, 3 cited</td></tr>
+            <tr><td>Microsoft Copilot</td><td><code>Bingbot</code></td><td>Permission surface, hidden text, freshness, tables, lists, question headings, one topic per URL, in-paragraph attribution</td><td>Bing's 2026 guidelines read as a spec for extractable, verifiable, fresh prose, and NOARCHIVE silently removes eligibility</td></tr>
+            <tr><td>Perplexity</td><td><code>PerplexityBot</code></td><td>Freshness (heaviest), citations, statistics, quotations, in-paragraph attribution</td><td>18–22 sources per answer, recency-weighted; GEO-method replication reproduced the paper's ordering</td></tr>
+            <tr><td>Claude (web search)</td><td><code>Claude-SearchBot</code></td><td>Extraction quality, in-paragraph attribution, quotations, paragraph discipline</td><td>Longer quotes mean the span has to survive being lifted; Claude-User also honours robots.txt, so the gate is real</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        <b>The gate comes first.</b> If that engine's retrieval crawler is blocked in robots.txt, or the page is not
+        indexable, the engine score is capped at 32 (or zero) with the reason stated. That is deliberate: a page that
+        cannot be retrieved has no engine-specific quality problem, and reporting one would send people to rewrite
+        copy instead of lifting a rule.
+      </p>
+      <h3>Query simulation</h3>
+      <p>
+        The report also derives the questions the page plausibly answers — from its own question-shaped headings, plus
+        four generated intents around its subject ("what is X", "X cost", "X vs alternatives", "is X worth it") — and
+        scores each one lexically: title overlap, heading overlap, opening overlap, and whether the page carries the
+        evidence that intent needs (a price with a unit, a comparison table, a named author and date).
+      </p>
+      <p>
+        This is a proxy and it is labelled as one. It does not predict rankings, and a 100% lexical match on a page
+        nobody links to means nothing. What it does expose is the gap between the question a page claims and the
+        words and proof it actually shipped — for example a "cost" intent scoring 35% because the page mentions pricing
+        twice and never states a number.
+      </p>
+
+      <h2 id="na">5. When the tool refuses to score</h2>
+      <p>
+        A homepage has no byline. A pricing page is not obliged to contain a quotation. Scoring those as failures
+        would say more about the template than the site, so checks are marked <em>n/a</em> by page type and
+        removed from the pillar maximum rather than scored zero.
+      </p>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Page type</th><th>Detected by</th><th>Checks marked n/a</th></tr></thead>
+          <tbody>
+            <tr><td>homepage</td><td>Path is <code>/</code> and under ~1,800 words</td><td>author, tables, quotations, freshness, citation-ready passages, Q&amp;A block, first-hand data</td></tr>
+            <tr><td>article</td><td>Article/BlogPosting/NewsArticle/Report schema, or 500+ words with a date</td><td>none</td></tr>
+            <tr><td>product</td><td>Product/Offer/Service/SoftwareApplication schema</td><td>author, quotations</td></tr>
+            <tr><td>docs</td><td>Path contains <code>/docs/</code>, <code>/reference/</code>, <code>/api/</code>, <code>/guide/</code>…</td><td>author, quotations</td></tr>
+            <tr><td>page</td><td>Everything else</td><td>none</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="sign">Marked checks still appear in the report, greyed out, with the reason attached.</p>
+
+      <h2 id="mechanics">6. Mechanics: what is measured and what is judged</h2>
+      <ul>
+        <li><strong>Deterministic.</strong> Parsing, extraction and scoring are pure functions of the fetched
+          bytes. No model is called. The same HTML produces the same score, which is what makes the
+          <a href="/case-study">controlled A/B</a> meaningful.</li>
+        <li><strong>One request per resource.</strong> Page, robots.txt, llms.txt, sitemap. No browser, no
+          rendering, no cookies, no JavaScript execution. If a page only exists after hydration, the audit says so
+          rather than guessing what the browser would have seen.</li>
+        <li><strong>Caps and guards.</strong> 4 MB per page, 1 MB per side file, 12-second timeout, five
+          redirects, private and loopback hosts refused. Results are cached in-memory for ten minutes per
+          isolate.</li>
+        <li><strong>Partial credit is real.</strong> Each check returns a 0–1 score; a title that is present but
+          long gets 0.75, not zero. The report always shows the measured values next to the score.</li>
+        <li><strong>Cost.</strong> Parsing a 300–600 KB page takes roughly 40–80 ms of CPU, which is why the
+          deployment notes recommend the Workers Paid plan (Free caps CPU at 10 ms per invocation).</li>
+        <li><strong>Freshness is a band, not a date.</strong> Under 90 days earns full marks, under a year 0.85,
+          under two 0.55; a current year in the title adds, a stale year subtracts.</li>
+      </ul>
+
+      <h2 id="blind">7. Blind spots, stated plainly</h2>
+      <ul>
+        <li><strong>CDN and host-level blocking.</strong> A block on Googlebot’s verified IP ranges or on GPTBot’s
+          published ranges is invisible from outside. We fetch as an honest generic bot and say which crawlers the
+          <em>file</em> allows.</li>
+        <li><strong>Search Console state.</strong> The “Search generative AI” inclusion control is per-property and
+          private. If a site opted out, no on-page fix helps, and we cannot see it.</li>
+        <li><strong>Off-site signals.</strong> Brand mentions, third-party listicles and Reddit threads are how
+          much of the web gets cited — Onely found 67.5% of pages cited for “best agencies” queries were
+          third-party lists. A single-page audit cannot measure them.</li>
+        <li><strong>Model knowledge.</strong> A famous brand can be cited without being retrieved. That is invisible
+          to any crawler-side tool, including this one.</li>
+        <li><strong>Time.</strong> Citation sets rotate. One scan is a reading, not a trend.</li>
+      </ul>
+
+      <h2 id="reproduce">8. Reproduce a scan</h2>
+      <p>The API and the CLI return the same object the interface renders.</p>
+<pre><code># HTTP
+curl "https://aeo-checker.workers.dev/api/audit?url=https://example.com/page"
+curl "https://aeo-checker.workers.dev/api/audit?url=https://example.com/page&amp;format=md"
+
+# Markdown or JSON from the command line, same engine
+node bin/audit.mjs https://example.com/page
+node bin/audit.mjs https://example.com/page --json &gt; report.json
+
+# Test suite (59 assertions, incl. a controlled good/bad page pair)
+npm test</code></pre>
+      <p>
+        The repository is <a href="https://github.com/zerahlabs/aeo-checker">github.com/zerahlabs/aeo-checker</a>
+        and the deployment is a single Cloudflare Worker with static assets: no database, no bindings, no secrets,
+        no model provider. That is a deliberate constraint — an audit you cannot reproduce is an opinion.
+      </p>
+      <p class="sign">Scoring model v1.0 · 25 December 2026 · changes to weights are versioned, and every report records its own timestamp.</p>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <a class="brand" href="/"><span class="brand-mark">A</span><b>AEO</b><span>Checker</span></a>
+      <p class="mt1">Open source, MIT licensed, deployable to a free Cloudflare account in one command.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="/research">Research note</a>
+      <a href="/case-study">Case studies</a>
+      <a href="/methodology">Method &amp; weights</a>
+      <a href="https://github.com/zerahlabs/aeo-checker">GitHub</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
