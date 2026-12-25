@@ -405,3 +405,16 @@ footer.site-footer nav a:hover { color: var(--lime); }
   .panel, .fix, .check { border-color: #ccc; background: #fff; }
   .panel { break-inside: avoid; }
 }
+
+/* inline research chart */
+.chart-figure { margin: 2.2rem 0 1.6rem; padding: 1.2rem 1rem 0.8rem; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); }
+.chart-figure { overflow-x: auto; }
+.chart-figure svg { width: 100%; min-width: 540px; height: auto; display: block; }
+.chart-figure .lbl { fill: var(--ink-dim); font-family: var(--mono); font-size: 10.5px; }
+.chart-figure .val { fill: var(--ink); font-family: var(--mono); font-size: 10.5px; }
+.chart-figure .axis { fill: var(--ink-faint); font-family: var(--mono); font-size: 9px; text-transform: uppercase; letter-spacing: 0.08em; }
+.chart-figure .zero { stroke: var(--ink-faint); stroke-width: 1; opacity: 0.6; }
+.chart-figure .grid { stroke: var(--line); stroke-width: 1; stroke-dasharray: 2 4; }
+.chart-figure .bar.pos { fill: var(--lime); opacity: 0.85; }
+.chart-figure .bar.neg { fill: var(--red); opacity: 0.85; }
+.chart-figure figcaption { font-family: var(--mono); font-size: 0.66rem; color: var(--ink-faint); text-transform: uppercase; letter-spacing: 0.06em; margin-top: 0.9rem; line-height: 1.6; }

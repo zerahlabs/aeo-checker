@@ -54,6 +54,14 @@ node bin/audit.mjs https://example.com/article     # CLI, same engine
 node bin/audit.mjs https://example.com/article --json > report.json
 ```
 
+### Cloudflare plan note
+
+The audit parses up to 4 MB of HTML, which costs roughly **40–80 ms of CPU** on a typical 300–600 KB page.
+Workers **Free** caps an invocation at 10 ms of CPU, so a full-page audit will exceed that on most real sites;
+Workers **Paid** ($5/month) allows 30 s and runs it comfortably. Free-plan alternative: lower
+`MAX_HTML_BYTES` in `src/lib/audit.js` (the parsing cost scales with page size) and accept thinner audits on
+very large pages.
+
 ## Deploy to Cloudflare
 
 ```bash

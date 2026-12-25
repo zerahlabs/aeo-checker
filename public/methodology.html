@@ -238,6 +238,8 @@
           isolate.</li>
         <li><strong>Partial credit is real.</strong> Each check returns a 0–1 score; a title that is present but
           long gets 0.75, not zero. The report always shows the measured values next to the score.</li>
+        <li><strong>Cost.</strong> Parsing a 300–600 KB page takes roughly 40–80 ms of CPU, which is why the
+          deployment notes recommend the Workers Paid plan (Free caps CPU at 10 ms per invocation).</li>
         <li><strong>Freshness is a band, not a date.</strong> Under 90 days earns full marks, under a year 0.85,
           under two 0.55; a current year in the title adds, a stale year subtracts.</li>
       </ul>
