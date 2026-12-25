@@ -8,6 +8,8 @@ import { parseHtml } from './html.js';
 import { parseRobots, isAllowed, CRAWLERS } from './robots.js';
 import { deriveMetrics } from './analysis.js';
 import { buildChecks, PILLARS } from './checks.js';
+import { scoreEngines } from './engines.js';
+import { simulateQueries } from './queries.js';
 
 export const UA = 'Mozilla/5.0 (compatible; AEO-Checker/1.0; +https://github.com/zerahlabs/aeo-checker)';
 const MAX_HTML_BYTES = 4 * 1024 * 1024;
@@ -227,6 +229,7 @@ export async function audit(input, options = {}) {
       label: c.label,
       operator: c.operator,
       purpose: c.purpose,
+      honors: c.honors || 'yes',
       impact: c.impact,
       allowed: verdict.allowed,
       reason: verdict.reason,
@@ -276,6 +279,10 @@ export async function audit(input, options = {}) {
   const pillars = scorePillars(checks);
   const overall = Math.round(pillars.reduce((acc, p) => acc + p.score * p.weight, 0) * 10) / 10;
 
+  const pageIndexable = !checks.some((c) => c.id === 'indexable' && c.score < 0.5);
+  const engines = scoreEngines({ checks, crawlerAccess, pageIndexable });
+  const queries = simulateQueries(doc, metrics);
+
   const failed = checks.filter((c) => c.status === 'fail' || c.status === 'warn');
   const ranked = [...failed].sort((a, b) => b.points * (1 - b.score) - a.points * (1 - a.score));
 
@@ -310,6 +317,14 @@ export async function audit(input, options = {}) {
       na: checks.filter((c) => c.status === 'na').length,
     },
     crawlerAccess,
+    engines,
+    queries,
+    controls: {
+      ...doc.aiControls,
+      googleExtended: crawl.crawlerAccess.find((c) => c.ua === 'Google-Extended')?.allowed ?? null,
+      searchConsoleOptOut: 'unknown',
+      note: 'Page-level AI preferences as the HTML declares them. Search Console’s generative-AI opt-out and CDN firewall rules are per-property and invisible from outside.',
+    },
     robots: {
       status: crawl.robots.status,
       exists: crawl.robots.exists,
@@ -363,6 +378,8 @@ export async function audit(input, options = {}) {
       hasAttribution: p.hasAttribution,
     })),
     limits: [
+      'Engine scores re-weight the same measurements; they are relative emphasis, not a claim that any vendor published its ranking function.',
+      'Query simulation is lexical: it measures whether the page uses and proves the words an intent needs, not whether an engine ranks it.',
       'One page, one snapshot. Citation sets rotate: in a 2026 study only 14–29% of citations were still there ten weeks later.',
       'We fetch as an honest generic bot. We cannot verify what Googlebot or GPTBot receive from your CDN without Search Console or server logs.',
       'Google’s Search Console “Search generative AI” setting is per-property and not publicly visible — if a site opted out, no on-page fix helps.',
@@ -456,12 +473,50 @@ export function toMarkdown(report) {
   lines.push('| --- | --- | --- | --- |');
   for (const p of report.pillars) lines.push(`| ${p.label} | ${p.score} | ${Math.round(p.weight * 100)}% | ${p.fails} |`);
   lines.push('');
+  if (report.engines && report.engines.length) {
+    lines.push('## Engine readiness');
+    lines.push('');
+    lines.push('| Engine | Score | Gate | Biggest lever |');
+    lines.push('| --- | --- | --- | --- |');
+    for (const e of report.engines) {
+      const gate = e.gate.capped ? `**capped:** ${e.gate.crawler} blocked` : `${e.gate.crawler} allowed`;
+      const lever = e.leverage[0] ? `${e.leverage[0].label} (${e.leverage[0].lost})` : 'nothing left';
+      lines.push(`| ${e.name} | ${e.score} | ${gate} | ${lever} |`);
+    }
+    lines.push('');
+  }
+  if (report.queries && report.queries.queries.length) {
+    lines.push(`## Queries this page can win (${report.queries.subject})`);
+    lines.push('');
+    lines.push('| Query | Intent | Match | Answered by |');
+    lines.push('| --- | --- | --- | --- |');
+    for (const q of report.queries.queries) {
+      lines.push(`| ${q.query} | ${q.intentLabel} | ${q.score}% | ${q.answeredBy ? q.answeredBy.heading : '—'} |`);
+    }
+    lines.push('');
+    for (const gap of report.queries.gaps) {
+      lines.push(`- **${gap.label} gap** (${gap.query}, ${gap.score}%): ${gap.add}`);
+    }
+    lines.push('');
+  }
   lines.push('## Crawler access');
   lines.push('');
-  lines.push('| Crawler | Operator | Purpose | Verdict |');
-  lines.push('| --- | --- | --- | --- |');
-  for (const c of report.crawlerAccess) lines.push(`| ${c.label} | ${c.operator} | ${c.purpose} | ${c.allowed ? 'allowed' : 'blocked'} |`);
+  lines.push('| Crawler | Operator | Purpose | robots.txt honoured | Verdict |');
+  lines.push('| --- | --- | --- | --- | --- |');
+  for (const c of report.crawlerAccess) {
+    lines.push(`| ${c.label} | ${c.operator} | ${c.purpose} | ${c.honors === 'no' ? 'no — firewall only' : c.honors || 'yes'} | ${c.allowed ? 'allowed' : 'blocked'} |`);
+  }
   lines.push('');
+  if (report.controls) {
+    lines.push('## AI permission surface');
+    lines.push('');
+    const ctl = report.controls;
+    lines.push(`- robots meta: noarchive ${ctl.noarchive ? 'set' : 'unset'} · nocache ${ctl.nocache ? 'set' : 'unset'} · nosnippet ${ctl.nosnippet ? 'set' : 'unset'}${ctl.maxSnippet !== null ? ` · max-snippet ${ctl.maxSnippet}` : ''}`);
+    lines.push(`- Microsoft page-level preference: grounding ${ctl.aiGrounding} · training ${ctl.aiTraining}`);
+    lines.push(`- Google-Extended in robots.txt: ${ctl.googleExtended === null ? 'unknown' : ctl.googleExtended ? 'allowed' : 'blocked'}`);
+    lines.push(`- data-snippet markup: ${ctl.dataSnippetMarkup} element(s)`);
+    lines.push('');
+  }
   lines.push('## Fix in this order');
   lines.push('');
   for (const f of report.topFixes) {

@@ -47,10 +47,11 @@ function bandCaption(score) {
 
 const PROGRESS_STEPS = [
   'Fetching the page as a generic bot…',
-  'Reading robots.txt for 15 crawlers…',
+  'Reading robots.txt for 26 crawlers…',
   'Checking llms.txt and the sitemap…',
   'Measuring headings, tables and passages…',
-  'Scoring 40+ evidence-weighted checks…',
+  'Scoring 51 evidence-weighted checks…',
+  'Re-scoring for five engines and simulating queries…',
 ];
 
 function startProgress() {
@@ -174,6 +175,8 @@ function render(report) {
         h('td', {}, h('span', { class: `dot ${c.allowed ? 'ok' : 'no'}` }), h('span', { class: 'ua', text: c.label })),
         h('td', { class: 'op' }, `${c.operator} `, h('span', { class: `tag ${c.purpose}`, text: c.purpose })),
         h('td', { class: 'impact', text: c.impact }),
+        h('td', { class: 'ua', title: c.honors === 'no' ? 'This fetcher does not consult robots.txt — a firewall rule is the only control.' : null },
+          c.honors === 'no' ? h('span', { class: 'tag user', text: 'ignores' }) : c.honors === 'partial' ? h('span', { class: 'tag user', text: 'partial' }) : h('span', { class: 'tag', text: 'honours' })),
         h('td', { class: 'ua', text: c.allowed ? 'allowed' : 'blocked', title: c.reason }),
       ),
     ),
@@ -222,11 +225,129 @@ function render(report) {
     );
   }
 
+  renderEngines(report);
+  renderQueries(report);
+  renderControls(report);
   renderChecks(report);
   renderData(report);
   $('#limit-list').replaceChildren(...report.limits.map((l) => h('li', { text: l, style: 'margin-bottom:.5rem' })));
 
   results.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+/* -------------------------------------------------- engines, queries, controls */
+
+function renderEngines(report) {
+  const engines = report.engines || [];
+  const grid = $('#engine-grid');
+  if (!engines.length) {
+    $('#engine-summary').textContent = '';
+    grid.replaceChildren();
+    return;
+  }
+  grid.replaceChildren(
+    ...engines.map((e) =>
+      h('div', { class: 'engine' },
+        h('div', { class: 'top' },
+          h('div', { class: 'name', text: e.name }),
+          h('div', { class: 'val' }, h('b', { text: String(e.score) }), h('span', { text: '/100' })),
+        ),
+        h('div', { class: 'track', role: 'img', 'aria-label': `${e.name}: ${e.score} out of 100` },
+          h('i', { class: bandClass(e.score), style: `width:${Math.max(1, e.score)}%` })),
+        h('div', { class: 'retrieval', text: e.retrieval }),
+        e.gate.capped
+          ? h('div', { class: 'gate', text: e.gate.capped })
+          : h('div', { class: 'gate ok', text: `${e.gate.crawler} allowed · scored on ${e.uses} checks it uses` }),
+        e.leverage && e.leverage.length
+          ? h('div', { class: 'lever' },
+              h('span', { class: 'tiny mono faint', text: 'biggest lever ' }),
+              h('span', { text: e.leverage.map((l) => `${l.label} (${l.lost})`).join(' · ') }))
+          : h('div', { class: 'lever' }, h('span', { class: 'tiny mono faint', text: 'nothing engine-specific left to fix' })),
+      ),
+    ),
+  );
+
+  const spread = Math.round((Math.max(...engines.map((e) => e.score)) - Math.min(...engines.map((e) => e.score))) * 10) / 10;
+  const blocked = engines.filter((e) => e.gate.capped);
+  const best = [...engines].sort((a, b) => b.score - a.score)[0];
+  const worst = [...engines].sort((a, b) => a.score - b.score)[0];
+  $('#engine-note').textContent = `spread ${spread} pts`;
+  $('#engine-summary').textContent = blocked.length
+    ? `${blocked.map((e) => `${e.short}: ${e.gate.crawler} is blocked`).join('; ')}. Those scores are capped — the page cannot be retrieved by that engine at all, whatever the HTML says.`
+    : `Each engine is scored only on the checks it is documented or measured to use, so the scores diverge where the engines actually differ: strongest here is ${best.name} (${best.score}), weakest ${worst.name} (${worst.score}). A spread of ${spread} points is the room engine-specific work has on this page.`;
+}
+
+function renderQueries(report) {
+  const q = report.queries;
+  const list = $('#query-list');
+  if (!q || !q.queries.length) {
+    list.replaceChildren();
+    return;
+  }
+  list.replaceChildren(
+    ...q.queries.map((row) =>
+      h('div', { class: 'qrow' },
+        h('div', { class: 'q' },
+          h('span', { class: 'qt', text: row.query }),
+          h('span', { class: `tag ${row.score >= 70 ? 'search' : row.score >= 40 ? 'user' : 'training'}`, text: row.intentLabel })),
+        h('div', { class: 'track', role: 'img', 'aria-label': `${row.query}: ${row.score} percent match` },
+          h('i', { class: bandClass(row.score), style: `width:${Math.max(2, row.score)}%` })),
+        h('div', { class: 'qmeta' },
+          h('span', { text: `${row.score}% match` }),
+          row.answeredBy ? h('span', { text: `answered under “${row.answeredBy.heading}”` }) : h('span', { text: 'no section answers it' }),
+          row.missing.length ? h('span', { text: `missing words: ${row.missing.join(', ')}` }) : null,
+        ),
+        row.answeredBy && row.answeredBy.excerpt
+          ? h('details', {}, h('summary', { text: 'best matching passage' }), h('p', { class: 'small dim', text: row.answeredBy.excerpt }))
+          : null,
+      ),
+    ),
+  );
+
+  const signals = $('#query-signals');
+  signals.replaceChildren(
+    ...(q.signals.length
+      ? q.signals.map((x) => h('span', { class: 'chip', text: x }))
+      : [h('span', { class: 'chip', text: 'none detected' })]),
+  );
+
+  const gaps = $('#query-gaps');
+  gaps.replaceChildren(
+    ...(q.gaps.length
+      ? q.gaps.map((g) =>
+          h('div', { class: 'gap' },
+            h('b', { text: `${g.label} gap` }),
+            h('span', { class: 'small dim', text: ` — “${g.query}” scores ${g.score}%. ` }),
+            h('span', { class: 'small', text: g.add })),
+        )
+      : [h('p', { class: 'small dim', style: 'margin:0', text: 'Every generated intent has the evidence it needs.' })]),
+  );
+}
+
+function renderControls(report) {
+  const c = report.controls || {};
+  const on = (v) => (v ? 'set' : 'unset');
+  const rows = [
+    ['noarchive', on(c.noarchive), 'Bing: prevents the content being used in Copilot answers. Google: keeps a cached copy out of results.'],
+    ['nocache', on(c.nocache), 'Bing: citation limited to URL, title and snippet — no quoted passages.'],
+    ['nosnippet', on(c.nosnippet), 'Removes the text snippet, and Google also stops using the page as a direct input for AI Overviews.'],
+    ['max-snippet', c.maxSnippet === null || c.maxSnippet === undefined ? 'unset' : String(c.maxSnippet), 'Character limit on the snippet an engine may show. 0 is a full stop.'],
+    ['Bing ai-grounding', c.aiGrounding || 'unset', 'Page-level only (2026). disallow keeps Copilot/Web IQ out while leaving classic Bing.'],
+    ['Bing ai-training', c.aiTraining || 'unset', 'Page-level training preference; robots.txt has a separate __usage_ai-training token.'],
+    ['Google-Extended', c.googleExtended === null || c.googleExtended === undefined ? 'unknown' : c.googleExtended ? 'allowed' : 'blocked', 'Gemini training/grounding token in robots.txt. Google states it does not affect Search inclusion.'],
+    ['data-snippet', c.dataSnippetMarkup ? `${c.dataSnippetMarkup} element(s)` : 'none', 'Marks the exact text Bing should treat as citable.'],
+    ['Search Console AI opt-out', 'not visible from outside', 'Per-property setting. If it is excluded there, no on-page change brings the page back.'],
+  ];
+  $('#controls-body').replaceChildren(
+    ...rows.map(([name, state, meaning]) =>
+      h('tr', {},
+        h('td', { class: 'ua', text: name }),
+        h('td', { class: 'ua' },
+          h('span', { class: `tag ${/blocked|set$/.test(state) && name !== 'Google-Extended' ? 'training' : ''}`, text: state })),
+        h('td', { class: 'impact', text: meaning }),
+      ),
+    ),
+  );
 }
 
 const PILLAR_ORDER = [

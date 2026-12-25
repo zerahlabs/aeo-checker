@@ -129,21 +129,60 @@ export function isAllowed(robots, ua, path = '/') {
   };
 }
 
-/** AI + search crawlers the audit checks, grouped by what the operator says they use them for. */
+/**
+ * AI + search crawlers the audit checks.
+ *
+ * `honors` records whether the operator documents respecting robots.txt for that token.
+ * It matters because blocking a fetcher that ignores robots.txt changes nothing, and
+ * blocking a *search* bot removes the site from answers even though the page is fine.
+ * `purpose`: search = retrieval index that can produce citations, user = on-demand fetch
+ * triggered by a person, training = model training, agent = autonomous browsing.
+ */
 export const CRAWLERS = [
-  { ua: 'Googlebot', label: 'Googlebot', operator: 'Google', purpose: 'search', impact: 'Indexing and AI Overviews / AI Mode. This is the only Search access lever Google documents.' },
-  { ua: 'Google-Extended', label: 'Google-Extended', operator: 'Google', purpose: 'training', impact: 'Gemini training and grounding. Google says it does not affect Search inclusion or ranking.' },
-  { ua: 'Bingbot', label: 'Bingbot', operator: 'Microsoft', purpose: 'search', impact: 'Bing index, which also feeds Copilot answers.' },
-  { ua: 'GPTBot', label: 'GPTBot', operator: 'OpenAI', purpose: 'training', impact: 'OpenAI model training. Separate from the search crawler.' },
-  { ua: 'OAI-SearchBot', label: 'OAI-SearchBot', operator: 'OpenAI', purpose: 'search', impact: 'Surfacing sites in ChatGPT search results and its link list.' },
-  { ua: 'ChatGPT-User', label: 'ChatGPT-User', operator: 'OpenAI', purpose: 'user', impact: 'Live fetch triggered by a person. OpenAI says robots.txt "may not apply".' },
-  { ua: 'ClaudeBot', label: 'ClaudeBot', operator: 'Anthropic', purpose: 'training', impact: 'Anthropic training crawl.' },
-  { ua: 'Claude-SearchBot', label: 'Claude-SearchBot', operator: 'Anthropic', purpose: 'search', impact: 'Anthropic search-style crawling for citations.' },
-  { ua: 'PerplexityBot', label: 'PerplexityBot', operator: 'Perplexity', purpose: 'search', impact: 'Surfacing and linking sites in Perplexity answers.' },
-  { ua: 'Perplexity-User', label: 'Perplexity-User', operator: 'Perplexity', purpose: 'user', impact: 'User-triggered fetch; Perplexity says it generally ignores robots.txt.' },
-  { ua: 'CCBot', label: 'CCBot', operator: 'Common Crawl', purpose: 'training', impact: 'The corpus many models are trained on.' },
-  { ua: 'Applebot', label: 'Applebot', operator: 'Apple', purpose: 'search', impact: 'Siri, Spotlight and Safari suggestions.' },
-  { ua: 'Applebot-Extended', label: 'Applebot-Extended', operator: 'Apple', purpose: 'training', impact: 'Apple generative model training.' },
-  { ua: 'meta-externalagent', label: 'meta-externalagent', operator: 'Meta', purpose: 'training', impact: 'Meta AI training crawl.' },
-  { ua: 'Bytespider', label: 'Bytespider', operator: 'ByteDance', purpose: 'training', impact: 'ByteDance training crawl.' },
+  // Google
+  { ua: 'Googlebot', label: 'Googlebot', operator: 'Google', purpose: 'search', honors: 'yes', impact: 'Indexing and therefore AI Overviews and AI Mode. Google documents no separate AI crawler for these.' },
+  { ua: 'Google-Gemini', label: 'Google-Gemini', operator: 'Google', purpose: 'user', honors: 'no', impact: 'Gemini fetching on a user’s behalf. Google’s user-triggered fetchers do not consult robots.txt.' },
+  { ua: 'Google-Agent', label: 'Google-Agent', operator: 'Google', purpose: 'agent', honors: 'no', impact: 'Agentic browsing on a user’s behalf; robots.txt is not the control, network policy is.' },
+  { ua: 'Google-Extended', label: 'Google-Extended', operator: 'Google', purpose: 'training', honors: 'yes', impact: 'Gemini training and grounding only. Google says it does not affect Search inclusion or ranking.' },
+  { ua: 'Google-CloudVertexBot', label: 'Google-CloudVertexBot', operator: 'Google', purpose: 'training', honors: 'yes', impact: 'Crawls sites their owners have explicitly asked Vertex AI to visit (AI Applications).' },
+  // Microsoft
+  { ua: 'Bingbot', label: 'Bingbot', operator: 'Microsoft', purpose: 'search', honors: 'yes', impact: 'The Bing index, which is also the pool Copilot and the grounding API draw from. Bing says blocking it excludes the site from grounding.' },
+  { ua: 'MSNbot', label: 'MSNbot', operator: 'Microsoft', purpose: 'search', honors: 'yes', impact: 'Legacy Bing token; the 2026 AI preference meta accepts MSNbot or Bingbot.' },
+  // OpenAI
+  { ua: 'OAI-SearchBot', label: 'OAI-SearchBot', operator: 'OpenAI', purpose: 'search', honors: 'yes', impact: 'ChatGPT search. Blocking it means the site is not shown in ChatGPT search answers, though a navigational link can still appear. Changes take up to ~24 h.' },
+  { ua: 'GPTBot', label: 'GPTBot', operator: 'OpenAI', purpose: 'training', honors: 'yes', impact: 'OpenAI training. Independent of search: allowing one does not imply the other.' },
+  { ua: 'ChatGPT-User', label: 'ChatGPT-User', operator: 'OpenAI', purpose: 'user', honors: 'no', impact: 'User-triggered fetch. OpenAI says robots.txt “may not apply”. Not used to decide search inclusion.' },
+  { ua: 'OAI-AdsBot', label: 'OAI-AdsBot', operator: 'OpenAI', purpose: 'agent', honors: 'yes', impact: 'Fetches landing pages for ChatGPT ads; blocking it affects ad review, not organic answers.' },
+  // Anthropic
+  { ua: 'ClaudeBot', label: 'ClaudeBot', operator: 'Anthropic', purpose: 'training', honors: 'yes', impact: 'Anthropic training. Honours robots.txt and Crawl-delay; an explicit rule wins over the aipref preference.' },
+  { ua: 'Claude-SearchBot', label: 'Claude-SearchBot', operator: 'Anthropic', purpose: 'search', honors: 'yes', impact: 'Anthropic’s index for search answers. Anthropic warns blocking it “may reduce visibility and accuracy in user search results”.' },
+  { ua: 'Claude-User', label: 'Claude-User', operator: 'Anthropic', purpose: 'user', honors: 'yes', impact: 'Live fetch for a user’s question — and unlike OpenAI’s equivalent, Anthropic says it does consult robots.txt.' },
+  { ua: 'Claude-Agent', label: 'Claude-Agent', operator: 'Anthropic', purpose: 'agent', honors: 'yes', impact: 'Hosted browsers acting on a user’s behalf (introduced November 2026).' },
+  // Perplexity
+  { ua: 'PerplexityBot', label: 'PerplexityBot', operator: 'Perplexity', purpose: 'search', honors: 'yes', impact: 'Surfacing and linking sites in Perplexity answers.' },
+  { ua: 'Perplexity-User', label: 'Perplexity-User', operator: 'Perplexity', purpose: 'user', honors: 'no', impact: 'User-triggered fetch; Perplexity says it “generally ignores robots.txt”.' },
+  // Everyone else
+  { ua: 'Amazonbot', label: 'Amazonbot', operator: 'Amazon', purpose: 'user', honors: 'yes', impact: 'Alexa answers and Amazon search services.' },
+  { ua: 'Applebot', label: 'Applebot', operator: 'Apple', purpose: 'search', honors: 'yes', impact: 'Siri, Spotlight and Safari suggestions.' },
+  { ua: 'Applebot-Extended', label: 'Applebot-Extended', operator: 'Apple', purpose: 'training', honors: 'yes', impact: 'Apple generative model training.' },
+  { ua: 'CCBot', label: 'CCBot', operator: 'Common Crawl', purpose: 'training', honors: 'yes', impact: 'The crawl corpus many models train on.' },
+  { ua: 'meta-externalagent', label: 'meta-externalagent', operator: 'Meta', purpose: 'training', honors: 'yes', impact: 'Meta AI training crawl.' },
+  { ua: 'Bytespider', label: 'Bytespider', operator: 'ByteDance', purpose: 'training', honors: 'partial', impact: 'ByteDance crawl; robots.txt compliance has been inconsistent in practice.' },
+  { ua: 'DuckAssistBot', label: 'DuckAssistBot', operator: 'DuckDuckGo', purpose: 'search', honors: 'yes', impact: 'DuckDuckGo AI-assisted answers.' },
+  { ua: 'MistralAI-User', label: 'MistralAI-User', operator: 'Mistral', purpose: 'user', honors: 'yes', impact: 'Le Chat fetching for a user’s question.' },
+  { ua: 'cohere-ai', label: 'cohere-ai', operator: 'Cohere', purpose: 'training', honors: 'yes', impact: 'Cohere training crawl.' },
 ];
+
+/** Tokens vendors have retired. A robots.txt that only names these is not applying the rule the owner thinks. */
+export const DEPRECATED_AGENTS = [
+  { token: 'anthropic-ai', replaced: 'ClaudeBot', note: 'Anthropic renamed its training crawler; the old token no longer matches current Anthropic traffic.' },
+  { token: 'claude-web', replaced: 'Claude-User', note: 'Retired user-fetch token.' },
+  { token: 'facebookexternalhit', replaced: 'meta-externalagent', note: 'Link-preview fetcher, not the AI training crawl.' },
+  { token: 'CCBot/2.0', replaced: 'CCBot', note: 'Version-suffixed token; only the product token is matched.' },
+];
+
+/** True when robots.txt names this token in any group (regardless of allow/disallow). */
+export function agentIsNamed(robots, token) {
+  const needle = String(token || '').toLowerCase();
+  return (robots?.groups || []).some((g) => g.agents.some((a) => a === needle || a.includes(needle)));
+}

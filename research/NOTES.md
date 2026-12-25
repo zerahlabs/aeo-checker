@@ -176,3 +176,122 @@ Verbatim points used on the site:
 - Google's AI features report impressions, not clicks; no CTR exists for AI Overviews.
 - Model-side knowledge (a page can be cited without being retrieved) is not observable from outside.
 - Citation sets rotate weekly (Toronto: 14–29% retained after 10 weeks) → one scan is a snapshot.
+
+---
+
+# v2 dossier addendum — December 2026
+
+Model v2.0 was built on this second research pass. Everything below is a primary source read between
+2026-12-24 and 2026-12-25; where a number is a study sample it says so.
+
+## 9. How a model reads a long page (the position evidence)
+
+- **Liu, N. F., Zhang, T., Liang, P.**, *Lost in the Middle: How Language Models Use Long Contexts*,
+  TACL 2024 (arXiv:2307.03172). Multi-document QA with the answer placed at a controlled position.
+  GPT-3.5-Turbo, 20 documents: accuracy **75.8%** when the relevant document is first, **63.2%** last,
+  **53.8%** in the middle; closed-book baseline **56.1%**. The middle is worse than not retrieving at all.
+  Extended-context models did not remove the U-shape; going 20 → 50 documents added ≈1.5% (GPT-3.5) and
+  ≈1% (Claude); encoder-decoder models were robust only inside their training length.
+- Interpretation limit: a QA benchmark with 20 documents is not Bing with 200 sources. The transferable
+  claim is directional — *position matters, and the middle is the worst place to put a load-bearing fact* —
+  and it agrees with the independent web data (Zyppy: 44.2% of citations from the first 30% of a page;
+  Toronto: best-paragraph match is the strongest on-page predictor; Bing 2026: essential information
+  near the top).
+- Implemented as `answer-placement` (10 pts, class B): word offset of the first checkable claim as a share
+  of the page, plus the count of quantified claims in the first 150 words.
+
+## 10. Bing / Microsoft: the 2026 grounding contract
+
+- **Bing Webmaster Guidelines**, rewritten February 2026, now cover Bing search **and** Copilot **and**
+  grounding-API results, and name GEO explicitly as "content eligibility for grounding and reference in AI
+  responses". Key statements: grounding ≠ ranking and inclusion is not guaranteed; facts should be explicit
+  and independently verifiable on the URL itself; keep **one topic per URL**; put essential information near
+  the top; keep entity naming consistent; stale facts "can directly produce wrong answers" in grounding.
+  Generative-answer penalties are listed separately from ranking penalties and include link schemes,
+  cloaking, scaled auto content, keyword stuffing / "artificially engineered language", and **prompt
+  injection**.
+- **Snippet controls**: `NOARCHIVE` prevents content being used in Copilot answers; `NOCACHE` limits to
+  URL + title + snippet; `NOSNIPPET` / `DATA-NOSNIPPET` (supported since 2025-10-15) limit citation
+  quality; `data-snippet` marks the text that should be treated as citable.
+- **AI preference split (2026-10-30)**: AI **training** can be set in robots.txt and at page level (page
+  wins); AI **grounding** is page-level only — `<meta name="Bingbot" content="ai-grounding: disallow">` or
+  `X-Robots-Tag: Bingbot: ai-grounding: disallow` keeps Copilot / Bing AI / M365 out while leaving classic
+  Bing; a separate `DisallowExtended` keeps Copilot but excludes Web IQ and the Foundry grounding API.
+  No robots.txt setting exists for grounding. Temporary grounding preferences in BWT from 2026-12-15,
+  effective 2027-02-01; NOARCHIVE and NOCACHE are retired as *AI preferences* after 2027-03-01.
+- **AI Performance report** (BWT public preview 2026-02-10; intents, topics, citation share, compare added
+  2026-06-16): citations, average cited pages/day, page-level citations, and sample grounding queries —
+  the sample's median grounding query is **4 words**, which is why "optimise for the question" is not the
+  same as "optimise for the typed query".
+
+## 11. Crawler tokens, and which ones honour robots.txt
+
+| Token | Operator | Purpose | Honours robots.txt |
+| --- | --- | --- | --- |
+| Googlebot | Google | search index (feeds AI Overviews / AI Mode) | yes |
+| Google-Extended | Google | Gemini training + grounding | yes |
+| Google-Gemini, Google-Agent | Google | user-triggered / agentic browsing | **no** |
+| Google-CloudVertexBot | Google | crawl requested by a site owner for Vertex AI | yes |
+| Bingbot | Microsoft | Bing index + grounding pool | yes |
+| OAI-SearchBot | OpenAI | ChatGPT search index | yes (~24 h to apply) |
+| GPTBot | OpenAI | training | yes |
+| ChatGPT-User | OpenAI | user-triggered fetch | **"may not apply"** |
+| OAI-AdsBot | OpenAI | ChatGPT ads landing-page fetch | yes |
+| ClaudeBot | Anthropic | training (also reads `aipref` since 2026-10-30) | yes |
+| Claude-SearchBot | Anthropic | search index | yes |
+| Claude-User | Anthropic | user-triggered fetch | **yes** (unlike OpenAI's) |
+| Claude-Agent | Anthropic | hosted browser agents (Nov 2026) | yes |
+| PerplexityBot | Perplexity | live retrieval | yes |
+| Perplexity-User | Perplexity | user-triggered fetch | **"generally ignores"** |
+| CCBot, Applebot, Applebot-Extended, Amazonbot, meta-externalagent, DuckAssistBot, MistralAI-User, cohere-ai, Bytespider | — | mixed | yes, except Bytespider (inconsistent) |
+
+- Retired tokens that still appear in live robots.txt files: `anthropic-ai` (→ `ClaudeBot`),
+  `claude-web` (→ `Claude-User`), `facebookexternalhit` (a link-preview fetcher, not the AI crawl).
+  A rule naming a retired token is not the rule the publisher thinks it is.
+- Consequence for the audit: blocking a fetcher that ignores robots.txt changes nothing, and blocking a
+  *search* bot removes the site from answers while leaving the page perfectly fine. Both are reported, with
+  the token's behaviour next to it.
+
+## 12. Measurement update (what changed in the reporting layer)
+
+- **Search Console generative-AI performance report**: launched 2026-06-03, worldwide 2026-08-31; Discover
+  variant later. Grouped by Pages / Countries / Dates / Devices, with a `Web: text-based` vs
+  `Web: multimodal` filter (2026-09-24). August–October 2026 coverage described it as impressions-only
+  (no clicks, queries, CTR or position, and no AI-Overviews vs AI-Mode split); Google's help page, updated
+  2026-12-07, also lists **clicks and CTR**. Both statements are recorded here because the conflict is the
+  point: the reporting surface moved twice in six months. Do not add generative-AI impressions to Web
+  impressions — divide instead — and note the empty-report causes: too few impressions, or the property
+  excluded in Settings → Search generative AI (Include is the default; excluding removes links from AI
+  Overviews, AI Mode and Discover AI feeds, with no effect on training, which is `Google-Extended`).
+- **GA4** AI Assistant channel (2026-05-13) and **Cloudflare** crawl-to-refer remain the only other
+  first-party signals; neither resolves the denominator problem (native-app traffic loses the referrer).
+
+## 13. What v2 changed in the engine
+
+- **+6 checks, 400 points, 51 total**: `copilot-controls` (6), `crawler-policy-explicit` (4),
+  `hidden-text` (6, includes prompt injection), `answer-placement` (10), `claim-provenance` (7),
+  `one-topic` (5). Crawl 85 / SEO 106 / AEO 103 / GEO 106.
+- **Five engine profiles** (`src/lib/engines.js`): each weights 10–15 checks that its vendor documents or
+  that published studies found predictive, then applies a hard gate (blocked retrieval crawler or
+  unindexable page → capped at 32 / 0). Modifiers are 0 by omission: an engine does not get scored on a
+  check it does not use.
+- **Query simulation** (`src/lib/queries.js`): question-shaped headings plus four generated intents around
+  the subject, scored on title / heading / opening overlap and on whether the page carries the evidence the
+  intent needs. Lexical proxy, labelled as such, no model calls.
+- **Recalibrated after self-audit**: hidden-text thresholds were lowered from "any hidden prose fails" to
+  CSS-hidden ≥60 words / ≥300 words total, because dialogs and tabs produce false positives (GitHub hides
+  183 words in ordinary UI containers). `claim-provenance` thresholds were set at 0.15/0.3/0.5 after
+  measuring our own pages, which cite heavily via links but rarely inside the same paragraph.
+- **Numbers after v2** (research/scans/): github.com 73.2 C, pypi.org/project/requests 73.6 C,
+  github.com/pricing 73.5 C, controlled fixture 41.9 E → 92.3 A (+50.4). Engine spread per page:
+  14.4, 13.3, 18.4 and 7.8 on the rewritten fixture.
+
+## 14. Where v2 is still weak
+
+- `one-topic` is a structural proxy: H2 count against the largest section's share of text. It catches
+  grab-bag pages and will not catch a page that is one topic with a misleading H2.
+- `claim-provenance` measures proximity, not truth. A number with a fake source in the same paragraph
+  scores as well as a number with a real one.
+- The engine weights are relative emphasis, not published ranking functions. They are argued from documented
+  inputs and measured effects, and any vendor changing its retrieval stack invalidates part of the table.
+- GPTBot/OAI-SearchBot behaviour is documented, not observable: the audit reads robots.txt, not server logs.

@@ -65,6 +65,21 @@ function compact(name, report, extra = {}) {
     scores: report.scores,
     pillars: report.pillars.map((p) => ({ id: p.id, label: p.label, score: p.score, weight: p.weight, fails: p.fails })),
     counts: report.counts,
+    engines: (report.engines || []).map((e) => ({ id: e.id, short: e.short, score: e.score, gated: Boolean(e.gate.capped) })),
+    queries: {
+      subject: report.queries ? report.queries.subject : null,
+      top: report.queries ? report.queries.queries.slice(0, 3).map((q) => ({ q: q.query, score: q.score })) : [],
+      gaps: report.queries ? report.queries.gaps.map((g) => g.label) : [],
+    },
+    controls: report.controls
+      ? {
+          noarchive: report.controls.noarchive,
+          nocache: report.controls.nocache,
+          nosnippet: report.controls.nosnippet,
+          aiGrounding: report.controls.aiGrounding,
+          dataSnippetMarkup: report.controls.dataSnippetMarkup,
+        }
+      : null,
     blockedCrawlers: report.crawlerAccess.filter((c) => !c.allowed).map((c) => c.label),
     signals: report.signals,
     content: {

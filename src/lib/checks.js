@@ -8,6 +8,7 @@
  * carry almost none (they are still reported, because readers ask about them).
  */
 import { countWordsMixed } from './html.js';
+import { agentIsNamed, CRAWLERS, DEPRECATED_AGENTS } from './robots.js';
 
 export const SOURCES = {
   googleAI: {
@@ -54,6 +55,23 @@ export const SOURCES = {
   },
   llmsSpec: { label: 'llmstxt.org — the llms.txt proposal (Jeremy Howard, Sept 2024)', url: 'https://llmstxt.org/' },
   rfc9309: { label: 'RFC 9309 — Robots Exclusion Protocol', url: 'https://www.rfc-editor.org/rfc/rfc9309' },
+  bingGuidelines: {
+    label: 'Bing Webmaster Guidelines, rewritten February 2026 (covers Bing search, Copilot and the grounding API)',
+    url: 'https://www.bing.com/webmasters/help/webmasters-guidelines-30fba23a',
+  },
+  bingAI: {
+    label: 'Bing Webmaster tools — AI Performance report and the 2026 AI preference controls (grounding vs training)',
+    url: 'https://blogs.bing.com/webmaster',
+  },
+  lostMiddle: {
+    label: 'Liu, Zhang & Liang, Lost in the Middle: How Language Models Use Long Contexts (TACL 2024, arXiv 2307.03172)',
+    url: 'https://arxiv.org/abs/2307.03172',
+  },
+  openaiBots: { label: 'OpenAI — Overview of OpenAI crawlers (2026)', url: 'https://platform.openai.com/docs/bots' },
+  anthropicBots: {
+    label: 'Anthropic — Crawler documentation and bots.json (2026)',
+    url: 'https://support.claude.com/en/articles/8896518',
+  },
 };
 
 export const PILLARS = {
@@ -172,6 +190,70 @@ export function buildChecks({ doc, metrics, crawl, url }) {
     ],
     fix: nosnippet.length || maxSnippetZero ? 'Lift the snippet restriction. Google’s docs say nosnippet also prevents the content being used as a direct input for AI Overviews and AI Mode.' : null,
     sources: [SOURCES.googleAI, SOURCES.googleSnippet],
+  }));
+
+  // Bing/Copilot permission surface. Microsoft's February 2026 guidelines make this the
+  // difference between "eligible for Copilot answers" and "eligible to be a blue link".
+  const ac = doc.aiControls || {};
+  const xRobots = String(h['x-robots-tag'] || '');
+  const hardBingBlocks = [
+    ac.noarchive || /noarchive/i.test(xRobots) ? 'noarchive' : null,
+    ac.aiGrounding === 'disallow' ? 'Bingbot ai-grounding: disallow' : null,
+  ].filter(Boolean);
+  const softBingLimits = [
+    ac.nocache || /nocache/i.test(xRobots) ? 'nocache' : null,
+    ac.nosnippet ? 'nosnippet' : null,
+    ac.unavailableAfter ? 'unavailable_after' : null,
+    ac.maxSnippet === 0 ? 'max-snippet: 0' : null,
+  ].filter(Boolean);
+  checks.push(mk({
+    id: 'copilot-controls',
+    pillar: 'crawl',
+    label: 'Copilot / grounding permissions are open',
+    points: 6,
+    score: hardBingBlocks.length ? 0 : softBingLimits.length ? 0.45 : 1,
+    evidence: [
+      hardBingBlocks.length
+        ? `Hard block found: ${hardBingBlocks.join(', ')} — Bing documents NOARCHIVE as preventing content being used in Copilot answers`
+        : 'No NOARCHIVE and no ai-grounding: disallow',
+      softBingLimits.length ? `Soft limit found: ${softBingLimits.join(', ')} — citation is limited to URL, title and snippet` : 'No NOCACHE, NOSNIPPET or unavailable_after',
+      ac.aiGrounding === 'unset' && ac.aiTraining === 'unset'
+        ? 'No page-level AI preference set — Microsoft’s default is to allow both grounding and training'
+        : `Page-level AI preference: grounding ${ac.aiGrounding}, training ${ac.aiTraining}`,
+      ac.dataSnippetMarkup ? `${ac.dataSnippetMarkup} data-snippet attribute(s) mark citable text` : 'No data-snippet markup (Bing supports it since 2025-10-15; it marks the passage Copilot should quote)',
+    ],
+    fix: hardBingBlocks.length
+      ? 'Remove NOARCHIVE (and any ai-grounding: disallow) if you want the page quoted in Copilot. Keep them if you genuinely want out — but then stop paying for GEO work on this URL.'
+      : softBingLimits.length
+        ? 'NOCACHE/NOSNIPPET still allow a citation, just a thin one. If you want richer quotes, drop them — and note Microsoft retires them as AI preferences after 2027-03-01.'
+        : null,
+    sources: [SOURCES.bingGuidelines, SOURCES.bingAI, SOURCES.googleSnippet],
+    strength: 'strong',
+  }));
+
+  // Whether the operator actually made a decision about the retrieval crawlers, or whether
+  // everything falls through to a wildcard that may or may not be what they think it is.
+  const searchBotNames = CRAWLERS.filter((c) => c.purpose === 'search').map((c) => c.ua);
+  const namedBots = searchBotNames.filter((ua) => agentIsNamed(crawl.robots.parsed, ua));
+  const deprecatedInUse = DEPRECATED_AGENTS.filter((d) => agentIsNamed(crawl.robots.parsed, d.token));
+  checks.push(mk({
+    id: 'crawler-policy-explicit',
+    pillar: 'crawl',
+    label: 'robots.txt names the retrieval crawlers explicitly',
+    points: 4,
+    score: !crawl.robots.exists ? 0.7 : deprecatedInUse.length ? 0.4 : namedBots.length >= 2 ? 1 : namedBots.length === 1 ? 0.8 : 0.5,
+    evidence: [
+      namedBots.length ? `Named: ${namedBots.join(', ')}` : 'No retrieval crawler named; only wildcard rules or none',
+      deprecatedInUse.length ? `Retired token(s) in use: ${deprecatedInUse.map((d) => `${d.token} → ${d.replaced}`).join(', ')}` : null,
+      `${searchBotNames.length} retrieval tokens checked: ${searchBotNames.slice(0, 8).join(', ')}…`,
+    ],
+    fix: deprecatedInUse.length
+      ? `${deprecatedInUse.map((d) => d.note).join(' ')} Replace the retired token with ${deprecatedInUse.map((d) => d.replaced).join('/')}.`
+      : namedBots.length >= 2
+        ? null
+        : 'Name the crawlers you actually mean (OAI-SearchBot, Claude-SearchBot, PerplexityBot, Bingbot) instead of relying on a wildcard. A wildcard is a decision you did not make.',
+    sources: [SOURCES.openaiBots, SOURCES.anthropicBots, SOURCES.rfc9309],
+    strength: 'strong',
   }));
 
   const canonical = doc.canonical;
@@ -452,6 +534,40 @@ export function buildChecks({ doc, metrics, crawl, url }) {
     strength: 'mixed',
   }));
 
+  // Cloaking and prompt injection: text served to the crawler that a reader never sees.
+  // Google has always treated hidden text as spam; from 2026 the same payload can also be
+  // an attempt to steer the model that summarises the page.
+  const hidden = doc.hidden || { elements: 0, words: 0, samples: [], injectionPhrases: [] };
+  checks.push(mk({
+    id: 'hidden-text',
+    pillar: 'seo',
+    label: 'No hidden text and no prompt injection',
+    points: 6,
+    score: hidden.injectionPhrases.length
+      ? 0
+      : (hidden.cssWords || 0) >= 60
+        ? 0.2
+        : hidden.words >= 300
+          ? 0.55
+          : hidden.words >= 120
+            ? 0.75
+            : 1,
+    evidence: [
+      hidden.elements
+        ? `${hidden.elements} hidden prose block(s), ${hidden.words} words a reader cannot see (${hidden.samples.map((s) => s.reason).join(', ')})${(hidden.cssWords || 0) >= 60 ? ` — ${hidden.cssWords} words in CSS-hidden containers, which is the cloaking signature` : ''}`
+        : 'No display:none / visibility:hidden / aria-hidden text blocks found',
+      hidden.injectionPhrases.length ? `Instruction-like phrases: ${hidden.injectionPhrases.map((p) => `“${p}”`).join(', ')}` : 'No instruction-like phrases aimed at a model',
+      hidden.samples[0] ? `Example: “${hidden.samples[0].text}”` : null,
+    ],
+    fix: hidden.injectionPhrases.length
+      ? 'Remove the injected instructions. Bing’s 2026 guidelines list prompt injection among generative-answer penalties, next to cloaking and scaled content.'
+      : hidden.words >= 40 || (hidden.cssWords || 0) >= 60
+        ? 'Delete text that is hidden from readers. Either it is cloaking, or it is content you were not confident enough to show — both are worse than nothing.'
+        : null,
+    sources: [SOURCES.bingGuidelines, SOURCES.googleSnippet],
+    strength: 'strong',
+  }));
+
   const slug = slugCheck(url);
   checks.push(mk({
     id: 'url-quality',
@@ -496,6 +612,37 @@ export function buildChecks({ doc, metrics, crawl, url }) {
       ? null
       : 'Answer the heading in the first 40–60 words, then elaborate. Engines quote leading sentences; 44.2% of sampled LLM citations come from the first 30% of a page.',
     sources: [SOURCES.airops, SOURCES.sistrix],
+  }));
+
+  const placement = metrics.placement || { answerAt: null, firstScreenStats: 0, totalWords: 0 };
+  const answerShare = placement.answerAt ? placement.answerAt.share : null;
+  checks.push(mk({
+    id: 'answer-placement',
+    pillar: 'aeo',
+    label: 'The first substantive claim sits near the top',
+    points: 10,
+    score:
+      answerShare === null
+        ? 0.2
+        : Math.max(
+            0,
+            (answerShare <= 0.1 ? 1 : answerShare <= 0.2 ? 0.85 : answerShare <= 0.35 ? 0.6 : answerShare <= 0.5 ? 0.35 : 0.15) -
+              (placement.firstScreenStats === 0 ? 0.1 : 0),
+          ),
+    evidence: [
+      answerShare === null
+        ? 'No paragraph carries a checkable claim'
+        : `First substantive claim starts at word ${placement.answerAt.word} — ${Math.round(answerShare * 100)}% into ${placement.totalWords} words`,
+      `${placement.firstScreenStats} quantified claim(s) in the first ${placement.firstScreenWords} words`,
+      'Long-context accuracy is U-shaped: relevant passages at the start score best, the middle worst (75.8% → 53.8% on the same task in Liu et al.).',
+      answerShare !== null && placement.answerAt ? `“${placement.answerAt.text.slice(0, 160)}”` : null,
+    ],
+    fix:
+      answerShare !== null && answerShare <= 0.2 && placement.firstScreenStats > 0
+        ? null
+        : 'Move the load-bearing claim — the number, the definition, the verdict — into the first screen. A fact at 60% depth is competing with everything the engine retrieved before it.',
+    sources: [SOURCES.lostMiddle, SOURCES.bingGuidelines],
+    strength: 'mixed',
   }));
 
   checks.push(mk({
@@ -649,6 +796,37 @@ export function buildChecks({ doc, metrics, crawl, url }) {
     sources: [SOURCES.geoPaper, SOURCES.airops],
   }));
 
+  const provenance = metrics.provenance || { statPassages: 0, attributed: 0, share: 0 };
+  checks.push(mk({
+    id: 'claim-provenance',
+    pillar: 'geo',
+    label: 'Numbers carry their source in the same paragraph',
+    points: 7,
+    score:
+      provenance.statPassages === 0
+        ? 0.4
+        : provenance.share >= 0.5
+          ? 1
+          : provenance.share >= 0.3
+            ? 0.8
+            : provenance.share >= 0.15
+              ? 0.5
+              : 0.2,
+    evidence: [
+      provenance.statPassages
+        ? `${provenance.attributed} of ${provenance.statPassages} statistic-bearing paragraphs also name a source (${Math.round(provenance.share * 100)}%)`
+        : 'No statistic-bearing paragraph to attribute',
+      'Stanford verifiability study: only ~52% of generated citation sentences were fully supported by the cited source — engines prefer text that is checkable without a second fetch',
+      'Bing’s 2026 guidelines ask for facts that can be verified independently on the URL itself',
+    ],
+    fix:
+      provenance.statPassages === 0 || provenance.share >= 0.6
+        ? null
+        : 'Put the source next to the number, not in a references list at the bottom. A quoting model will drop a figure it cannot attribute in the sentence it is copying.',
+    sources: [SOURCES.stanford, SOURCES.bingGuidelines],
+    strength: 'mixed',
+  }));
+
   checks.push(mk({
     id: 'citations',
     pillar: 'geo',
@@ -752,6 +930,27 @@ export function buildChecks({ doc, metrics, crawl, url }) {
     ],
     fix: h2s.length >= 4 ? null : 'Add sections for the follow-up questions a person asks next. Google describes query fan-out as multiple concurrent sub-queries; a page that answers only the head question competes for one slot.',
     sources: [SOURCES.googleAI],
+  }));
+
+  const topic = metrics.topic || { sections: 0, largestShare: 0, focused: true };
+  checks.push(mk({
+    id: 'one-topic',
+    pillar: 'geo',
+    label: 'One topic per URL',
+    points: 5,
+    score: topic.focused ? 1 : topic.sections >= 10 ? 0.4 : 0.6,
+    evidence: [
+      topic.sections
+        ? `${topic.sections} H2 sections; the largest holds ${Math.round(topic.largestShare * 100)}% of the section text`
+        : 'No H2 sections to compare',
+      topic.largestHeading ? `Largest section: “${topic.largestHeading.slice(0, 90)}”` : null,
+      'Bing’s 2026 guidelines: keep one topic per URL — a page that spans several intents is a weaker grounding match for each of them',
+    ],
+    fix: topic.focused
+      ? null
+      : 'Split this page so each URL answers one question, or make one section clearly dominant and link the rest out. Grounding retrieves passages, not sites — a mixed page gives every cluster a mediocre neighbourhood.',
+    sources: [SOURCES.bingGuidelines],
+    strength: 'mixed',
   }));
 
   checks.push(mk({

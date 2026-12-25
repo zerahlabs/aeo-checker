@@ -3,15 +3,15 @@
   "input": "https://pypi.org/project/requests/",
   "url": "https://pypi.org/project/requests/",
   "host": "pypi.org",
-  "fetchedAt": "2026-12-25T08:19:49.461Z",
-  "durationMs": 124,
+  "fetchedAt": "2026-12-25T08:46:45.123Z",
+  "durationMs": 128,
   "scores": {
-    "overall": 73.1,
+    "overall": 73.6,
     "grade": "C",
-    "crawl": 100,
-    "seo": 70.9,
-    "aeo": 58.3,
-    "geo": 68
+    "crawl": 97.6,
+    "seo": 72.6,
+    "aeo": 62.3,
+    "geo": 66.4
   },
   "pillars": [
     {
@@ -19,22 +19,22 @@
       "label": "Crawl access",
       "blurb": "Can search and AI crawlers fetch, index and quote the page at all?",
       "weight": 0.2,
-      "score": 100,
-      "earned": 75,
-      "max": 75,
-      "checks": 10,
+      "score": 97.6,
+      "earned": 83,
+      "max": 85,
+      "checks": 12,
       "fails": 0,
-      "warns": 0
+      "warns": 1
     },
     {
       "id": "seo",
       "label": "SEO foundation",
       "blurb": "Classic ranking signals. Retrieval still gates every AI citation.",
       "weight": 0.3,
-      "score": 70.9,
-      "earned": 68.1,
-      "max": 96,
-      "checks": 13,
+      "score": 72.6,
+      "earned": 74.1,
+      "max": 102,
+      "checks": 14,
       "fails": 2,
       "warns": 4
     },
@@ -43,10 +43,10 @@
       "label": "AEO — answer readiness",
       "blurb": "Can a machine lift one clean, correct answer out of the page?",
       "weight": 0.22,
-      "score": 58.3,
-      "earned": 54.2,
-      "max": 93,
-      "checks": 10,
+      "score": 62.3,
+      "earned": 64.2,
+      "max": 103,
+      "checks": 11,
       "fails": 3,
       "warns": 3
     },
@@ -55,11 +55,11 @@
       "label": "GEO — generative visibility",
       "blurb": "Evidence density, attribution and freshness: the things engines quote.",
       "weight": 0.28,
-      "score": 68,
-      "earned": 64,
-      "max": 94,
-      "checks": 11,
-      "fails": 4,
+      "score": 66.4,
+      "earned": 70.4,
+      "max": 106,
+      "checks": 13,
+      "fails": 5,
       "warns": 1
     }
   ],
@@ -76,7 +76,7 @@
       "evidence": [
         "HTTP 200",
         "No redirects",
-        "Fetched in 70 ms, 326 KB of HTML"
+        "Fetched in 61 ms, 326 KB of HTML"
       ],
       "fix": null,
       "strength": "strong",
@@ -195,6 +195,70 @@
       "measured": null
     },
     {
+      "id": "copilot-controls",
+      "pillar": "crawl",
+      "label": "Copilot / grounding permissions are open",
+      "points": 6,
+      "earned": 6,
+      "score": 1,
+      "status": "pass",
+      "weight": 6,
+      "evidence": [
+        "No NOARCHIVE and no ai-grounding: disallow",
+        "No NOCACHE, NOSNIPPET or unavailable_after",
+        "No page-level AI preference set — Microsoft’s default is to allow both grounding and training",
+        "No data-snippet markup (Bing supports it since 2025-10-15; it marks the passage Copilot should quote)"
+      ],
+      "fix": null,
+      "strength": "strong",
+      "sources": [
+        {
+          "label": "Bing Webmaster Guidelines, rewritten February 2026 (covers Bing search, Copilot and the grounding API)",
+          "url": "https://www.bing.com/webmasters/help/webmasters-guidelines-30fba23a"
+        },
+        {
+          "label": "Bing Webmaster tools — AI Performance report and the 2026 AI preference controls (grounding vs training)",
+          "url": "https://blogs.bing.com/webmaster"
+        },
+        {
+          "label": "Google Search Central — Meta robots / nosnippet, data-nosnippet, max-snippet",
+          "url": "https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag"
+        }
+      ],
+      "measured": null
+    },
+    {
+      "id": "crawler-policy-explicit",
+      "pillar": "crawl",
+      "label": "robots.txt names the retrieval crawlers explicitly",
+      "points": 4,
+      "earned": 2,
+      "score": 0.5,
+      "status": "warn",
+      "weight": 4,
+      "evidence": [
+        "No retrieval crawler named; only wildcard rules or none",
+        "8 retrieval tokens checked: Googlebot, Bingbot, MSNbot, OAI-SearchBot, Claude-SearchBot, PerplexityBot, Applebot, DuckAssistBot…"
+      ],
+      "fix": "Name the crawlers you actually mean (OAI-SearchBot, Claude-SearchBot, PerplexityBot, Bingbot) instead of relying on a wildcard. A wildcard is a decision you did not make.",
+      "strength": "strong",
+      "sources": [
+        {
+          "label": "OpenAI — Overview of OpenAI crawlers (2026)",
+          "url": "https://platform.openai.com/docs/bots"
+        },
+        {
+          "label": "Anthropic — Crawler documentation and bots.json (2026)",
+          "url": "https://support.claude.com/en/articles/8896518"
+        },
+        {
+          "label": "RFC 9309 — Robots Exclusion Protocol",
+          "url": "https://www.rfc-editor.org/rfc/rfc9309"
+        }
+      ],
+      "measured": null
+    },
+    {
       "id": "canonical",
       "pillar": "crawl",
       "label": "Canonical points at this page",
@@ -281,7 +345,7 @@
       "evidence": [
         "Declared in robots.txt: https://pypi.org/sitemap.xml",
         "257 URLs listed",
-        "Newest lastmod: 2026-12-11T08:19:01.135853Z"
+        "Newest lastmod: 2026-12-11T08:45:59.938725Z"
       ],
       "fix": null,
       "strength": "strong",
@@ -619,6 +683,33 @@
       "measured": null
     },
     {
+      "id": "hidden-text",
+      "pillar": "seo",
+      "label": "No hidden text and no prompt injection",
+      "points": 6,
+      "earned": 6,
+      "score": 1,
+      "status": "pass",
+      "weight": 6,
+      "evidence": [
+        "No display:none / visibility:hidden / aria-hidden text blocks found",
+        "No instruction-like phrases aimed at a model"
+      ],
+      "fix": null,
+      "strength": "strong",
+      "sources": [
+        {
+          "label": "Bing Webmaster Guidelines, rewritten February 2026 (covers Bing search, Copilot and the grounding API)",
+          "url": "https://www.bing.com/webmasters/help/webmasters-guidelines-30fba23a"
+        },
+        {
+          "label": "Google Search Central — Meta robots / nosnippet, data-nosnippet, max-snippet",
+          "url": "https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag"
+        }
+      ],
+      "measured": null
+    },
+    {
       "id": "url-quality",
       "pillar": "seo",
       "label": "URL is readable and stable",
@@ -661,6 +752,35 @@
         },
         {
           "label": "SISTRIX matched-pair study, 96,418 URLs / 17,380 domains (Q2 2026)"
+        }
+      ],
+      "measured": null
+    },
+    {
+      "id": "answer-placement",
+      "pillar": "aeo",
+      "label": "The first substantive claim sits near the top",
+      "points": 10,
+      "earned": 10,
+      "score": 1,
+      "status": "pass",
+      "weight": 10,
+      "evidence": [
+        "First substantive claim starts at word 114 — 4% into 3069 words",
+        "6 quantified claim(s) in the first 150 words",
+        "Long-context accuracy is U-shaped: relevant passages at the start score best, the middle worst (75.8% → 53.8% on the same task in Liu et al.).",
+        "“Requests allows you to send HTTP/1.1 requests extremely easily. There’s no need to manually add query strings to your URLs, or to form-encode your PUT & POST da”"
+      ],
+      "fix": null,
+      "strength": "mixed",
+      "sources": [
+        {
+          "label": "Liu, Zhang & Liang, Lost in the Middle: How Language Models Use Long Contexts (TACL 2024, arXiv 2307.03172)",
+          "url": "https://arxiv.org/abs/2307.03172"
+        },
+        {
+          "label": "Bing Webmaster Guidelines, rewritten February 2026 (covers Bing search, Copilot and the grounding API)",
+          "url": "https://www.bing.com/webmasters/help/webmasters-guidelines-30fba23a"
         }
       ],
       "measured": null
@@ -921,6 +1041,34 @@
       "measured": null
     },
     {
+      "id": "claim-provenance",
+      "pillar": "geo",
+      "label": "Numbers carry their source in the same paragraph",
+      "points": 7,
+      "earned": 1.4,
+      "score": 0.2,
+      "status": "fail",
+      "weight": 7,
+      "evidence": [
+        "1 of 174 statistic-bearing paragraphs also name a source (1%)",
+        "Stanford verifiability study: only ~52% of generated citation sentences were fully supported by the cited source — engines prefer text that is checkable without a second fetch",
+        "Bing’s 2026 guidelines ask for facts that can be verified independently on the URL itself"
+      ],
+      "fix": "Put the source next to the number, not in a references list at the bottom. A quoting model will drop a figure it cannot attribute in the sentence it is copying.",
+      "strength": "mixed",
+      "sources": [
+        {
+          "label": "Liu, Zhang & Liang, Evaluating Verifiability in Generative Search Engines (EMNLP 2023 Findings)",
+          "url": "https://arxiv.org/abs/2304.09848"
+        },
+        {
+          "label": "Bing Webmaster Guidelines, rewritten February 2026 (covers Bing search, Copilot and the grounding API)",
+          "url": "https://www.bing.com/webmasters/help/webmasters-guidelines-30fba23a"
+        }
+      ],
+      "measured": null
+    },
+    {
       "id": "citations",
       "pillar": "geo",
       "label": "Claims are attributed to sources",
@@ -1099,6 +1247,30 @@
         {
           "label": "Google Search Central — Optimizing your website for generative AI features (first published 2026-05-15, updated 2026-07-10)",
           "url": "https://developers.google.com/search/docs/appearance/ai-features"
+        }
+      ],
+      "measured": null
+    },
+    {
+      "id": "one-topic",
+      "pillar": "geo",
+      "label": "One topic per URL",
+      "points": 5,
+      "earned": 5,
+      "score": 1,
+      "status": "pass",
+      "weight": 5,
+      "evidence": [
+        "33 H2 sections; the largest holds 61% of the section text",
+        "Largest section: “Release history Release notifications | RSS feed”",
+        "Bing’s 2026 guidelines: keep one topic per URL — a page that spans several intents is a weaker grounding match for each of them"
+      ],
+      "fix": null,
+      "strength": "mixed",
+      "sources": [
+        {
+          "label": "Bing Webmaster Guidelines, rewritten February 2026 (covers Bing search, Copilot and the grounding API)",
+          "url": "https://www.bing.com/webmasters/help/webmasters-guidelines-30fba23a"
         }
       ],
       "measured": null
@@ -1319,9 +1491,9 @@
     }
   ],
   "counts": {
-    "pass": 27,
-    "warn": 8,
-    "fail": 9,
+    "pass": 31,
+    "warn": 9,
+    "fail": 10,
     "na": 0
   },
   "crawlerAccess": [
@@ -1330,7 +1502,28 @@
       "label": "Googlebot",
       "operator": "Google",
       "purpose": "search",
-      "impact": "Indexing and AI Overviews / AI Mode. This is the only Search access lever Google documents.",
+      "honors": "yes",
+      "impact": "Indexing and therefore AI Overviews and AI Mode. Google documents no separate AI crawler for these.",
+      "allowed": true,
+      "reason": "no rule in group \"*\" matches /project/requests/"
+    },
+    {
+      "ua": "Google-Gemini",
+      "label": "Google-Gemini",
+      "operator": "Google",
+      "purpose": "user",
+      "honors": "no",
+      "impact": "Gemini fetching on a user’s behalf. Google’s user-triggered fetchers do not consult robots.txt.",
+      "allowed": true,
+      "reason": "no rule in group \"*\" matches /project/requests/"
+    },
+    {
+      "ua": "Google-Agent",
+      "label": "Google-Agent",
+      "operator": "Google",
+      "purpose": "agent",
+      "honors": "no",
+      "impact": "Agentic browsing on a user’s behalf; robots.txt is not the control, network policy is.",
       "allowed": true,
       "reason": "no rule in group \"*\" matches /project/requests/"
     },
@@ -1339,7 +1532,18 @@
       "label": "Google-Extended",
       "operator": "Google",
       "purpose": "training",
-      "impact": "Gemini training and grounding. Google says it does not affect Search inclusion or ranking.",
+      "honors": "yes",
+      "impact": "Gemini training and grounding only. Google says it does not affect Search inclusion or ranking.",
+      "allowed": true,
+      "reason": "no rule in group \"*\" matches /project/requests/"
+    },
+    {
+      "ua": "Google-CloudVertexBot",
+      "label": "Google-CloudVertexBot",
+      "operator": "Google",
+      "purpose": "training",
+      "honors": "yes",
+      "impact": "Crawls sites their owners have explicitly asked Vertex AI to visit (AI Applications).",
       "allowed": true,
       "reason": "no rule in group \"*\" matches /project/requests/"
     },
@@ -1348,16 +1552,18 @@
       "label": "Bingbot",
       "operator": "Microsoft",
       "purpose": "search",
-      "impact": "Bing index, which also feeds Copilot answers.",
+      "honors": "yes",
+      "impact": "The Bing index, which is also the pool Copilot and the grounding API draw from. Bing says blocking it excludes the site from grounding.",
       "allowed": true,
       "reason": "no rule in group \"*\" matches /project/requests/"
     },
     {
-      "ua": "GPTBot",
-      "label": "GPTBot",
-      "operator": "OpenAI",
-      "purpose": "training",
-      "impact": "OpenAI model training. Separate from the search crawler.",
+      "ua": "MSNbot",
+      "label": "MSNbot",
+      "operator": "Microsoft",
+      "purpose": "search",
+      "honors": "yes",
+      "impact": "Legacy Bing token; the 2026 AI preference meta accepts MSNbot or Bingbot.",
       "allowed": true,
       "reason": "no rule in group \"*\" matches /project/requests/"
     },
@@ -1366,7 +1572,18 @@
       "label": "OAI-SearchBot",
       "operator": "OpenAI",
       "purpose": "search",
-      "impact": "Surfacing sites in ChatGPT search results and its link list.",
+      "honors": "yes",
+      "impact": "ChatGPT search. Blocking it means the site is not shown in ChatGPT search answers, though a navigational link can still appear. Changes take up to ~24 h.",
+      "allowed": true,
+      "reason": "no rule in group \"*\" matches /project/requests/"
+    },
+    {
+      "ua": "GPTBot",
+      "label": "GPTBot",
+      "operator": "OpenAI",
+      "purpose": "training",
+      "honors": "yes",
+      "impact": "OpenAI training. Independent of search: allowing one does not imply the other.",
       "allowed": true,
       "reason": "no rule in group \"*\" matches /project/requests/"
     },
@@ -1375,7 +1592,18 @@
       "label": "ChatGPT-User",
       "operator": "OpenAI",
       "purpose": "user",
-      "impact": "Live fetch triggered by a person. OpenAI says robots.txt \"may not apply\".",
+      "honors": "no",
+      "impact": "User-triggered fetch. OpenAI says robots.txt “may not apply”. Not used to decide search inclusion.",
+      "allowed": true,
+      "reason": "no rule in group \"*\" matches /project/requests/"
+    },
+    {
+      "ua": "OAI-AdsBot",
+      "label": "OAI-AdsBot",
+      "operator": "OpenAI",
+      "purpose": "agent",
+      "honors": "yes",
+      "impact": "Fetches landing pages for ChatGPT ads; blocking it affects ad review, not organic answers.",
       "allowed": true,
       "reason": "no rule in group \"*\" matches /project/requests/"
     },
@@ -1384,7 +1612,8 @@
       "label": "ClaudeBot",
       "operator": "Anthropic",
       "purpose": "training",
-      "impact": "Anthropic training crawl.",
+      "honors": "yes",
+      "impact": "Anthropic training. Honours robots.txt and Crawl-delay; an explicit rule wins over the aipref preference.",
       "allowed": true,
       "reason": "no rule in group \"*\" matches /project/requests/"
     },
@@ -1393,7 +1622,28 @@
       "label": "Claude-SearchBot",
       "operator": "Anthropic",
       "purpose": "search",
-      "impact": "Anthropic search-style crawling for citations.",
+      "honors": "yes",
+      "impact": "Anthropic’s index for search answers. Anthropic warns blocking it “may reduce visibility and accuracy in user search results”.",
+      "allowed": true,
+      "reason": "no rule in group \"*\" matches /project/requests/"
+    },
+    {
+      "ua": "Claude-User",
+      "label": "Claude-User",
+      "operator": "Anthropic",
+      "purpose": "user",
+      "honors": "yes",
+      "impact": "Live fetch for a user’s question — and unlike OpenAI’s equivalent, Anthropic says it does consult robots.txt.",
+      "allowed": true,
+      "reason": "no rule in group \"*\" matches /project/requests/"
+    },
+    {
+      "ua": "Claude-Agent",
+      "label": "Claude-Agent",
+      "operator": "Anthropic",
+      "purpose": "agent",
+      "honors": "yes",
+      "impact": "Hosted browsers acting on a user’s behalf (introduced November 2026).",
       "allowed": true,
       "reason": "no rule in group \"*\" matches /project/requests/"
     },
@@ -1402,6 +1652,7 @@
       "label": "PerplexityBot",
       "operator": "Perplexity",
       "purpose": "search",
+      "honors": "yes",
       "impact": "Surfacing and linking sites in Perplexity answers.",
       "allowed": true,
       "reason": "no rule in group \"*\" matches /project/requests/"
@@ -1411,16 +1662,18 @@
       "label": "Perplexity-User",
       "operator": "Perplexity",
       "purpose": "user",
-      "impact": "User-triggered fetch; Perplexity says it generally ignores robots.txt.",
+      "honors": "no",
+      "impact": "User-triggered fetch; Perplexity says it “generally ignores robots.txt”.",
       "allowed": true,
       "reason": "no rule in group \"*\" matches /project/requests/"
     },
     {
-      "ua": "CCBot",
-      "label": "CCBot",
-      "operator": "Common Crawl",
-      "purpose": "training",
-      "impact": "The corpus many models are trained on.",
+      "ua": "Amazonbot",
+      "label": "Amazonbot",
+      "operator": "Amazon",
+      "purpose": "user",
+      "honors": "yes",
+      "impact": "Alexa answers and Amazon search services.",
       "allowed": true,
       "reason": "no rule in group \"*\" matches /project/requests/"
     },
@@ -1429,6 +1682,7 @@
       "label": "Applebot",
       "operator": "Apple",
       "purpose": "search",
+      "honors": "yes",
       "impact": "Siri, Spotlight and Safari suggestions.",
       "allowed": true,
       "reason": "no rule in group \"*\" matches /project/requests/"
@@ -1438,7 +1692,18 @@
       "label": "Applebot-Extended",
       "operator": "Apple",
       "purpose": "training",
+      "honors": "yes",
       "impact": "Apple generative model training.",
+      "allowed": true,
+      "reason": "no rule in group \"*\" matches /project/requests/"
+    },
+    {
+      "ua": "CCBot",
+      "label": "CCBot",
+      "operator": "Common Crawl",
+      "purpose": "training",
+      "honors": "yes",
+      "impact": "The crawl corpus many models train on.",
       "allowed": true,
       "reason": "no rule in group \"*\" matches /project/requests/"
     },
@@ -1447,6 +1712,7 @@
       "label": "meta-externalagent",
       "operator": "Meta",
       "purpose": "training",
+      "honors": "yes",
       "impact": "Meta AI training crawl.",
       "allowed": true,
       "reason": "no rule in group \"*\" matches /project/requests/"
@@ -1456,11 +1722,426 @@
       "label": "Bytespider",
       "operator": "ByteDance",
       "purpose": "training",
-      "impact": "ByteDance training crawl.",
+      "honors": "partial",
+      "impact": "ByteDance crawl; robots.txt compliance has been inconsistent in practice.",
+      "allowed": true,
+      "reason": "no rule in group \"*\" matches /project/requests/"
+    },
+    {
+      "ua": "DuckAssistBot",
+      "label": "DuckAssistBot",
+      "operator": "DuckDuckGo",
+      "purpose": "search",
+      "honors": "yes",
+      "impact": "DuckDuckGo AI-assisted answers.",
+      "allowed": true,
+      "reason": "no rule in group \"*\" matches /project/requests/"
+    },
+    {
+      "ua": "MistralAI-User",
+      "label": "MistralAI-User",
+      "operator": "Mistral",
+      "purpose": "user",
+      "honors": "yes",
+      "impact": "Le Chat fetching for a user’s question.",
+      "allowed": true,
+      "reason": "no rule in group \"*\" matches /project/requests/"
+    },
+    {
+      "ua": "cohere-ai",
+      "label": "cohere-ai",
+      "operator": "Cohere",
+      "purpose": "training",
+      "honors": "yes",
+      "impact": "Cohere training crawl.",
       "allowed": true,
       "reason": "no rule in group \"*\" matches /project/requests/"
     }
   ],
+  "engines": [
+    {
+      "id": "google",
+      "name": "Google AI Overviews & AI Mode",
+      "short": "Google",
+      "retrieval": "Googlebot → Search index, then query fan-out across sub-queries",
+      "score": 73.2,
+      "grade": "fair",
+      "gate": {
+        "crawler": "Googlebot",
+        "blocked": false,
+        "capped": null
+      },
+      "uses": 14,
+      "leverage": [
+        {
+          "id": "structured-data",
+          "label": "Structured data describes the page",
+          "pillar": "seo",
+          "weight": 2,
+          "lost": 1.9,
+          "score": 0.05,
+          "status": "fail",
+          "fix": "Add Article (or Product/Service) plus Person for the author and Organization for the publisher. Google says there is no AI-specific schema — this one earns rich results and disambiguates the entity."
+        },
+        {
+          "id": "question-headings",
+          "label": "Headings are phrased as the questions people ask",
+          "pillar": "aeo",
+          "weight": 2,
+          "lost": 1.8,
+          "score": 0.1,
+          "status": "fail",
+          "fix": "Rewrite section headings as the question a person types (“How much does X cost?”), then answer it in the first sentence underneath. Matched pairs: a question as H2 ≈ 1.4× citation odds."
+        },
+        {
+          "id": "author",
+          "label": "A named author with credentials",
+          "pillar": "geo",
+          "weight": 2,
+          "lost": 1.7,
+          "score": 0.15,
+          "status": "fail",
+          "fix": "Add a named author with a role, a two-line bio and links to their other work. Matched pairs: an author box with a photo ≈1.4× citation odds; in a 2026 matched study, listed credentials were cited 71% of the time against 18% for anonymised pages."
+        }
+      ],
+      "basis": "Google documents no AI-specific requirements: indexed, snippet-eligible, and included in the Search Console generative-AI control. Retrieval runs on the core ranking systems, so classic crawl and quality signals dominate.",
+      "sources": [
+        "Google Search Central, Optimizing your website for generative AI features (Jul 2026)",
+        "Pew Research Center (2025)"
+      ],
+      "caveats": [
+        "AI Overviews only trigger when Google judges them “additive to classic Search”.",
+        "AI Overviews and AI Mode use different models, so a link in one is not a link in the other.",
+        "Excluding a property in Search Console removes it regardless of on-page quality — we cannot see that setting."
+      ]
+    },
+    {
+      "id": "chatgpt",
+      "name": "ChatGPT Search",
+      "short": "ChatGPT",
+      "retrieval": "OAI-SearchBot → OpenAI’s own index; ChatGPT rewrites the question into its own searches",
+      "score": 82.4,
+      "grade": "fair",
+      "gate": {
+        "crawler": "OAI-SearchBot",
+        "blocked": false,
+        "capped": null
+      },
+      "uses": 13,
+      "leverage": [
+        {
+          "id": "answer-first",
+          "label": "The answer appears in the first paragraph",
+          "pillar": "aeo",
+          "weight": 3,
+          "lost": 2.7,
+          "score": 0.1,
+          "status": "fail",
+          "fix": "Answer the heading in the first 40–60 words, then elaborate. Engines quote leading sentences; 44.2% of sampled LLM citations come from the first 30% of a page."
+        },
+        {
+          "id": "extractable-passages",
+          "label": "Passages are citation-ready",
+          "pillar": "aeo",
+          "weight": 3,
+          "lost": 1.5,
+          "score": 0.5,
+          "status": "warn",
+          "fix": "Write some sentences that survive being lifted out: name the subject instead of “it”, keep them under 25 words, and put the number in the sentence rather than in a table far above."
+        },
+        {
+          "id": "title",
+          "label": "Title tag is present, specific and the right length",
+          "pillar": "seo",
+          "weight": 3,
+          "lost": 0.8,
+          "score": 0.75,
+          "status": "warn",
+          "fix": "Write a title that names the thing and the qualifier a person would type — 50–60 characters. Cited pages’ titles match the prompt far more closely than uncited ones (Ahrefs: 0.602 vs 0.484 similarity)."
+        }
+      ],
+      "basis": "Toronto (2026): for each question ChatGPT consults about 26 pages and cites 3; it cites 43.8% of the pages its own search ranks first and 3.5% of those at ranks 11–20. Ahrefs measured title–prompt similarity at 0.602 for cited pages against 0.484 for uncited ones.",
+      "sources": [
+        "Chen & Koudas, What Drives AI Citations? (2026)",
+        "Ahrefs, 1.4M prompt analysis (2026)"
+      ],
+      "caveats": [
+        "Blocking OAI-SearchBot means the site is not shown in ChatGPT search answers, though it can still appear as a navigational link (OpenAI).",
+        "A robots.txt change can take ~24 hours to reach OpenAI’s search systems.",
+        "ChatGPT-User fetches on a person’s behalf and OpenAI says robots.txt “may not apply” to it."
+      ]
+    },
+    {
+      "id": "copilot",
+      "name": "Microsoft Copilot (Bing grounding)",
+      "short": "Copilot",
+      "retrieval": "Bingbot → Bing index and grounding service; Copilot sends a short generated query to Bing",
+      "score": 71,
+      "grade": "fair",
+      "gate": {
+        "crawler": "Bingbot",
+        "blocked": false,
+        "capped": null
+      },
+      "uses": 15,
+      "leverage": [
+        {
+          "id": "answer-first",
+          "label": "The answer appears in the first paragraph",
+          "pillar": "aeo",
+          "weight": 3,
+          "lost": 2.7,
+          "score": 0.1,
+          "status": "fail",
+          "fix": "Answer the heading in the first 40–60 words, then elaborate. Engines quote leading sentences; 44.2% of sampled LLM citations come from the first 30% of a page."
+        },
+        {
+          "id": "structured-data",
+          "label": "Structured data describes the page",
+          "pillar": "seo",
+          "weight": 2,
+          "lost": 1.9,
+          "score": 0.05,
+          "status": "fail",
+          "fix": "Add Article (or Product/Service) plus Person for the author and Organization for the publisher. Google says there is no AI-specific schema — this one earns rich results and disambiguates the entity."
+        },
+        {
+          "id": "question-headings",
+          "label": "Headings are phrased as the questions people ask",
+          "pillar": "aeo",
+          "weight": 2,
+          "lost": 1.8,
+          "score": 0.1,
+          "status": "fail",
+          "fix": "Rewrite section headings as the question a person types (“How much does X cost?”), then answer it in the first sentence underneath. Matched pairs: a question as H2 ≈ 1.4× citation odds."
+        }
+      ],
+      "basis": "Bing rewrote its Webmaster Guidelines in February 2026 to cover Copilot and grounding API results, and names GEO directly. They ask for facts that can be verified independently, one topic per URL, essential information near the top, and warn that stale facts “can directly produce wrong answers” in grounding.",
+      "sources": [
+        "Bing Webmaster Guidelines (rewritten Feb 2026)",
+        "Bing AI Performance report, Webmaster Tools (Feb 2026)"
+      ],
+      "caveats": [
+        "Copilot has no crawler of its own; Bingbot is the bot that matters.",
+        "NOARCHIVE prevents content being used in Copilot answers; NOCACHE limits citations to URL, title and snippet.",
+        "From 2027 Microsoft separates AI training from AI grounding, and grounding can only be set page by page."
+      ]
+    },
+    {
+      "id": "perplexity",
+      "name": "Perplexity",
+      "short": "Perplexity",
+      "retrieval": "PerplexityBot → live web retrieval at question time; many sources per answer",
+      "score": 83.8,
+      "grade": "fair",
+      "gate": {
+        "crawler": "PerplexityBot",
+        "blocked": false,
+        "capped": null
+      },
+      "uses": 11,
+      "leverage": [
+        {
+          "id": "claim-provenance",
+          "label": "Numbers carry their source in the same paragraph",
+          "pillar": "geo",
+          "weight": 2,
+          "lost": 1.6,
+          "score": 0.2,
+          "status": "fail",
+          "fix": "Put the source next to the number, not in a references list at the bottom. A quoting model will drop a figure it cannot attribute in the sentence it is copying."
+        },
+        {
+          "id": "extractable-passages",
+          "label": "Passages are citation-ready",
+          "pillar": "aeo",
+          "weight": 2,
+          "lost": 1,
+          "score": 0.5,
+          "status": "warn",
+          "fix": "Write some sentences that survive being lifted out: name the subject instead of “it”, keep them under 25 words, and put the number in the sentence rather than in a table far above."
+        },
+        {
+          "id": "author",
+          "label": "A named author with credentials",
+          "pillar": "geo",
+          "weight": 1,
+          "lost": 0.9,
+          "score": 0.15,
+          "status": "fail",
+          "fix": "Add a named author with a role, a two-line bio and links to their other work. Matched pairs: an author box with a photo ≈1.4× citation odds; in a 2026 matched study, listed credentials were cited 71% of the time against 18% for anonymised pages."
+        }
+      ],
+      "basis": "Perplexity cites more sources per answer than the others (18.2 in one 2026 count, 21.9 in another) and weights recency heavily. GEO-bench replication on Perplexity found the same ordering as the simulated engine: quotations and statistics first, keyword stuffing last.",
+      "sources": [
+        "Onely citation study (Nov 2026)",
+        "Aggarwal et al., GEO (KDD 2024), Perplexity replication"
+      ],
+      "caveats": [
+        "Perplexity-User fetches for a live question and Perplexity says it “generally ignores robots.txt”.",
+        "PerplexityBot is documented as a search crawler, not a training crawler."
+      ]
+    },
+    {
+      "id": "claude",
+      "name": "Claude (web search)",
+      "short": "Claude",
+      "retrieval": "Claude-SearchBot → index for Claude search; Claude-User fetches live pages and honours robots.txt",
+      "score": 84.3,
+      "grade": "fair",
+      "gate": {
+        "crawler": "Claude-SearchBot",
+        "blocked": false,
+        "capped": null
+      },
+      "uses": 12,
+      "leverage": [
+        {
+          "id": "claim-provenance",
+          "label": "Numbers carry their source in the same paragraph",
+          "pillar": "geo",
+          "weight": 2,
+          "lost": 1.6,
+          "score": 0.2,
+          "status": "fail",
+          "fix": "Put the source next to the number, not in a references list at the bottom. A quoting model will drop a figure it cannot attribute in the sentence it is copying."
+        },
+        {
+          "id": "extractable-passages",
+          "label": "Passages are citation-ready",
+          "pillar": "aeo",
+          "weight": 3,
+          "lost": 1.5,
+          "score": 0.5,
+          "status": "warn",
+          "fix": "Write some sentences that survive being lifted out: name the subject instead of “it”, keep them under 25 words, and put the number in the sentence rather than in a table far above."
+        },
+        {
+          "id": "author",
+          "label": "A named author with credentials",
+          "pillar": "geo",
+          "weight": 1,
+          "lost": 0.9,
+          "score": 0.15,
+          "status": "fail",
+          "fix": "Add a named author with a role, a two-line bio and links to their other work. Matched pairs: an author box with a photo ≈1.4× citation odds; in a 2026 matched study, listed credentials were cited 71% of the time against 18% for anonymised pages."
+        }
+      ],
+      "basis": "Anthropic runs three separate bots and says all three honour robots.txt — including Claude-User, unlike OpenAI’s user fetcher. Anthropic began recognising the IETF “no AI training” preference on 30 October 2026, with a named ClaudeBot rule taking priority.",
+      "sources": [
+        "Anthropic crawler documentation (2026)",
+        "AI user-agent reference (Nov 2026)"
+      ],
+      "caveats": [
+        "Blocking Claude-SearchBot “may reduce visibility and accuracy in user search results” (Anthropic).",
+        "Blocking Anthropic’s IP ranges rather than using robots.txt can stop it reading robots.txt at all."
+      ]
+    }
+  ],
+  "queries": {
+    "subject": "requests",
+    "queries": [
+      {
+        "query": "requests cost",
+        "intent": "cost",
+        "intentLabel": "Cost",
+        "source": "generated",
+        "score": 35,
+        "coverage": 50,
+        "missing": [
+          "cost"
+        ],
+        "missingEvidence": [
+          "price"
+        ],
+        "answeredBy": {
+          "heading": "requests 2.34.2",
+          "excerpt": "Blog Docs Log in Register Blog Docs Log in Register Deutsch English español Esperanto français português (Brasil) Ελληνικά русский українська עברית 中文 (简体) 中文 (繁體) 日本語 한국어"
+        }
+      },
+      {
+        "query": "is requests worth it",
+        "intent": "trust",
+        "intentLabel": "Vetting",
+        "source": "generated",
+        "score": 35,
+        "coverage": 50,
+        "missing": [
+          "worth"
+        ],
+        "missingEvidence": [
+          "hasAuthor"
+        ],
+        "answeredBy": {
+          "heading": "requests 2.34.2",
+          "excerpt": "Blog Docs Log in Register Blog Docs Log in Register Deutsch English español Esperanto français português (Brasil) Ελληνικά русский українська עברית 中文 (简体) 中文 (繁體) 日本語 한국어"
+        }
+      },
+      {
+        "query": "requests vs alternatives",
+        "intent": "comparison",
+        "intentLabel": "Comparison",
+        "source": "generated",
+        "score": 33,
+        "coverage": 33,
+        "missing": [
+          "vs",
+          "alternative"
+        ],
+        "missingEvidence": [],
+        "answeredBy": {
+          "heading": "requests 2.34.2",
+          "excerpt": "Blog Docs Log in Register Blog Docs Log in Register Deutsch English español Esperanto français português (Brasil) Ελληνικά русский українська עברית 中文 (简体) 中文 (繁體) 日本語 한국어"
+        }
+      }
+    ],
+    "gaps": [
+      {
+        "intent": "cost",
+        "label": "Cost",
+        "query": "requests cost",
+        "missing": [
+          "price"
+        ],
+        "add": "State a price or range with the unit and the date it was checked.",
+        "score": 35
+      },
+      {
+        "intent": "trust",
+        "label": "Vetting",
+        "query": "is requests worth it",
+        "missing": [
+          "hasAuthor"
+        ],
+        "add": "Add a named author with credentials and a visible last-updated date.",
+        "score": 35
+      }
+    ],
+    "signals": [
+      "a comparison table",
+      "an ordered procedure",
+      "quantified evidence",
+      "a visible date"
+    ],
+    "fanOut": "Google AI Mode decomposes one question into sub-queries and cites per sub-query; 3 plausible entry points are listed. Lexical match only — not a ranking prediction."
+  },
+  "controls": {
+    "noarchive": false,
+    "nocache": false,
+    "nosnippet": false,
+    "noindex": false,
+    "indexifembedded": false,
+    "maxSnippet": null,
+    "unavailableAfter": false,
+    "aiGrounding": "unset",
+    "aiTraining": "unset",
+    "xRobotsTag": null,
+    "sources": [],
+    "dataSnippetMarkup": 0,
+    "googleExtended": true,
+    "searchConsoleOptOut": "unknown",
+    "note": "Page-level AI preferences as the HTML declares them. Search Console’s generative-AI opt-out and CDN firewall rules are per-property and invisible from outside."
+  },
   "robots": {
     "status": 200,
     "exists": true,
@@ -1537,7 +2218,7 @@
     "url": "https://pypi.org/sitemap.xml",
     "declared": true,
     "urlCount": 257,
-    "lastmod": "2026-12-11T08:19:01.135853Z",
+    "lastmod": "2026-12-11T08:45:59.938725Z",
     "isIndex": true
   },
   "pageType": "article",
@@ -1610,6 +2291,8 @@
     }
   ],
   "limits": [
+    "Engine scores re-weight the same measurements; they are relative emphasis, not a claim that any vendor published its ranking function.",
+    "Query simulation is lexical: it measures whether the page uses and proves the words an intent needs, not whether an engine ranks it.",
     "One page, one snapshot. Citation sets rotate: in a 2026 study only 14–29% of citations were still there ten weeks later.",
     "We fetch as an honest generic bot. We cannot verify what Googlebot or GPTBot receive from your CDN without Search Console or server logs.",
     "Google’s Search Console “Search generative AI” setting is per-property and not publicly visible — if a site opted out, no on-page fix helps.",

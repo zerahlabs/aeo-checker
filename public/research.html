@@ -63,6 +63,7 @@
       <a href="/">Audit</a>
       <a href="/research" aria-current="page">Research</a>
       <a href="/case-study">Case study</a>
+      <a href="/engines">Engines</a>
       <a href="/methodology">Method</a>
       <a class="nav-cta" href="https://github.com/zerahlabs/aeo-checker">Source</a>
     </nav>
@@ -82,7 +83,7 @@
         disagree with each other.
       </p>
       <div class="pill-row">
-        <span class="chip">14 primary sources</span>
+        <span class="chip">20 primary sources</span>
         <span class="chip">5 studies with conflicting results</span>
         <span class="chip">no vendor claims taken at face value</span>
       </div>
@@ -99,6 +100,9 @@
         <li><a href="#stanford">Stanford: citation ≠ support</a></li>
         <li><a href="#geo-paper">The GEO paper</a></li>
         <li><a href="#replication">The 2026 replication wave</a></li>
+        <li><a href="#reads">How a model reads a page</a></li>
+        <li><a href="#engines-differ">Five different machines</a></li>
+        <li><a href="#controls">What you can switch off</a></li>
         <li><a href="#disagreement">Where they disagree</a></li>
         <li><a href="#survives">What survives</a></li>
         <li><a href="#ignore">What to ignore</a></li>
@@ -357,7 +361,77 @@
         </table>
       </div>
 
-      <h2 id="disagreement">7. Where the studies disagree — and how to read that</h2>
+
+      <h2 id="reads">7. How a model actually reads your page</h2>
+      <p>
+        Retrieval decides whether the page is in the running; position decides whether the passage that answers the
+        question is anywhere near where the model looks. The best evidence on that is not an SEO study at all — it is
+        <em>Lost in the Middle</em> (Liu et al., TACL 2024), which measured how models use long contexts.
+      </p>
+      <p>
+        Give a model twenty documents and hide the answer in one of them, and accuracy is sharply U-shaped:
+        <b>75.8%</b> when the relevant document is first, <b>63.2%</b> when it is last, <b>53.8%</b> when it sits in
+        the middle. The closed-book baseline — no documents at all — was <b>56.1%</b>. Read that again: a fact buried
+        in the middle of the context performed <em>worse than not retrieving anything</em>. The effect survived
+        extended context windows, and going from 20 to 50 documents added about 1.5% (GPT-3.5) and 1% (Claude).
+      </p>
+      <p>
+        The study is a QA benchmark with 20 documents, not Bing with 200 sources, so the exact numbers do not
+        transfer. Two things make it relevant anyway. First, the direction matches the independent web data: 44.2% of
+        sampled LLM citations come from the first 30% of a page (Zyppy), best-paragraph match is the strongest
+        on-page predictor of citation in the Toronto study, and Bing's 2026 guidelines tell publishers to put essential
+        information near the top. Second, it explains why "the fact is somewhere on the page" is not a defence.
+      </p>
+      <div class="note">
+        <b>What this changes in practice.</b> Put the load-bearing sentence — the number, the definition, the
+        verdict — in the first screen, then repeat it inside the section that discusses it. A fact at 60% depth is
+        competing with everything the engine retrieved before it. It is also why the audit now scores
+        <em>where</em> the first checkable claim appears, not just whether the opening paragraph is short.
+      </div>
+
+      <h2 id="engines-differ">8. Each engine is a different machine</h2>
+      <p>
+        The 2026 measurement wave made one thing clear that vendor blogs blur: the surfaces do not share a funnel.
+        ChatGPT consults roughly <b>26 pages per question and cites 3</b>; Perplexity cites <b>18–22</b> sources in
+        one answer; AI Overviews cited 85–92% of the pages they retrieved in the TJ Digital sample while ChatGPT
+        cited about 27%. A page can be simultaneously well-placed for one and invisible in the next, and the usual
+        cause is the retriever, not the prose.
+      </p>
+      <p>
+        That is why the tool now scores one page five times. Each profile weights only the checks that engine is
+        documented or measured to use — Google leans on crawl access, indexability, title and depth; Copilot on
+        freshness, tables, explicit facts and the Bing permission surface; Perplexity on recency and citation
+        density; Claude on passage extraction and in-paragraph attribution. Then a hard gate applies: if that
+        engine's retrieval crawler is blocked, the score is capped regardless of the HTML.
+      </p>
+      <p>
+        The full reference — including which crawler gates which surface, and the 2025–2026 controls that switch each
+        one off — is on <a href="/engines">the engines page</a>. It is the part of this research most likely to go
+        stale, so it is dated line by line rather than in aggregate.
+      </p>
+
+      <h2 id="controls">9. What the vendors now let you switch off — and what that costs</h2>
+      <p>
+        Between October 2025 and November 2026 the permission surface changed more than the ranking surface did.
+        Microsoft split AI training from AI grounding (30 October 2026): training can be set in robots.txt and at page
+        level, grounding is page level only, and there is no robots.txt token for it. Anthropic started reading the
+        IETF <code>aipref</code> "no AI training" preference. OpenAI kept three separate crawlers with three separate
+        meanings. Bing added <code>data-snippet</code> to mark the exact text it should quote.
+      </p>
+      <p>
+        The consequence is that a site can be excluded from AI answers without anyone intending it. A
+        <code>noarchive</code> directive copied from a privacy review in 2014 stops Copilot using the content today.
+        A <code>nosnippet</code> stops Google using the page as a direct input for AI Overviews. A wildcard
+        <code>Disallow</code> aimed at a scraping problem takes the retrieval crawlers with it. These are not ranking
+        problems; no amount of rewriting fixes any of them.
+      </p>
+      <p>
+        The audit therefore reports the permission surface as its own panel, and treats a blocked retrieval crawler
+        as a gate rather than a deduction. If nothing else on this page is read, read that panel: it is the only part
+        of the report where the fix is a decision rather than an edit.
+      </p>
+
+      <h2 id="disagreement">10. Where the studies disagree — and how to read that</h2>
       <p>
         If you read only vendor blogs you would conclude that everything matters and it all matters a lot. The
         literature is messier. Three genuine conflicts:
@@ -400,7 +474,7 @@
         converting <em>worse</em> than organic search by about 13%.
       </div>
 
-      <h2 id="survives">8. What survives all of it</h2>
+      <h2 id="survives">11. What survives all of it</h2>
       <p>
         Across the papers, the matched-pair studies and the controlled tests, seven things hold up — and they are
         the spine of the audit tool.
@@ -420,7 +494,7 @@
         </table>
       </div>
 
-      <h2 id="ignore">9. What to ignore, with sources</h2>
+      <h2 id="ignore">12. What to ignore, with sources</h2>
       <ul>
         <li><strong>llms.txt as a ranking play.</strong> Google says it ignores the file, and its guidance was
           softened from “you don’t need it” to “it’s fine, it neither helps nor hurts”. Ahrefs found 28% of
@@ -438,12 +512,13 @@
           reports 0.5% of its visits producing 12.1% of signups — the volume is still a rounding error of search.</li>
       </ul>
 
-      <h2 id="measure">10. How to measure any of this honestly</h2>
+      <h2 id="measure">13. How to measure any of this honestly</h2>
       <div class="table-scroll">
         <table>
           <thead><tr><th>Signal</th><th>Where it comes from</th><th>What it does not tell you</th></tr></thead>
           <tbody>
-            <tr><td>AI feature impressions</td><td>Search Console → Performance → Generative AI report (June 2026, worldwide 31 Aug 2026)</td><td>Impressions only — no clicks, no CTR, no queries</td></tr>
+            <tr><td>AI feature impressions and clicks</td><td>Search Console → Performance → Generative AI report (launched 3 June 2026, worldwide 31 Aug 2026)</td><td>No queries, no position, no AI-Overviews-vs-AI-Mode split. August–October 2026 coverage described it as impressions-only; Google's help page, updated 7 December 2026, also lists clicks and CTR. Assume it will keep changing</td></tr>
+            <tr><td>Grounding citations</td><td>Bing Webmaster Tools → AI Performance (public preview 10 Feb 2026; intents, topics and citation share added 16 June 2026)</td><td>Citations and cited pages, not clicks. Sample grounding queries are a sample, and the median one is four words long</td></tr>
             <tr><td>Chatbot referrals</td><td>GA4 “AI Assistant” default channel, added 13 May 2026 (referrer-based)</td><td>Google’s own AI clicks land in Organic Search; native apps lose the referrer and fall into Direct</td></tr>
             <tr><td>Crawler behaviour</td><td>Server logs by user agent; Cloudflare Radar crawl-to-refer</td><td>Training crawls and citation crawls are pooled by platform</td></tr>
             <tr><td>Citation share</td><td>Prompt panels (ask the engines the questions your buyers ask, weekly)</td><td>Citation sets rotate: 14–29% retention after ten weeks</td></tr>
@@ -458,7 +533,7 @@
       </p>
       <p class="mt2"><a class="btn" href="/case-study">Read the case studies →</a></p>
 
-      <h2 id="references">11. References</h2>
+      <h2 id="references">14. References</h2>
       <ol class="reflist">
         <li><b>Aggarwal, P., Murahari, V., Rajpurohit, T., Kalyan, A., Narasimhan, K., Deshpande, A.</b> “GEO: Generative Engine Optimization.” KDD 2024. <a href="https://arxiv.org/abs/2311.09735" rel="noopener">arXiv:2311.09735</a></li>
         <li><b>Liu, N. F., Zhang, T., Liang, P.</b> “Evaluating Verifiability in Generative Search Engines.” Findings of EMNLP 2023. <a href="https://arxiv.org/abs/2304.09848" rel="noopener">arXiv:2304.09848</a></li>
@@ -473,6 +548,12 @@
         <li><b>SISTRIX.</b> Matched-pair study of cited and uncited pages, 96,418 URLs / 17,380 domains, Q2 2026.</li>
         <li><b>AirOps.</b> “From Retrieved to Cited,” 7,500 prompts and 217,508 retrieved pages, 2026.</li>
         <li><b>TJ Digital.</b> “2026 AI Citation Study,” 193,507 answers and 943,673 citations, August–October 2026.</li>
+        <li><b>Liu, N. F., Zhang, T., Liang, P.</b> “Lost in the Middle: How Language Models Use Long Contexts.” TACL 2024. <a href="https://arxiv.org/abs/2307.03172" rel="noopener">arXiv:2307.03172</a></li>
+        <li><b>Bing Webmaster Guidelines</b>, rewritten February 2026 to cover Bing search, Copilot and grounding API results. <a href="https://www.bing.com/webmasters/help/webmasters-guidelines-30fba23a" rel="noopener">bing.com/webmasters</a></li>
+        <li><b>Bing Webmaster Blog</b> — AI Performance report (public preview 10 February 2026) and the AI training / AI grounding preference split (30 October 2026). <a href="https://blogs.bing.com/webmaster" rel="noopener">blogs.bing.com</a></li>
+        <li><b>Google Search Console Help</b> — Generative AI performance report (help page updated 7 December 2026). <a href="https://support.google.com/webmasters" rel="noopener">support.google.com/webmasters</a></li>
+        <li><b>OpenAI</b> — Overview of OpenAI crawlers: GPTBot, OAI-SearchBot, ChatGPT-User, OAI-AdsBot (2026). <a href="https://platform.openai.com/docs/bots" rel="noopener">platform.openai.com/docs/bots</a></li>
+        <li><b>Anthropic</b> — crawler documentation for ClaudeBot, Claude-SearchBot, Claude-User and Claude-Agent, plus bots.json (2026). <a href="https://support.claude.com/en/articles/8896518" rel="noopener">support.claude.com</a></li>
         <li><b>llmstxt.org</b> — the llms.txt proposal (Jeremy Howard, September 2024). <a href="https://llmstxt.org/" rel="noopener">llmstxt.org</a></li>
       </ol>
       <p class="sign mt2">Compiled from primary sources on 20–25 December 2026. Where a study’s sample or framing limits its conclusion, that limit is stated next to the number rather than in a footnote.</p>

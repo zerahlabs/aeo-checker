@@ -1,54 +1,115 @@
 {
-  "generatedAt": "2026-12-25T08:19:48.709Z",
+  "generatedAt": "2026-12-25T08:46:44.172Z",
   "scans": [
     {
       "name": "weak fixture",
-      "url": "http://localhost:39209/weak",
-      "scannedAt": "2026-12-25T08:19:48.763Z",
+      "url": "http://localhost:33999/weak",
+      "scannedAt": "2026-12-25T08:46:44.339Z",
       "pageType": "page",
       "scores": {
-        "overall": 38,
+        "overall": 41.9,
         "grade": "E",
-        "crawl": 84.8,
-        "seo": 35.9,
-        "aeo": 17.3,
-        "geo": 23.2
+        "crawl": 84.2,
+        "seo": 39.7,
+        "aeo": 24.4,
+        "geo": 27.9
       },
       "pillars": [
         {
           "id": "crawl",
           "label": "Crawl access",
-          "score": 84.8,
+          "score": 84.2,
           "weight": 0.2,
           "fails": 1
         },
         {
           "id": "seo",
           "label": "SEO foundation",
-          "score": 35.9,
+          "score": 39.7,
           "weight": 0.3,
           "fails": 7
         },
         {
           "id": "aeo",
           "label": "AEO — answer readiness",
-          "score": 17.3,
+          "score": 24.4,
           "weight": 0.22,
           "fails": 10
         },
         {
           "id": "geo",
           "label": "GEO — generative visibility",
-          "score": 23.2,
+          "score": 27.9,
           "weight": 0.28,
-          "fails": 9
+          "fails": 10
         }
       ],
       "counts": {
-        "pass": 11,
-        "warn": 6,
-        "fail": 27,
+        "pass": 15,
+        "warn": 7,
+        "fail": 28,
         "na": 0
+      },
+      "engines": [
+        {
+          "id": "google",
+          "short": "Google",
+          "score": 51.5,
+          "gated": false
+        },
+        {
+          "id": "chatgpt",
+          "short": "ChatGPT",
+          "score": 49.3,
+          "gated": false
+        },
+        {
+          "id": "copilot",
+          "short": "Copilot",
+          "score": 50.9,
+          "gated": false
+        },
+        {
+          "id": "perplexity",
+          "short": "Perplexity",
+          "score": 37.8,
+          "gated": false
+        },
+        {
+          "id": "claude",
+          "short": "Claude",
+          "score": 44.6,
+          "gated": false
+        }
+      ],
+      "queries": {
+        "subject": "seo services",
+        "top": [
+          {
+            "q": "what is seo services",
+            "score": 100
+          },
+          {
+            "q": "seo services",
+            "score": 100
+          },
+          {
+            "q": "seo services cost",
+            "score": 47
+          }
+        ],
+        "gaps": [
+          "Cost",
+          "Comparison",
+          "Vetting"
+        ]
+      },
+      "controls": {
+        "noarchive": false,
+        "nocache": false,
+        "nosnippet": false,
+        "aiGrounding": "unset",
+        "dataSnippetMarkup": 0
       },
       "blockedCrawlers": [],
       "signals": {
@@ -111,29 +172,29 @@
     },
     {
       "name": "strong fixture",
-      "url": "http://localhost:39209/strong",
-      "scannedAt": "2026-12-25T08:19:48.789Z",
+      "url": "http://localhost:33999/strong",
+      "scannedAt": "2026-12-25T08:46:44.426Z",
       "pageType": "article",
       "scores": {
-        "overall": 93.7,
+        "overall": 92.3,
         "grade": "A",
-        "crawl": 94.7,
-        "seo": 92.4,
+        "crawl": 92.9,
+        "seo": 92.8,
         "aeo": 100,
-        "geo": 89.3
+        "geo": 85.2
       },
       "pillars": [
         {
           "id": "crawl",
           "label": "Crawl access",
-          "score": 94.7,
+          "score": 92.9,
           "weight": 0.2,
           "fails": 1
         },
         {
           "id": "seo",
           "label": "SEO foundation",
-          "score": 92.4,
+          "score": 92.8,
           "weight": 0.3,
           "fails": 0
         },
@@ -147,16 +208,73 @@
         {
           "id": "geo",
           "label": "GEO — generative visibility",
-          "score": 89.3,
+          "score": 85.2,
           "weight": 0.28,
-          "fails": 0
+          "fails": 1
         }
       ],
       "counts": {
-        "pass": 38,
-        "warn": 6,
-        "fail": 1,
+        "pass": 42,
+        "warn": 7,
+        "fail": 2,
         "na": 0
+      },
+      "engines": [
+        {
+          "id": "google",
+          "short": "Google",
+          "score": 93.7,
+          "gated": false
+        },
+        {
+          "id": "chatgpt",
+          "short": "ChatGPT",
+          "score": 92.2,
+          "gated": false
+        },
+        {
+          "id": "copilot",
+          "short": "Copilot",
+          "score": 94,
+          "gated": false
+        },
+        {
+          "id": "perplexity",
+          "short": "Perplexity",
+          "score": 86.2,
+          "gated": false
+        },
+        {
+          "id": "claude",
+          "short": "Claude",
+          "score": 86.5,
+          "gated": false
+        }
+      ],
+      "queries": {
+        "subject": "heat pump",
+        "top": [
+          {
+            "q": "How much does a heat pump cost to run",
+            "score": 100
+          },
+          {
+            "q": "How much does a heat pump cost installed",
+            "score": 100
+          },
+          {
+            "q": "what is heat pump",
+            "score": 100
+          }
+        ],
+        "gaps": []
+      },
+      "controls": {
+        "noarchive": false,
+        "nocache": false,
+        "nosnippet": false,
+        "aiGrounding": "unset",
+        "dataSnippetMarkup": 0
       },
       "blockedCrawlers": [],
       "signals": {
@@ -206,6 +324,12 @@
           "fix": "Link the claim to the thing that made it: the study, the dataset, the price list. A citable page cites; that is what makes its own sentences quotable."
         },
         {
+          "id": "claim-provenance",
+          "label": "Numbers carry their source in the same paragraph",
+          "pointsLost": 5.6,
+          "fix": "Put the source next to the number, not in a references list at the bottom. A quoting model will drop a figure it cannot attribute in the sentence it is copying."
+        },
+        {
           "id": "https-hsts",
           "label": "HTTPS with HSTS",
           "pointsLost": 4,
@@ -216,12 +340,6 @@
           "label": "Internal links with descriptive anchors",
           "pointsLost": 3.2,
           "fix": "Link related pages by name (“pricing”, “the 2026 benchmark”), not “click here”. Internal links are how both crawlers and query fan-out find the rest of the topic."
-        },
-        {
-          "id": "title",
-          "label": "Title tag is present, specific and the right length",
-          "pointsLost": 3,
-          "fix": "Write a title that names the thing and the qualifier a person would type — 50–60 characters. Cited pages’ titles match the prompt far more closely than uncited ones (Ahrefs: 0.602 vs 0.484 similarity)."
         }
       ],
       "file": "fixture-strong"
@@ -229,15 +347,15 @@
     {
       "name": "https://github.com/",
       "url": "https://github.com/",
-      "scannedAt": "2026-12-25T08:19:49.335Z",
+      "scannedAt": "2026-12-25T08:46:44.993Z",
       "pageType": "homepage",
       "scores": {
-        "overall": 75.6,
+        "overall": 73.2,
         "grade": "C",
         "crawl": 100,
-        "seo": 74,
-        "aeo": 51.7,
-        "geo": 78.8
+        "seo": 74.1,
+        "aeo": 46.7,
+        "geo": 74
       },
       "pillars": [
         {
@@ -250,37 +368,97 @@
         {
           "id": "seo",
           "label": "SEO foundation",
-          "score": 74,
+          "score": 74.1,
           "weight": 0.3,
           "fails": 2
         },
         {
           "id": "aeo",
           "label": "AEO — answer readiness",
-          "score": 51.7,
+          "score": 46.7,
           "weight": 0.22,
-          "fails": 2
+          "fails": 3
         },
         {
           "id": "geo",
           "label": "GEO — generative visibility",
-          "score": 78.8,
+          "score": 74,
           "weight": 0.28,
-          "fails": 1
+          "fails": 2
         }
       ],
       "counts": {
-        "pass": 23,
-        "warn": 10,
-        "fail": 5,
+        "pass": 26,
+        "warn": 11,
+        "fail": 7,
         "na": 7
+      },
+      "engines": [
+        {
+          "id": "google",
+          "short": "Google",
+          "score": 78,
+          "gated": false
+        },
+        {
+          "id": "chatgpt",
+          "short": "ChatGPT",
+          "score": 71.8,
+          "gated": false
+        },
+        {
+          "id": "copilot",
+          "short": "Copilot",
+          "score": 67.6,
+          "gated": false
+        },
+        {
+          "id": "perplexity",
+          "short": "Perplexity",
+          "score": 82,
+          "gated": false
+        },
+        {
+          "id": "claude",
+          "short": "Claude",
+          "score": 68.6,
+          "gated": false
+        }
+      ],
+      "queries": {
+        "subject": "github",
+        "top": [
+          {
+            "q": "What our customers say",
+            "score": 90
+          },
+          {
+            "q": "github cost",
+            "score": 73
+          },
+          {
+            "q": "is github worth it",
+            "score": 35
+          }
+        ],
+        "gaps": [
+          "Vetting",
+          "Comparison"
+        ]
+      },
+      "controls": {
+        "noarchive": false,
+        "nocache": false,
+        "nosnippet": false,
+        "aiGrounding": "unset",
+        "dataSnippetMarkup": 0
       },
       "blockedCrawlers": [
         "Bytespider"
       ],
       "signals": {
-        "stats": 54,
-        "statsPer500": 24.4,
+        "stats": 56,
+        "statsPer500": 25.3,
         "citations": 27,
         "authoritativeCitations": 0,
         "quotes": 5,
@@ -325,16 +503,16 @@
           "fix": "Add Article (or Product/Service) plus Person for the author and Organization for the publisher. Google says there is no AI-specific schema — this one earns rich results and disambiguates the entity."
         },
         {
+          "id": "answer-placement",
+          "label": "The first substantive claim sits near the top",
+          "pointsLost": 8.5,
+          "fix": "Move the load-bearing claim — the number, the definition, the verdict — into the first screen. A fact at 60% depth is competing with everything the engine retrieved before it."
+        },
+        {
           "id": "summary-block",
           "label": "A summary or TL;DR near the top",
           "pointsLost": 6.4,
           "fix": "Add three bullets or two sentences under the H1 that state the conclusion. Summary boxes correlate with ~20% more citations between sites."
-        },
-        {
-          "id": "entity",
-          "label": "The publisher entity is unambiguous",
-          "pointsLost": 6.4,
-          "fix": "Declare the publisher with sameAs links to the profiles that already describe it (Wikipedia, LinkedIn, Crunchbase, GitHub). Models resolve names to entities; ambiguity is how the wrong brand gets cited."
         }
       ],
       "file": "github-com"
@@ -342,51 +520,111 @@
     {
       "name": "https://pypi.org/project/requests/",
       "url": "https://pypi.org/project/requests/",
-      "scannedAt": "2026-12-25T08:19:49.461Z",
+      "scannedAt": "2026-12-25T08:46:45.123Z",
       "pageType": "article",
       "scores": {
-        "overall": 73.1,
+        "overall": 73.6,
         "grade": "C",
-        "crawl": 100,
-        "seo": 70.9,
-        "aeo": 58.3,
-        "geo": 68
+        "crawl": 97.6,
+        "seo": 72.6,
+        "aeo": 62.3,
+        "geo": 66.4
       },
       "pillars": [
         {
           "id": "crawl",
           "label": "Crawl access",
-          "score": 100,
+          "score": 97.6,
           "weight": 0.2,
           "fails": 0
         },
         {
           "id": "seo",
           "label": "SEO foundation",
-          "score": 70.9,
+          "score": 72.6,
           "weight": 0.3,
           "fails": 2
         },
         {
           "id": "aeo",
           "label": "AEO — answer readiness",
-          "score": 58.3,
+          "score": 62.3,
           "weight": 0.22,
           "fails": 3
         },
         {
           "id": "geo",
           "label": "GEO — generative visibility",
-          "score": 68,
+          "score": 66.4,
           "weight": 0.28,
-          "fails": 4
+          "fails": 5
         }
       ],
       "counts": {
-        "pass": 27,
-        "warn": 8,
-        "fail": 9,
+        "pass": 31,
+        "warn": 9,
+        "fail": 10,
         "na": 0
+      },
+      "engines": [
+        {
+          "id": "google",
+          "short": "Google",
+          "score": 73.2,
+          "gated": false
+        },
+        {
+          "id": "chatgpt",
+          "short": "ChatGPT",
+          "score": 82.4,
+          "gated": false
+        },
+        {
+          "id": "copilot",
+          "short": "Copilot",
+          "score": 71,
+          "gated": false
+        },
+        {
+          "id": "perplexity",
+          "short": "Perplexity",
+          "score": 83.8,
+          "gated": false
+        },
+        {
+          "id": "claude",
+          "short": "Claude",
+          "score": 84.3,
+          "gated": false
+        }
+      ],
+      "queries": {
+        "subject": "requests",
+        "top": [
+          {
+            "q": "requests cost",
+            "score": 35
+          },
+          {
+            "q": "is requests worth it",
+            "score": 35
+          },
+          {
+            "q": "requests vs alternatives",
+            "score": 33
+          }
+        ],
+        "gaps": [
+          "Cost",
+          "Vetting"
+        ]
+      },
+      "controls": {
+        "noarchive": false,
+        "nocache": false,
+        "nosnippet": false,
+        "aiGrounding": "unset",
+        "dataSnippetMarkup": 0
       },
       "blockedCrawlers": [],
       "signals": {
@@ -453,15 +691,15 @@
     {
       "name": "https://github.com/pricing",
       "url": "https://github.com/pricing",
-      "scannedAt": "2026-12-25T08:19:49.829Z",
+      "scannedAt": "2026-12-25T08:46:45.557Z",
       "pageType": "article",
       "scores": {
-        "overall": 72.9,
+        "overall": 73.5,
         "grade": "C",
         "crawl": 100,
-        "seo": 83.8,
-        "aeo": 51.1,
-        "geo": 58.9
+        "seo": 82.1,
+        "aeo": 54.4,
+        "geo": 60.2
       },
       "pillars": [
         {
@@ -474,30 +712,90 @@
         {
           "id": "seo",
           "label": "SEO foundation",
-          "score": 83.8,
+          "score": 82.1,
           "weight": 0.3,
           "fails": 1
         },
         {
           "id": "aeo",
           "label": "AEO — answer readiness",
-          "score": 51.1,
+          "score": 54.4,
           "weight": 0.22,
           "fails": 4
         },
         {
           "id": "geo",
           "label": "GEO — generative visibility",
-          "score": 58.9,
+          "score": 60.2,
           "weight": 0.28,
           "fails": 4
         }
       ],
       "counts": {
-        "pass": 29,
-        "warn": 6,
+        "pass": 33,
+        "warn": 8,
         "fail": 9,
         "na": 0
+      },
+      "engines": [
+        {
+          "id": "google",
+          "short": "Google",
+          "score": 76.3,
+          "gated": false
+        },
+        {
+          "id": "chatgpt",
+          "short": "ChatGPT",
+          "score": 80.5,
+          "gated": false
+        },
+        {
+          "id": "copilot",
+          "short": "Copilot",
+          "score": 62.1,
+          "gated": false
+        },
+        {
+          "id": "perplexity",
+          "short": "Perplexity",
+          "score": 74,
+          "gated": false
+        },
+        {
+          "id": "claude",
+          "short": "Claude",
+          "score": 70.7,
+          "gated": false
+        }
+      ],
+      "queries": {
+        "subject": "github plans",
+        "top": [
+          {
+            "q": "what is github plans",
+            "score": 100
+          },
+          {
+            "q": "github plans",
+            "score": 100
+          },
+          {
+            "q": "github plans cost",
+            "score": 67
+          }
+        ],
+        "gaps": [
+          "Vetting",
+          "Comparison"
+        ]
+      },
+      "controls": {
+        "noarchive": false,
+        "nocache": false,
+        "nosnippet": false,
+        "aiGrounding": "unset",
+        "dataSnippetMarkup": 0
       },
       "blockedCrawlers": [
         "Bytespider"

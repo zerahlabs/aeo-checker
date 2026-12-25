@@ -72,6 +72,7 @@ export function deriveMetrics(doc) {
   const passages = buildPassages(doc, paragraphs);
   const citationReady = passages.filter((p) => p.selfContained && p.wordCount >= 30 && p.wordCount <= 95 && (p.hasStat || p.hasAttribution));
   const chunks = buildChunks(paragraphs, 170);
+  const structureSignals = deriveStructureSignals(doc, passages);
 
   const intro = paragraphs[0] || '';
   const introWords = countWordsMixed(intro);
@@ -125,6 +126,9 @@ export function deriveMetrics(doc) {
     hasList: doc.structure.listItems >= 5,
     hasFaqPattern: detectFaq(doc),
     hasTldr: detectTldr(doc),
+    placement: structureSignals.placement,
+    provenance: structureSignals.provenance,
+    topic: structureSignals.topic,
     searchCrawlerBlocked,
     statsWithUnits: stats,
   };
@@ -227,6 +231,83 @@ function buildChunks(paragraphs, targetWords = 170) {
   }
   flush();
   return chunks;
+}
+
+/**
+ * Three measurements the v2 engine added, all derived from block order:
+ *
+ * placement  — where the first substantive claim sits, as a share of the page. Context use in
+ *              long-context models is U-shaped (first and last positions win, the middle loses),
+ *              so a fact buried at 60% depth is the worst place to put a fact you want quoted.
+ * provenance — how many statistic-bearing paragraphs also carry attribution in the same
+ *              paragraph. A number with no source in its own paragraph is one a quoting engine
+ *              has to either launder or drop.
+ * topic      — how concentrated the page is. Bing's 2026 guidelines ask for one topic per URL.
+ */
+function deriveStructureSignals(doc, passages) {
+  const wordCountOf = (t) => countWordsMixed(t);
+  const totalWords = Math.max(1, wordCountOf(doc.text));
+
+  let walked = 0;
+  let answerAt = null;
+  let firstScreenStats = 0;
+  const sectionWords = [];
+  let currentHeading = null;
+  let currentWords = 0;
+
+  for (const block of doc.blocks) {
+    const w = wordCountOf(block.text);
+    const statsHere = (block.text.match(STAT_PATTERN) || []).length;
+    if (walked <= 150) firstScreenStats += statsHere;
+    if (answerAt === null && block.type === 'p' && w >= 12) {
+      const hasNumber = /\d/.test(block.text);
+      const isClaim = hasNumber || ATTRIBUTION.test(block.text) || /\b(is|are|means|refers to|lets|helps)\b/i.test(block.text);
+      if (isClaim) {
+        answerAt = {
+          word: walked,
+          share: Math.round((walked / totalWords) * 1000) / 1000,
+          text: block.text.length > 200 ? `${block.text.slice(0, 197)}…` : block.text,
+        };
+      }
+    }
+    if (block.type === 'h2') {
+      if (currentHeading !== null) sectionWords.push({ heading: currentHeading, words: currentWords });
+      currentHeading = block.text;
+      currentWords = 0;
+    } else if (currentHeading !== null) {
+      currentWords += w;
+    }
+    walked += w;
+  }
+  if (currentHeading !== null) sectionWords.push({ heading: currentHeading, words: currentWords });
+
+  const sectionTotal = sectionWords.reduce((acc, s) => acc + s.words, 0);
+  const largest = sectionWords.reduce((acc, s) => (!acc || s.words > acc.words ? s : acc), null);
+
+  const statPassages = passages.filter((p) => p.hasStat);
+  const attributed = statPassages.filter((p) => p.hasAttribution);
+
+  return {
+    placement: {
+      answerAt,
+      firstScreenStats,
+      totalWords,
+      firstScreenWords: Math.min(150, totalWords),
+    },
+    provenance: {
+      statPassages: statPassages.length,
+      attributed: attributed.length,
+      share: statPassages.length ? Math.round((attributed.length / statPassages.length) * 100) / 100 : 0,
+    },
+    topic: {
+      sections: sectionWords.length,
+      largestShare: sectionTotal && largest ? Math.round((largest.words / sectionTotal) * 100) / 100 : 0,
+      largestHeading: largest ? largest.heading : null,
+      // A page with several H2 sections where none dominates is usually several intents
+      // stapled to one URL.
+      focused: sectionWords.length < 6 || !largest ? true : largest.words / Math.max(1, sectionTotal) >= 0.12,
+    },
+  };
 }
 
 function detectFaq(doc) {

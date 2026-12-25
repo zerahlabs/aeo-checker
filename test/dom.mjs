@@ -67,6 +67,13 @@ check('all check groups rendered', document.querySelectorAll('.check-group').len
 check('all checks rendered', document.querySelectorAll('.check').length === report.checks.length, `${document.querySelectorAll('.check').length} vs ${report.checks.length}`);
 check('data grid rendered', document.querySelectorAll('#data-grid .cell').length >= 10);
 check('limits listed', document.querySelectorAll('#limit-list li').length === report.limits.length);
+check('five engine cards rendered', document.querySelectorAll('#engine-grid .engine').length === 5, String(document.querySelectorAll('#engine-grid .engine').length));
+check('engine gate explained in the summary', document.getElementById('engine-summary').textContent.length > 40);
+check('query rows rendered', document.querySelectorAll('#query-list .qrow').length >= 3, String(document.querySelectorAll('#query-list .qrow').length));
+check('query signals listed', document.querySelectorAll('#query-signals .chip').length >= 1);
+check('query gap section rendered', document.getElementById('query-gaps').textContent.trim().length > 10);
+check('permission surface rendered', document.querySelectorAll('#controls-body tr').length >= 8, String(document.querySelectorAll('#controls-body tr').length));
+check('crawler matrix shows robots.txt behaviour', document.querySelectorAll('#matrix-body tr td:nth-child(4)').length >= 10);
 check('url written to history', window.location.search.includes('url='), window.location.search);
 check('result URL rendered as text', document.getElementById('result-url').textContent.includes('localhost'));
 

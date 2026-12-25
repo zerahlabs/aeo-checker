@@ -3,7 +3,7 @@
 **Paste a URL. Get an evidence-weighted audit of how likely a page is to be found by Google and quoted by
 ChatGPT, Claude, Perplexity and Google AI Overviews.**
 
-Live shape of the site: an audit app, a research note, three case studies and a method page. Everything is one
+Live shape of the site: an audit app, a research note, an engine reference, three case studies and a method page. Everything is one
 Cloudflare Worker with static assets — no database, no API keys, no model provider, no bindings beyond `ASSETS`.
 
 ```
@@ -20,16 +20,22 @@ The SEO/AEO/GEO literature is large, contradictory and mostly mediated through v
 three things about that:
 
 1. **It audits** a page across four pillars — crawl access, SEO, AEO (answer readiness) and GEO (generative
-   visibility) — with 45 checks over 362 points.
+   visibility) — with 51 checks over 400 points.
 2. **It cites** the evidence behind every check, at three strengths, so the score is an argument rather than a
    number. Checks where Google documents “this does not matter” still appear, and are worth almost nothing
-   (llms.txt: 2 points out of 362).
+   (llms.txt: 2 points out of 400).
 3. **It admits** what it cannot see: CDN-level blocks, Search Console's generative-AI setting, off-site mentions,
    model-side knowledge, and the fact that citation sets rotate weekly.
 
 The scoring model is deterministic: no model is called anywhere in the audit path, so the same HTML produces the
 same report. That is what makes the [controlled A/B on the case-study page](public/case-study.html) meaningful
-(38.0 → 93.7 with the page as the only variable).
+(41.9 → 92.3 with the page as the only variable).
+
+4. **It re-scores** the same page five times — Google AI Overviews, ChatGPT, Copilot, Perplexity, Claude — using
+   only the checks each engine is documented or measured to use, and caps the score when that engine's retrieval
+   crawler is blocked. See `/engines` for the evidence behind each weight.
+5. **It simulates queries**: the questions the page plausibly answers, scored for lexical match, the section that
+   answers them, and the evidence an intent needs but the page does not carry.
 
 ## Stack
 
@@ -49,7 +55,7 @@ Total runtime dependencies: **none**. Dev dependencies: `wrangler`, `jsdom`.
 ```bash
 npm install
 npm run dev            # http://localhost:8787
-npm test               # 59 audit assertions + DOM smoke test
+npm test               # 95 audit assertions + DOM smoke test + content lint
 node bin/audit.mjs https://example.com/article     # CLI, same engine
 node bin/audit.mjs https://example.com/article --json > report.json
 ```
@@ -99,13 +105,15 @@ instead of being scored zero. Page types: `homepage`, `article`, `product`, `doc
 ```
 src/worker.js            Worker entry: /api routes + static assets + security headers
 src/lib/audit.js          orchestration, HTTP fetching, scoring, Markdown export
-src/lib/html.js           HTML extractor (head, blocks, JSON-LD, links, images, dates)
-src/lib/robots.js         RFC 9309 subset parser/matcher + the 15-crawler list
+src/lib/html.js           HTML extractor (head, blocks, JSON-LD, links, images, dates, AI controls, hidden text)
+src/lib/robots.js         RFC 9309 subset parser/matcher + the 26-crawler list and retired tokens
 src/lib/analysis.js       derived content metrics (passages, chunks, statistics, freshness)
-src/lib/checks.js         the 45 checks, their points, evidence classes and sources
-public/                   the site (index, research, case-study, methodology, 404, robots, llms.txt, sitemap)
+src/lib/checks.js         the 51 checks, their points, evidence classes and sources
+src/lib/engines.js        five engine profiles: weights, gates, leverage
+src/lib/queries.js        query simulation from headings, subject and intent evidence
+public/                   the site (index, research, engines, case-study, methodology, 404, robots, llms.txt, sitemap)
 public/assets/app.js      the audit interface
-test/run.mjs              fixture server + 59 assertions
+test/run.mjs              fixture server + 95 assertions
 test/dom.mjs              jsdom smoke test of the interface
 research/NOTES.md         the research dossier every claim on /research traces to
 research/scans/*.json     full reports behind every number on /case-study
@@ -125,6 +133,11 @@ Primary sources, all linked on the site:
   utility.
 - **Chen & Koudas** (Toronto, 2026), *What Drives AI Citations?* (arXiv:2610.15033).
 - **Kumar et al.**, *GEO-16* (arXiv:2509.10762).
+- **Liu, Zhang & Liang**, *Lost in the Middle: How Language Models Use Long Contexts*, TACL 2024
+  (arXiv:2307.03172) — the U-shaped position effect behind the answer-placement check.
+- **Bing Webmaster Guidelines**, rewritten February 2026 to cover Copilot and the grounding API; the 2026 AI
+  training / AI grounding split; the AI Performance report in Webmaster Tools.
+- **OpenAI** and **Anthropic** crawler documentation (2026), including the deprecated-token list we warn about.
 - **Pew Research Center**, AI summaries and clicks, 22 July 2025.
 - **Cloudflare** crawl-to-refer data; **SISTRIX**, **AirOps**, **Ahrefs**, **TJ Digital** 2026 matched-pair and
   panel studies.

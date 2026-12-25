@@ -82,6 +82,7 @@
       <a href="/" aria-current="page">Audit</a>
       <a href="/research">Research</a>
       <a href="/case-study">Case study</a>
+      <a href="/engines">Engines</a>
       <a href="/methodology">Method</a>
       <a class="nav-cta" href="https://github.com/zerahlabs/aeo-checker">Source</a>
     </nav>
@@ -104,8 +105,9 @@
           </p>
 
           <p class="small" style="border-left:2px solid var(--lime-dim);padding-left:.9rem;margin:-1rem 0 2rem;color:#dbe6cd;max-width:62ch">
-            <b>In one line:</b> 45 checks across crawl access, SEO, answer readiness and generative visibility,
-            each one carrying the evidence it is based on — including the checks where Google says the tactic
+            <b>In one line:</b> 51 checks across crawl access, SEO, answer readiness and generative visibility, five
+            engine-readiness scores (Google, ChatGPT, Copilot, Perplexity, Claude) and a simulated query set —
+            each check carrying the evidence it is based on, including the ones where Google says the tactic
             does not work. Deterministic, reproducible from the same HTML, no model calls.
           </p>
 
@@ -185,7 +187,46 @@
         <div class="pillar-list" id="pillar-list"></div>
       </div>
 
-      <div class="panel">
+      <div class="panel section-gap">
+        <div class="panel-head">
+          <h3>Engine readiness</h3>
+          <span class="tiny mono faint" id="engine-note">one page, five readers</span>
+        </div>
+        <div class="engine-grid" id="engine-grid"></div>
+        <div class="panel-pad" style="border-top:1px solid var(--line-soft)">
+          <p class="small dim" style="margin:0" id="engine-summary"></p>
+        </div>
+      </div>
+
+      <div class="panel section-gap">
+        <div class="panel-head">
+          <h3>Queries this page can win</h3>
+          <span class="tiny mono faint">lexical simulation, not a ranking forecast</span>
+        </div>
+        <div id="query-list"></div>
+        <div class="panel-pad" style="border-top:1px solid var(--line-soft)">
+          <div class="tiny mono faint" style="text-transform:uppercase;letter-spacing:.08em;margin-bottom:.5rem">evidence the page already carries</div>
+          <div class="chips" id="query-signals"></div>
+          <div id="query-gaps" style="margin-top:1rem"></div>
+        </div>
+      </div>
+
+      <div class="panel section-gap">
+        <div class="panel-head">
+          <h3>AI permission surface</h3>
+          <span class="tiny mono faint">what you have already switched off</span>
+        </div>
+        <div class="table-scroll">
+          <table class="matrix">
+            <thead>
+              <tr><th>Control</th><th>State</th><th>What it changes</th></tr>
+            </thead>
+            <tbody id="controls-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel section-gap">
         <div class="panel-head">
           <h3>Crawler access</h3>
           <span class="tiny mono faint" id="robots-note"></span>
@@ -193,7 +234,7 @@
         <div class="table-scroll">
           <table class="matrix">
             <thead>
-              <tr><th>Crawler</th><th>Operator</th><th>Why it matters</th><th>Verdict</th></tr>
+              <tr><th>Crawler</th><th>Operator</th><th>Why it matters</th><th>robots.txt</th><th>Verdict</th></tr>
             </thead>
             <tbody id="matrix-body"></tbody>
           </table>
@@ -254,7 +295,7 @@
 
   <section class="wrap" style="padding: 4rem 0 1rem">
     <h2 id="how">How the scan works</h2>
-    <p class="dim small" style="max-width:60ch;margin-top:-.4rem">Four steps, no black box: fetch, measure, weigh, attribute.</p>
+    <p class="dim small" style="max-width:60ch;margin-top:-.4rem">Five steps, no black box: fetch, measure, weigh, attribute, then re-score per engine.</p>
     <div class="callout-grid">
       <div class="callout">
         <div class="k">01 — Fetch</div>
@@ -276,6 +317,13 @@
         <h3>Every claim has a source</h3>
         <p>Open any check to see the paper or documentation behind it — Google Search Central, the GEO paper, Stanford's verifiability study, Pew, Cloudflare Radar.</p>
       </div>
+      <div class="callout">
+        <div class="k">05 — Re-score</div>
+        <h3>Five engines, one page</h3>
+        <p>The same measurements are re-weighted for Google, ChatGPT, Copilot, Perplexity and Claude, using only the
+          checks each one is documented or measured to use — then capped if that engine's crawler is blocked. The
+          <a href="/engines">engines reference</a> shows the evidence for every weight.</p>
+      </div>
     </div>
   </section>
 
@@ -284,26 +332,26 @@
     <p class="dim" style="max-width:64ch">
       We scanned github.com, PyPI's project page and GitHub's pricing page on 25 December 2026 and published the
       full reports. All three allow every AI retrieval crawler. None of them had a single line of structured data,
-      a named author, or a visible update date — and their answer-readiness scores sat between 51 and 58.
+      a named author, or a visible update date — and their answer-readiness scores sat between 46 and 62.
     </p>
     <div class="callout-grid">
       <div class="callout">
-        <div class="k">75.6 / 100 — github.com</div>
+        <div class="k">73.2 / 100 — github.com</div>
         <h3>1,106 words, zero quotable passages</h3>
         <p>Twenty-nine headings and 133 list items, but no passage of 30–95 words that survives being lifted out
           of the page. A homepage describes; an answer needs a sentence.</p>
       </div>
       <div class="callout">
-        <div class="k">73.1 / 100 — pypi.org/project/requests</div>
+        <div class="k">73.6 / 100 — pypi.org/project/requests</div>
         <h3>223 headings, one citable paragraph</h3>
         <p>Enormous, genuinely useful, and almost unquotable: no question-shaped headings, no author, no entity
           markup. Structure is not comprehension.</p>
       </div>
       <div class="callout">
-        <div class="k">38.0 → 93.7 — controlled A/B</div>
+        <div class="k">41.9 → 92.3 — controlled A/B</div>
         <h3>What a rewrite is worth on this instrument</h3>
         <p>The same page, rewritten with question headings, a table, sourced statistics, a quotation, an author
-          and a visible date, moves 55.7 points. That measures the tool, not the market — and we say so.</p>
+          and a visible date, moves 50.4 points. That measures the tool, not the market — and we say so.</p>
       </div>
     </div>
     <p class="small"><a href="/case-study">Read the case studies, including the parts that are unflattering to the model →</a></p>
@@ -322,7 +370,7 @@
       <p>No. Google's generative-AI guidance states that Search does not use AI text files, and that publishing an
         llms.txt "will neither harm nor help" rankings. Ahrefs measured 137,210 domains in 2026: 28% publish one,
         and 97% of those files received zero requests in a month. The file is still reported here, because other
-        agents may read it — but it carries 2 points out of 362.</p>
+        agents may read it — but it carries 2 points out of 400.</p>
 
       <h3>Which single change has the strongest evidence behind it?</h3>
       <p>Adding direct quotations from named people: +40.9% position-adjusted visibility in the GEO paper, the

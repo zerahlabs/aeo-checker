@@ -270,9 +270,13 @@ export function parseHtml(html, pageUrl) {
   });
 
   const dates = collectDates({ jsonLdNodes, metas, timeTags, blocks });
+  const aiControls = collectAiControls({ src, metas, metaByName });
+  const hidden = collectHidden(src);
 
   return {
     host: base ? base.hostname.replace(/^www\./, '') : null,
+    aiControls,
+    hidden,
     title,
     titleLength: title.length,
     lang,
@@ -345,8 +349,148 @@ export function parseHtml(html, pageUrl) {
   };
 }
 
-function collectDates({ jsonLdNodes, metas, timeTags, blocks }) {
-  const dates = { published: [], modified: [], visible: [], timeTagDates: [] };
+/**
+ * The 2025–2026 permission surface: robots meta directives that change how AI answers may
+ * use the page, plus the page-level AI preference metas Microsoft introduced in 2026.
+ * Everything here is a *control*, not a ranking signal — the audit reports it so the owner
+ * knows what they have already switched off, often by accident.
+ */
+function collectAiControls({ src, metas, metaByName }) {
+  const robotMetas = metas.filter((x) => x.name && /^(robots|googlebot|bingbot|msnbot|yandexbot|slurp)$/.test(x.name));
+  const tokens = robotMetas.flatMap((x) =>
+    x.content
+      .toLowerCase()
+      .split(/[\s,]+/)
+      .map((t) => t.trim())
+      .filter(Boolean)
+      .map((t) => ({ token: t, from: x.name })),
+  );
+  const has = (name) => tokens.find((t) => t.token === name || t.token.startsWith(`${name}:`)) || null;
+
+  const maxSnippet =
+    tokens
+      .map((t) => /^max-snippet:?\s*(-?\d+)$/.exec(t.token))
+      .find(Boolean) ||
+    robotMetas.map((x) => /max-snippet\s*:?\s*(-?\d+)/i.exec(x.content)).find(Boolean);
+
+  // Microsoft's 2026 split: grounding is page-level only, training has a robots.txt token too.
+  const bingBotMeta = robotMetas.filter((x) => /^(bingbot|msnbot)$/.test(x.name));
+  const grounding = bingBotMeta.map((x) => /ai-grounding\s*:\s*(\w+)/i.exec(x.content)).find(Boolean);
+  const trainingMeta = bingBotMeta.map((x) => /ai-training\s*:\s*(\w+)/i.exec(x.content)).find(Boolean);
+  const xRobotsTag = metaByName('x-robots-tag');
+
+  return {
+    noarchive: Boolean(has('noarchive')),
+    nocache: Boolean(has('nocache')),
+    nosnippet: Boolean(has('nosnippet') || has('none')),
+    noindex: Boolean(has('noindex') || has('none')),
+    indexifembedded: Boolean(has('indexifembedded')),
+    maxSnippet: maxSnippet ? Number(maxSnippet[1]) : null,
+    unavailableAfter: Boolean(has('unavailable_after')),
+    aiGrounding: grounding ? grounding[1].toLowerCase() : 'unset',
+    aiTraining: trainingMeta ? trainingMeta[1].toLowerCase() : 'unset',
+    xRobotsTag: xRobotsTag || null,
+    sources: robotMetas.map((x) => `meta ${x.name}: ${x.content}`).slice(0, 4),
+    dataSnippetMarkup: (src.match(/\sdata-snippet\s*=/gi) || []).length,
+  };
+}
+
+const HIDDEN_TAGS = /^(div|span|p|section|aside|footer|nav|h[1-6]|li|td)$/i;
+const A11Y_CLASS = /\b(sr-only|visually-hidden|screen-reader[\w-]*|visuallyhidden|a11y-hidden|skip-link)\b/i;
+
+function extractElementText(html, tag, innerStart) {
+  const open = new RegExp(`<${tag}\\b`, 'gi');
+  const close = new RegExp(`</${tag}\\s*>`, 'gi');
+  open.lastIndex = innerStart;
+  close.lastIndex = innerStart;
+  let depth = 1;
+  let cursor = innerStart;
+  while (depth > 0) {
+    const nextOpen = open.exec(html);
+    const nextClose = close.exec(html);
+    if (!nextClose) return html.slice(innerStart, cursor);
+    if (nextOpen && nextOpen.index < nextClose.index) {
+      depth += 1;
+      cursor = nextOpen.index + nextOpen[0].length;
+      open.lastIndex = cursor;
+      close.lastIndex = cursor;
+    } else {
+      depth -= 1;
+      if (depth === 0) return html.slice(innerStart, nextClose.index);
+      cursor = nextClose.index + nextClose[0].length;
+      open.lastIndex = cursor;
+      close.lastIndex = cursor;
+    }
+  }
+  return html.slice(innerStart, cursor);
+}
+
+/**
+ * Text a reader cannot see but a parser can. Used for two things: cloaking detection, and
+ * catching prompt-injection payloads aimed at the model that will read the page.
+ */
+function collectHidden(src) {
+  const hunks = [];
+  const tagRe = /<([a-z][a-z0-9]*)\b([^>]*)>/gi;
+  let m;
+  const consumed = new Set();
+  while ((m = tagRe.exec(src)) !== null) {
+    const tag = m[1].toLowerCase();
+    if (!HIDDEN_TAGS.test(tag)) continue;
+    const attrs = m[2] || '';
+    const cls = (attr(attrs, 'class') || '').toLowerCase();
+    if (A11Y_CLASS.test(cls)) continue;
+    const style = (attr(attrs, 'style') || '').toLowerCase();
+    const hiddenAttr = /(^|\s)hidden(\s|=|$)/i.test(attrs);
+    const ariaHidden = (attr(attrs, 'aria-hidden') || '').toLowerCase() === 'true';
+    const hiddenStyle =
+      /display\s*:\s*none|visibility\s*:\s*hidden|font-size\s*:\s*0(?:px|em|rem)?\b|opacity\s*:\s*0(?:\.0+)?\b|left\s*:\s*-\d{3,}px|top\s*:\s*-\d{3,}px|text-indent\s*:\s*-\d{3,}px/.test(
+        style,
+      );
+    if (!(hiddenAttr || hiddenStyle || ariaHidden)) continue;
+    const innerStart = tagRe.lastIndex;
+    if (consumed.has(innerStart)) continue;
+    consumed.add(innerStart);
+    const inner = extractElementText(src, tag, innerStart);
+    const text = normalizeText(stripTags(inner));
+    if (!text) continue;
+    // A hidden <div> holding one button label is UI, not cloaking. Eight words is the floor.
+    const words = text.split(/\s+/).filter(Boolean).length;
+    if (words < 8) continue;
+    hunks.push({ tag, reason: hiddenStyle ? 'css-hidden' : hiddenAttr ? 'hidden attribute' : 'aria-hidden', text, words });
+    tagRe.lastIndex = innerStart + inner.length;
+  }
+
+  const injection = /(ignore|disregard|forget)\s+(all\s+|any\s+)?(the\s+)?(previous|prior|above|earlier)\s+(instructions?|prompts?|context)|you are (a|an) (helpful|ai|large language)|system prompt|as an ai language model|\[inst\]|<\/?im_start|prompt\s*:\s*(you|answer|respond)/gi;
+  const injectionHits = [];
+  for (const hunk of hunks) {
+    const found = hunk.text.match(injection);
+    if (found) injectionHits.push(...found.slice(0, 3).map((f) => f.trim().slice(0, 60)));
+  }
+  const visible = normalizeText(
+    stripTags(
+      src
+        .replace(/<script\b[\s\S]*?<\/script>/gi, ' ')
+        .replace(/<style\b[\s\S]*?<\/style>/gi, ' ')
+        .replace(/<template\b[\s\S]*?<\/template>/gi, ' '),
+    ),
+  );
+  const visibleMatches = visible.match(injection) || [];
+
+  const hiddenWords = hunks.reduce((acc, h) => acc + h.words, 0);
+  const cssWords = hunks.filter((h) => h.reason === 'css-hidden').reduce((acc, h) => acc + h.words, 0);
+  return {
+    elements: hunks.length,
+    words: hiddenWords,
+    cssWords,
+    samples: hunks.slice(0, 3).map((h) => ({ reason: h.reason, text: h.text.slice(0, 160) })),
+    injectionPhrases: [
+      ...new Set([...injectionHits, ...visibleMatches.slice(0, 3).map((f) => f.trim().slice(0, 60))]),
+    ].slice(0, 5),
+  };
+}
+
+function collectDates({ jsonLdNodes, metas, timeTags, blocks }) {  const dates = { published: [], modified: [], visible: [], timeTagDates: [] };
   const push = (arr, value, source) => {
     if (!value || typeof value !== 'string') return;
     const raw = value.trim();

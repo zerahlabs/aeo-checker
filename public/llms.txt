@@ -6,11 +6,14 @@
 
 ## What this site is
 
-- [Audit a page](https://aeo-checker.workers.dev/): paste a URL, get 45 checks scored across four pillars.
+- [Audit a page](https://aeo-checker.workers.dev/): paste a URL, get 51 checks scored across four pillars,
+  five engine-readiness scores and a simulated query set.
 - [Research note](https://aeo-checker.workers.dev/research): what Google documents, what Stanford measured,
   what the GEO paper (KDD 2024) found, and where seven 2026 studies disagree.
 - [Case studies](https://aeo-checker.workers.dev/case-study): three live scans (github.com, PyPI, GitHub pricing),
-  one controlled before/after (38.0 → 93.7) and five natural experiments.
+  one controlled before/after (41.9 → 92.3) and the engine spread on each.
+- [Engines](https://aeo-checker.workers.dev/engines): how Google, ChatGPT, Copilot, Perplexity and Claude
+  retrieve and cite a page, and which 2025–2026 control switches each one off.
 - [Method](https://aeo-checker.workers.dev/methodology): pillar weights, the full check catalogue and the
   evidence class behind each check.
 
