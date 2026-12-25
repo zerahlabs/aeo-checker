@@ -1,0 +1,26 @@
+# AEO Checker
+
+> An open-source auditor that scores a web page for SEO, AEO and GEO — crawl access,
+> answer readiness and generative-engine visibility — with every check tied to published
+> research. Built as a single Cloudflare Worker. No accounts, no model calls, deterministic scores.
+
+## What this site is
+
+- [Audit a page](https://aeo-checker.workers.dev/): paste a URL, get 45 checks scored across four pillars.
+- [Research note](https://aeo-checker.workers.dev/research): what Google documents, what Stanford measured,
+  what the GEO paper (KDD 2024) found, and where seven 2026 studies disagree.
+- [Case studies](https://aeo-checker.workers.dev/case-study): three live scans (github.com, PyPI, GitHub pricing),
+  one controlled before/after (38.0 → 93.7) and five natural experiments.
+- [Method](https://aeo-checker.workers.dev/methodology): pillar weights, the full check catalogue and the
+  evidence class behind each check.
+
+## API
+
+- `GET /api/audit?url=https://example.com/page` — JSON report
+- `GET /api/audit?url=https://example.com/page&format=md` — Markdown report
+- `GET /api/health` — liveness
+
+## Notes
+
+Google states that Search ignores llms.txt. This file exists because other agents may read it;
+it is not an SEO tactic. That position is documented on the research page with sources.

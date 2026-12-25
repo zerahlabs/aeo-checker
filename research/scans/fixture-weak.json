@@ -1,0 +1,1560 @@
+{
+  "ok": true,
+  "input": "http://localhost:39209/weak",
+  "url": "http://localhost:39209/weak",
+  "host": "localhost",
+  "fetchedAt": "2026-12-25T08:19:48.763Z",
+  "durationMs": 46,
+  "scores": {
+    "overall": 38,
+    "grade": "E",
+    "crawl": 84.8,
+    "seo": 35.9,
+    "aeo": 17.3,
+    "geo": 23.2
+  },
+  "pillars": [
+    {
+      "id": "crawl",
+      "label": "Crawl access",
+      "blurb": "Can search and AI crawlers fetch, index and quote the page at all?",
+      "weight": 0.2,
+      "score": 84.8,
+      "earned": 63.6,
+      "max": 75,
+      "checks": 10,
+      "fails": 1,
+      "warns": 2
+    },
+    {
+      "id": "seo",
+      "label": "SEO foundation",
+      "blurb": "Classic ranking signals. Retrieval still gates every AI citation.",
+      "weight": 0.3,
+      "score": 35.9,
+      "earned": 34.5,
+      "max": 96,
+      "checks": 13,
+      "fails": 7,
+      "warns": 4
+    },
+    {
+      "id": "aeo",
+      "label": "AEO — answer readiness",
+      "blurb": "Can a machine lift one clean, correct answer out of the page?",
+      "weight": 0.22,
+      "score": 17.3,
+      "earned": 16.1,
+      "max": 93,
+      "checks": 10,
+      "fails": 10,
+      "warns": 0
+    },
+    {
+      "id": "geo",
+      "label": "GEO — generative visibility",
+      "blurb": "Evidence density, attribution and freshness: the things engines quote.",
+      "weight": 0.28,
+      "score": 23.2,
+      "earned": 21.8,
+      "max": 94,
+      "checks": 11,
+      "fails": 9,
+      "warns": 0
+    }
+  ],
+  "checks": [
+    {
+      "id": "http-status",
+      "pillar": "crawl",
+      "label": "Page returns a usable HTTP status",
+      "points": 8,
+      "earned": 8,
+      "score": 1,
+      "status": "pass",
+      "weight": 8,
+      "evidence": [
+        "HTTP 200",
+        "No redirects",
+        "Fetched in 26 ms, 2 KB of HTML"
+      ],
+      "fix": null,
+      "strength": "strong",
+      "sources": [
+        {
+          "label": "Google Search Central — Optimizing your website for generative AI features (first published 2026-05-15, updated 2026-07-10)",
+          "url": "https://developers.google.com/search/docs/appearance/ai-features"
+        }
+      ],
+      "measured": null
+    },
+    {
+      "id": "search-crawler-access",
+      "pillar": "crawl",
+      "label": "Search crawlers are allowed in robots.txt",
+      "points": 10,
+      "earned": 10,
+      "score": 1,
+      "status": "pass",
+      "weight": 10,
+      "evidence": [
+        "Googlebot: allowed — no rule in group \"*\" matches /weak",
+        "Bingbot: allowed — no rule in group \"*\" matches /weak",
+        "Applebot: allowed — no rule in group \"*\" matches /weak"
+      ],
+      "fix": null,
+      "strength": "strong",
+      "sources": [
+        {
+          "label": "Google Search Central — Optimizing your website for generative AI features (first published 2026-05-15, updated 2026-07-10)",
+          "url": "https://developers.google.com/search/docs/appearance/ai-features"
+        },
+        {
+          "label": "Google Search Central — robots.txt specifications",
+          "url": "https://developers.google.com/search/docs/crawling-indexing/robots/intro"
+        }
+      ],
+      "measured": null
+    },
+    {
+      "id": "ai-retrieval-access",
+      "pillar": "crawl",
+      "label": "AI retrieval crawlers are allowed (ChatGPT, Claude, Perplexity search)",
+      "points": 9,
+      "earned": 9,
+      "score": 1,
+      "status": "pass",
+      "weight": 9,
+      "evidence": [
+        "OAI-SearchBot: allowed — no rule in group \"*\" matches /weak",
+        "Claude-SearchBot: allowed — no rule in group \"*\" matches /weak",
+        "PerplexityBot: allowed — no rule in group \"*\" matches /weak"
+      ],
+      "fix": null,
+      "strength": "strong",
+      "sources": [
+        {
+          "label": "Google Search Central — Optimizing your website for generative AI features (first published 2026-05-15, updated 2026-07-10)",
+          "url": "https://developers.google.com/search/docs/appearance/ai-features"
+        },
+        {
+          "label": "Cloudflare — crawl-to-refer ratios for AI crawlers",
+          "url": "https://blog.cloudflare.com/crawlers-click-ai-bots-training"
+        }
+      ],
+      "measured": null
+    },
+    {
+      "id": "indexable",
+      "pillar": "crawl",
+      "label": "Page is indexable",
+      "points": 10,
+      "earned": 10,
+      "score": 1,
+      "status": "pass",
+      "weight": 10,
+      "evidence": [
+        "No noindex in meta robots or X-Robots-Tag",
+        "No robot directives at all"
+      ],
+      "fix": null,
+      "strength": "strong",
+      "sources": [
+        {
+          "label": "Google Search Central — Optimizing your website for generative AI features (first published 2026-05-15, updated 2026-07-10)",
+          "url": "https://developers.google.com/search/docs/appearance/ai-features"
+        }
+      ],
+      "measured": null
+    },
+    {
+      "id": "snippet-eligible",
+      "pillar": "crawl",
+      "label": "Snippet-eligible (AI features can use the text)",
+      "points": 7,
+      "earned": 7,
+      "score": 1,
+      "status": "pass",
+      "weight": 7,
+      "evidence": [
+        "No nosnippet, data-nosnippet or max-snippet limits",
+        "Google: a page must be “eligible to be shown in Google Search with a snippet” to appear in AI Overviews or AI Mode"
+      ],
+      "fix": null,
+      "strength": "strong",
+      "sources": [
+        {
+          "label": "Google Search Central — Optimizing your website for generative AI features (first published 2026-05-15, updated 2026-07-10)",
+          "url": "https://developers.google.com/search/docs/appearance/ai-features"
+        },
+        {
+          "label": "Google Search Central — Meta robots / nosnippet, data-nosnippet, max-snippet",
+          "url": "https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag"
+        }
+      ],
+      "measured": null
+    },
+    {
+      "id": "canonical",
+      "pillar": "crawl",
+      "label": "Canonical points at this page",
+      "points": 6,
+      "earned": 3,
+      "score": 0.5,
+      "status": "warn",
+      "weight": 6,
+      "evidence": [
+        "No rel=canonical"
+      ],
+      "fix": "Add a self-referencing <link rel=\"canonical\">. Without it, parameterised and print URLs can dilute the page that engines cite.",
+      "strength": "mixed",
+      "sources": [
+        {
+          "label": "Google Search Central — Optimizing your website for generative AI features (first published 2026-05-15, updated 2026-07-10)",
+          "url": "https://developers.google.com/search/docs/appearance/ai-features"
+        }
+      ],
+      "measured": null
+    },
+    {
+      "id": "text-in-html",
+      "pillar": "crawl",
+      "label": "Content is in the HTML, not only in JavaScript",
+      "points": 11,
+      "earned": 6.6,
+      "score": 0.6,
+      "status": "warn",
+      "weight": 11,
+      "evidence": [
+        "159 readable words in the fetched HTML",
+        "5 script tags, 1 KB inline JS"
+      ],
+      "fix": "Google can process JavaScript, but retrieval for AI answers is far more reliable on server-rendered text. If the body of this page is client-rendered, ship it as HTML.",
+      "strength": "strong",
+      "sources": [
+        {
+          "label": "Google Search Central — Optimizing your website for generative AI features (first published 2026-05-15, updated 2026-07-10)",
+          "url": "https://developers.google.com/search/docs/appearance/ai-features"
+        },
+        {
+          "label": "Kumar et al., GEO-16: audit framework for AI citation (arXiv 2509.10762)",
+          "url": "https://arxiv.org/abs/2509.10762"
+        }
+      ],
+      "measured": null
+    },
+    {
+      "id": "robots-txt",
+      "pillar": "crawl",
+      "label": "robots.txt exists and is not a blanket block",
+      "points": 5,
+      "earned": 5,
+      "score": 1,
+      "status": "pass",
+      "weight": 5,
+      "evidence": [
+        "robots.txt: 200, 67 bytes, 1 user-agent groups"
+      ],
+      "fix": null,
+      "strength": "strong",
+      "sources": [
+        {
+          "label": "RFC 9309 — Robots Exclusion Protocol",
+          "url": "https://www.rfc-editor.org/rfc/rfc9309"
+        },
+        {
+          "label": "Google Search Central — robots.txt specifications",
+          "url": "https://developers.google.com/search/docs/crawling-indexing/robots/intro"
+        }
+      ],
+      "measured": null
+    },
+    {
+      "id": "sitemap",
+      "pillar": "crawl",
+      "label": "XML sitemap declared and reachable",
+      "points": 5,
+      "earned": 5,
+      "score": 1,
+      "status": "pass",
+      "weight": 5,
+      "evidence": [
+        "Declared in robots.txt: http://localhost:39209/sitemap.xml",
+        "2 URLs listed",
+        "Newest lastmod: 2026-12-02"
+      ],
+      "fix": null,
+      "strength": "strong",
+      "sources": [
+        {
+          "label": "Google Search Central — robots.txt specifications",
+          "url": "https://developers.google.com/search/docs/crawling-indexing/robots/intro"
+        }
+      ],
+      "measured": null
+    },
+    {
+      "id": "https-hsts",
+      "pillar": "crawl",
+      "label": "HTTPS with HSTS",
+      "points": 4,
+      "earned": 0,
+      "score": 0,
+      "status": "fail",
+      "weight": 4,
+      "evidence": [
+        "Not HTTPS",
+        "No Strict-Transport-Security header"
+      ],
+      "fix": "Serve over HTTPS.",
+      "strength": "mixed",
+      "sources": [
+        {
+          "label": "Google Search Central — Optimizing your website for generative AI features (first published 2026-05-15, updated 2026-07-10)",
+          "url": "https://developers.google.com/search/docs/appearance/ai-features"
+        }
+      ],
+      "measured": null
+    },
+    {
+      "id": "title",
+      "pillar": "seo",
+      "label": "Title tag is present, specific and the right length",
+      "points": 12,
+      "earned": 4.2,
+      "score": 0.35,
+      "status": "fail",
+      "weight": 12,
+      "evidence": [
+        "“SEO Services”",
+        "12 characters, 2 words"
+      ],
+      "fix": "Write a title that names the thing and the qualifier a person would type — 50–60 characters. Cited pages’ titles match the prompt far more closely than uncited ones (Ahrefs: 0.602 vs 0.484 similarity).",
+      "strength": "strong",
+      "sources": [
+        {
+          "label": "Google Search Central — Optimizing your website for generative AI features (first published 2026-05-15, updated 2026-07-10)",
+          "url": "https://developers.google.com/search/docs/appearance/ai-features"
+        },
+        {
+          "label": "AirOps, From Retrieved to Cited — 7,500 prompts / 217,508 pages (2026)"
+        }
+      ],
+      "measured": {
+        "length": 12
+      }
+    },
+    {
+      "id": "meta-description",
+      "pillar": "seo",
+      "label": "Meta description exists and is sized for a snippet",
+      "points": 9,
+      "earned": 0.9,
+      "score": 0.1,
+      "status": "fail",
+      "weight": 9,
+      "evidence": [
+        "No meta description"
+      ],
+      "fix": "Write a 120–158 character description that states the answer, not a teaser. Google rewrites it often, but it is also what most chat surfaces show as the one-line summary.",
+      "strength": "mixed",
+      "sources": [
+        {
+          "label": "Google Search Central — Optimizing your website for generative AI features (first published 2026-05-15, updated 2026-07-10)",
+          "url": "https://developers.google.com/search/docs/appearance/ai-features"
+        }
+      ],
+      "measured": null
+    },
+    {
+      "id": "h1",
+      "pillar": "seo",
+      "label": "Exactly one H1 that names the topic",
+      "points": 9,
+      "earned": 1.35,
+      "score": 0.15,
+      "status": "fail",
+      "weight": 9,
+      "evidence": [
+        "0 H1 element(s)"
+      ],
+      "fix": "Use a single H1 that states the subject in plain words. Multiple H1s are not fatal, but they blur what the document is about.",
+      "strength": "mixed",
+      "sources": [
+        {
+          "label": "Kumar et al., GEO-16: audit framework for AI citation (arXiv 2509.10762)",
+          "url": "https://arxiv.org/abs/2509.10762"
+        }
+      ],
+      "measured": null
+    },
+    {
+      "id": "heading-structure",
+      "pillar": "seo",
+      "label": "Heading hierarchy is complete",
+      "points": 9,
+      "earned": 0.9,
+      "score": 0.1,
+      "status": "fail",
+      "weight": 9,
+      "evidence": [
+        "0 headings: h1:0 h2:0 h3:0 h4:0 h5:0 h6:0",
+        "No level skips"
+      ],
+      "fix": "Give each sub-question its own H2 and nest supporting detail as H3. Matched-pair data: pages with five or more H2s are cited about 1.6× more often.",
+      "strength": "strong",
+      "sources": [
+        {
+          "label": "SISTRIX matched-pair study, 96,418 URLs / 17,380 domains (Q2 2026)"
+        },
+        {
+          "label": "Kumar et al., GEO-16: audit framework for AI citation (arXiv 2509.10762)",
+          "url": "https://arxiv.org/abs/2509.10762"
+        }
+      ],
+      "measured": null
+    },
+    {
+      "id": "content-depth",
+      "pillar": "seo",
+      "label": "Enough substance to answer the question",
+      "points": 7,
+      "earned": 2.1,
+      "score": 0.3,
+      "status": "fail",
+      "weight": 7,
+      "evidence": [
+        "~159 words of main content",
+        "1 text blocks"
+      ],
+      "fix": "Length is not a ranking factor by itself (Ahrefs measured a 0.04 correlation between word count and AI Overview citation), but an answer with nothing in it cannot be quoted. Add the specifics a person would need.",
+      "strength": "mixed",
+      "sources": [
+        {
+          "label": "Ahrefs — 17M citation dates, freshness analysis (2026)"
+        },
+        {
+          "label": "Google Search Central — Optimizing your website for generative AI features (first published 2026-05-15, updated 2026-07-10)",
+          "url": "https://developers.google.com/search/docs/appearance/ai-features"
+        }
+      ],
+      "measured": null
+    },
+    {
+      "id": "internal-links",
+      "pillar": "seo",
+      "label": "Internal links with descriptive anchors",
+      "points": 8,
+      "earned": 4.8,
+      "score": 0.6,
+      "status": "warn",
+      "weight": 8,
+      "evidence": [
+        "5 internal links",
+        "3 with 2+ word anchors"
+      ],
+      "fix": "Link related pages by name (“pricing”, “the 2026 benchmark”), not “click here”. Internal links are how both crawlers and query fan-out find the rest of the topic.",
+      "strength": "strong",
+      "sources": [
+        {
+          "label": "Google Search Central — Optimizing your website for generative AI features (first published 2026-05-15, updated 2026-07-10)",
+          "url": "https://developers.google.com/search/docs/appearance/ai-features"
+        }
+      ],
+      "measured": null
+    },
+    {
+      "id": "image-alt",
+      "pillar": "seo",
+      "label": "Images carry alt text",
+      "points": 5,
+      "earned": 5,
+      "score": 1,
+      "status": "pass",
+      "weight": 5,
+      "evidence": [
+        "No <img> elements"
+      ],
+      "fix": null,
+      "strength": "mixed",
+      "sources": [
+        {
+          "label": "Google Search Central — Optimizing your website for generative AI features (first published 2026-05-15, updated 2026-07-10)",
+          "url": "https://developers.google.com/search/docs/appearance/ai-features"
+        }
+      ],
+      "measured": null
+    },
+    {
+      "id": "structured-data",
+      "pillar": "seo",
+      "label": "Structured data describes the page",
+      "points": 9,
+      "earned": 0.45,
+      "score": 0.05,
+      "status": "fail",
+      "weight": 9,
+      "evidence": [
+        "0 JSON-LD block(s)",
+        "No recognised @type"
+      ],
+      "fix": "Add Article (or Product/Service) plus Person for the author and Organization for the publisher. Google says there is no AI-specific schema — this one earns rich results and disambiguates the entity.",
+      "strength": "mixed",
+      "sources": [
+        {
+          "label": "Google Search Central — Optimizing your website for generative AI features (first published 2026-05-15, updated 2026-07-10)",
+          "url": "https://developers.google.com/search/docs/appearance/ai-features"
+        },
+        {
+          "label": "Ahrefs — schema markup A/B, 1,885 pages vs 4,000 controls (2026)"
+        },
+        {
+          "label": "Kumar et al., GEO-16: audit framework for AI citation (arXiv 2509.10762)",
+          "url": "https://arxiv.org/abs/2509.10762"
+        }
+      ],
+      "measured": null
+    },
+    {
+      "id": "schema-matches-text",
+      "pillar": "seo",
+      "label": "Structured data matches the visible text",
+      "points": 6,
+      "earned": 3,
+      "score": 0.5,
+      "status": "warn",
+      "weight": 6,
+      "evidence": [
+        "Headline and author in markup appear in the page text",
+        "Google lists this explicitly as a best practice for AI features"
+      ],
+      "fix": null,
+      "strength": "strong",
+      "sources": [
+        {
+          "label": "Google Search Central — Optimizing your website for generative AI features (first published 2026-05-15, updated 2026-07-10)",
+          "url": "https://developers.google.com/search/docs/appearance/ai-features"
+        }
+      ],
+      "measured": null
+    },
+    {
+      "id": "document-basics",
+      "pillar": "seo",
+      "label": "Language, viewport and encoding declared",
+      "points": 5,
+      "earned": 3,
+      "score": 0.6,
+      "status": "warn",
+      "weight": 5,
+      "evidence": [
+        "No lang attribute",
+        "viewport present",
+        "charset: utf-8"
+      ],
+      "fix": "Add lang=\"en\" (or the correct code) to <html> and a viewport meta tag. Cheap, and it stops engines guessing at language.",
+      "strength": "strong",
+      "sources": [
+        {
+          "label": "Kumar et al., GEO-16: audit framework for AI citation (arXiv 2509.10762)",
+          "url": "https://arxiv.org/abs/2509.10762"
+        }
+      ],
+      "measured": null
+    },
+    {
+      "id": "social-cards",
+      "pillar": "seo",
+      "label": "Open Graph / Twitter card metadata",
+      "points": 5,
+      "earned": 0,
+      "score": 0,
+      "status": "fail",
+      "weight": 5,
+      "evidence": [
+        "No og:title",
+        "No og:image",
+        "No twitter:card"
+      ],
+      "fix": "Add og:title, og:description, og:image and twitter:card. Many answer surfaces (and every chat app preview) fall back to these.",
+      "strength": "mixed",
+      "sources": [
+        {
+          "label": "Google Search Central — Optimizing your website for generative AI features (first published 2026-05-15, updated 2026-07-10)",
+          "url": "https://developers.google.com/search/docs/appearance/ai-features"
+        }
+      ],
+      "measured": null
+    },
+    {
+      "id": "page-experience",
+      "pillar": "seo",
+      "label": "Page-weight and loading proxies",
+      "points": 8,
+      "earned": 4.8,
+      "score": 0.6,
+      "status": "warn",
+      "weight": 8,
+      "evidence": [
+        "2 KB of HTML",
+        "5 external/script tags",
+        "4 render-blocking"
+      ],
+      "fix": "Cut render-blocking scripts, lazy-load below-fold images and keep the HTML small. Page experience stays on Google’s list of fundamentals for AI features.",
+      "strength": "mixed",
+      "sources": [
+        {
+          "label": "Google Search Central — Optimizing your website for generative AI features (first published 2026-05-15, updated 2026-07-10)",
+          "url": "https://developers.google.com/search/docs/appearance/ai-features"
+        },
+        {
+          "label": "Kumar et al., GEO-16: audit framework for AI citation (arXiv 2509.10762)",
+          "url": "https://arxiv.org/abs/2509.10762"
+        }
+      ],
+      "measured": null
+    },
+    {
+      "id": "url-quality",
+      "pillar": "seo",
+      "label": "URL is readable and stable",
+      "points": 4,
+      "earned": 4,
+      "score": 1,
+      "status": "pass",
+      "weight": 4,
+      "evidence": [
+        "Path: /weak",
+        "1 segment(s)"
+      ],
+      "fix": null,
+      "strength": "mixed",
+      "sources": [
+        {
+          "label": "AirOps, From Retrieved to Cited — 7,500 prompts / 217,508 pages (2026)"
+        }
+      ],
+      "measured": null
+    },
+    {
+      "id": "answer-first",
+      "pillar": "aeo",
+      "label": "The answer appears in the first paragraph",
+      "points": 12,
+      "earned": 4.2,
+      "score": 0.35,
+      "status": "fail",
+      "weight": 12,
+      "evidence": [
+        "Opening block: 142 words",
+        "“We are the best SEO agency and we offer SEO services, SEO services near me, cheap SEO, SEO company, SEO expert and the best SEO services in the world. Our SEO services are the best SEO servi…”",
+        "Opens with a definition (“X is …”)"
+      ],
+      "fix": "Answer the heading in the first 40–60 words, then elaborate. Engines quote leading sentences; 44.2% of sampled LLM citations come from the first 30% of a page.",
+      "strength": "strong",
+      "sources": [
+        {
+          "label": "AirOps, From Retrieved to Cited — 7,500 prompts / 217,508 pages (2026)"
+        },
+        {
+          "label": "SISTRIX matched-pair study, 96,418 URLs / 17,380 domains (Q2 2026)"
+        }
+      ],
+      "measured": null
+    },
+    {
+      "id": "question-headings",
+      "pillar": "aeo",
+      "label": "Headings are phrased as the questions people ask",
+      "points": 12,
+      "earned": 1.2,
+      "score": 0.1,
+      "status": "fail",
+      "weight": 12,
+      "evidence": [
+        "0 question-style H2–H4 out of 0"
+      ],
+      "fix": "Rewrite section headings as the question a person types (“How much does X cost?”), then answer it in the first sentence underneath. Matched pairs: a question as H2 ≈ 1.4× citation odds.",
+      "strength": "strong",
+      "sources": [
+        {
+          "label": "SISTRIX matched-pair study, 96,418 URLs / 17,380 domains (Q2 2026)"
+        },
+        {
+          "label": "Chen & Koudas, What Drives AI Citations? (University of Toronto, 2026)",
+          "url": "https://arxiv.org/abs/2610.15033"
+        }
+      ],
+      "measured": null
+    },
+    {
+      "id": "faq-block",
+      "pillar": "aeo",
+      "label": "A structured Q&A block exists",
+      "points": 8,
+      "earned": 1.2,
+      "score": 0.15,
+      "status": "fail",
+      "weight": 8,
+      "evidence": [
+        "No FAQ schema",
+        "0 question headings, 0 <details> blocks",
+        "FAQ rich results were retired in Google Search on 2026-05-07 — the Q&A structure still helps machines parse the page, the rich result does not exist anymore"
+      ],
+      "fix": "Add a short FAQ at the end: five real questions from search and support, each answered in 2–3 sentences. It is the cheapest way to give a retrieval system pre-cut answers.",
+      "strength": "mixed",
+      "sources": [
+        {
+          "label": "TJ Digital — 193,507 AI answers / 943,673 citations (Aug–Oct 2026)"
+        },
+        {
+          "label": "AirOps, From Retrieved to Cited — 7,500 prompts / 217,508 pages (2026)"
+        }
+      ],
+      "measured": null
+    },
+    {
+      "id": "paragraph-size",
+      "pillar": "aeo",
+      "label": "Paragraphs are short enough to extract",
+      "points": 10,
+      "earned": 3,
+      "score": 0.3,
+      "status": "fail",
+      "weight": 10,
+      "evidence": [
+        "Median paragraph: 142 words across 1 paragraphs",
+        "0 paragraphs read as self-contained (no dangling pronouns)"
+      ],
+      "fix": "Break 200-word paragraphs into 2–4 sentence units of 40–80 words. Retrieval works on passages, so a passage has to make sense on its own.",
+      "strength": "strong",
+      "sources": [
+        {
+          "label": "Liu, Zhang & Liang, Evaluating Verifiability in Generative Search Engines (EMNLP 2023 Findings)",
+          "url": "https://arxiv.org/abs/2304.09848"
+        },
+        {
+          "label": "AirOps, From Retrieved to Cited — 7,500 prompts / 217,508 pages (2026)"
+        }
+      ],
+      "measured": null
+    },
+    {
+      "id": "extractable-passages",
+      "pillar": "aeo",
+      "label": "Passages are citation-ready",
+      "points": 12,
+      "earned": 1.2,
+      "score": 0.1,
+      "status": "fail",
+      "weight": 12,
+      "evidence": [
+        "0 passages are self-contained, 30–95 words and carry a number or an attribution",
+        "No passage qualifies",
+        "100% of ~170-word retrieval chunks would stand alone"
+      ],
+      "fix": "Write some sentences that survive being lifted out: name the subject instead of “it”, keep them under 25 words, and put the number in the sentence rather than in a table far above.",
+      "strength": "strong",
+      "sources": [
+        {
+          "label": "Liu, Zhang & Liang, Evaluating Verifiability in Generative Search Engines (EMNLP 2023 Findings)",
+          "url": "https://arxiv.org/abs/2304.09848"
+        },
+        {
+          "label": "Aggarwal et al., GEO: Generative Engine Optimization (KDD 2024, arXiv 2311.09735)",
+          "url": "https://arxiv.org/abs/2311.09735"
+        }
+      ],
+      "measured": null
+    },
+    {
+      "id": "lists",
+      "pillar": "aeo",
+      "label": "Lists carry steps and options",
+      "points": 8,
+      "earned": 0.8,
+      "score": 0.1,
+      "status": "fail",
+      "weight": 8,
+      "evidence": [
+        "0 list items (0 ordered, 0 unordered)"
+      ],
+      "fix": "Turn enumerations into real <ul>/<ol> markup. Lists are the format engines lift most cleanly for “steps” and “options” answers.",
+      "strength": "strong",
+      "sources": [
+        {
+          "label": "SISTRIX matched-pair study, 96,418 URLs / 17,380 domains (Q2 2026)"
+        },
+        {
+          "label": "AirOps, From Retrieved to Cited — 7,500 prompts / 217,508 pages (2026)"
+        }
+      ],
+      "measured": null
+    },
+    {
+      "id": "tables",
+      "pillar": "aeo",
+      "label": "A real table is used for comparisons",
+      "points": 10,
+      "earned": 0.5,
+      "score": 0.05,
+      "status": "fail",
+      "weight": 10,
+      "evidence": [
+        "0 table(s), 0 rows, 0 header cells",
+        "No table with header cells"
+      ],
+      "fix": "If the page compares two or more things, put the comparison in a <table> with a header row. It is one of the strongest structural signals in matched-pair data (≈1.5×; +69% odds in one 2026 study).",
+      "strength": "strong",
+      "sources": [
+        {
+          "label": "SISTRIX matched-pair study, 96,418 URLs / 17,380 domains (Q2 2026)"
+        },
+        {
+          "label": "TJ Digital — 193,507 AI answers / 943,673 citations (Aug–Oct 2026)"
+        }
+      ],
+      "measured": null
+    },
+    {
+      "id": "summary-block",
+      "pillar": "aeo",
+      "label": "A summary or TL;DR near the top",
+      "points": 8,
+      "earned": 1.6,
+      "score": 0.2,
+      "status": "fail",
+      "weight": 8,
+      "evidence": [
+        "No summary block or lead paragraph in the first screen"
+      ],
+      "fix": "Add three bullets or two sentences under the H1 that state the conclusion. Summary boxes correlate with ~20% more citations between sites.",
+      "strength": "mixed",
+      "sources": [
+        {
+          "label": "SISTRIX matched-pair study, 96,418 URLs / 17,380 domains (Q2 2026)"
+        },
+        {
+          "label": "Chen & Koudas, What Drives AI Citations? (University of Toronto, 2026)",
+          "url": "https://arxiv.org/abs/2610.15033"
+        }
+      ],
+      "measured": null
+    },
+    {
+      "id": "readability",
+      "pillar": "aeo",
+      "label": "Sentences are readable",
+      "points": 8,
+      "earned": 2.4,
+      "score": 0.3,
+      "status": "fail",
+      "weight": 8,
+      "evidence": [
+        "Average sentence: 47 words",
+        "67% of sentences exceed 28 words",
+        "3 sentences measured"
+      ],
+      "fix": "Split long sentences. In the GEO paper, fluency optimisation alone moved visibility 28%, and short sentences were the one style change that held up after controlling for retrieval rank.",
+      "strength": "strong",
+      "sources": [
+        {
+          "label": "Aggarwal et al., GEO: Generative Engine Optimization (KDD 2024, arXiv 2311.09735)",
+          "url": "https://arxiv.org/abs/2311.09735"
+        },
+        {
+          "label": "AirOps, From Retrieved to Cited — 7,500 prompts / 217,508 pages (2026)"
+        }
+      ],
+      "measured": null
+    },
+    {
+      "id": "semantic-html",
+      "pillar": "aeo",
+      "label": "Semantic landmarks are used",
+      "points": 5,
+      "earned": 0,
+      "score": 0,
+      "status": "fail",
+      "weight": 5,
+      "evidence": [
+        "main:no article:no nav:no footer:no",
+        "No ARIA labels"
+      ],
+      "fix": "Wrap the content in <main> or <article>. It separates the answer from the navigation around it.",
+      "strength": "strong",
+      "sources": [
+        {
+          "label": "Kumar et al., GEO-16: audit framework for AI citation (arXiv 2509.10762)",
+          "url": "https://arxiv.org/abs/2509.10762"
+        }
+      ],
+      "measured": null
+    },
+    {
+      "id": "statistics",
+      "pillar": "geo",
+      "label": "Quantitative claims, not adjectives",
+      "points": 12,
+      "earned": 4.2,
+      "score": 0.35,
+      "status": "fail",
+      "weight": 12,
+      "evidence": [
+        "1 numeric expressions in 159 words (3.1 per 500 words)",
+        "GEO paper: statistics addition +30.6% position-adjusted visibility, +22.8% subjective impression"
+      ],
+      "fix": "Replace vague magnitude with a number, a date or a price. Five to seven statistics on an explainer page measured ~20% more citations.",
+      "strength": "strong",
+      "sources": [
+        {
+          "label": "Aggarwal et al., GEO: Generative Engine Optimization (KDD 2024, arXiv 2311.09735)",
+          "url": "https://arxiv.org/abs/2311.09735"
+        },
+        {
+          "label": "AirOps, From Retrieved to Cited — 7,500 prompts / 217,508 pages (2026)"
+        }
+      ],
+      "measured": null
+    },
+    {
+      "id": "citations",
+      "pillar": "geo",
+      "label": "Claims are attributed to sources",
+      "points": 12,
+      "earned": 1.2,
+      "score": 0.1,
+      "status": "fail",
+      "weight": 12,
+      "evidence": [
+        "0 outbound links to other sites, 0 to primary or institutional sources",
+        "0 attribution phrases (“according to”, “research from”, …)",
+        "GEO paper: cite sources +27.5% position-adjusted visibility"
+      ],
+      "fix": "Link the claim to the thing that made it: the study, the dataset, the price list. A citable page cites; that is what makes its own sentences quotable.",
+      "strength": "strong",
+      "sources": [
+        {
+          "label": "Aggarwal et al., GEO: Generative Engine Optimization (KDD 2024, arXiv 2311.09735)",
+          "url": "https://arxiv.org/abs/2311.09735"
+        },
+        {
+          "label": "Liu, Zhang & Liang, Evaluating Verifiability in Generative Search Engines (EMNLP 2023 Findings)",
+          "url": "https://arxiv.org/abs/2304.09848"
+        }
+      ],
+      "measured": null
+    },
+    {
+      "id": "quotations",
+      "pillar": "geo",
+      "label": "Direct quotations from named people",
+      "points": 10,
+      "earned": 1,
+      "score": 0.1,
+      "status": "fail",
+      "weight": 10,
+      "evidence": [
+        "0 <blockquote>, 0 quoted spans",
+        "No attribution language found",
+        "GEO paper’s single strongest method: quotation addition +40.9% visibility"
+      ],
+      "fix": "Quote a person with a name and a role, even one sentence. In the GEO paper no method beat quotation addition, and no method lost more than keyword stuffing.",
+      "strength": "strong",
+      "sources": [
+        {
+          "label": "Aggarwal et al., GEO: Generative Engine Optimization (KDD 2024, arXiv 2311.09735)",
+          "url": "https://arxiv.org/abs/2311.09735"
+        }
+      ],
+      "measured": null
+    },
+    {
+      "id": "original-data",
+      "pillar": "geo",
+      "label": "First-hand data or experience",
+      "points": 9,
+      "earned": 1.35,
+      "score": 0.15,
+      "status": "fail",
+      "weight": 9,
+      "evidence": [
+        "0 first-hand signal(s) (“we tested”, “our data”, …)",
+        "Google’s guidance asks for \"non-commodity\" content: first-hand experience, not restated common knowledge"
+      ],
+      "fix": "Publish one number only you have: your benchmark, your support tickets, your price, your test. Commodity explainers are the easiest thing for a model to answer without you.",
+      "strength": "strong",
+      "sources": [
+        {
+          "label": "Google Search Central — Optimizing your website for generative AI features (first published 2026-05-15, updated 2026-07-10)",
+          "url": "https://developers.google.com/search/docs/appearance/ai-features"
+        },
+        {
+          "label": "Aggarwal et al., GEO: Generative Engine Optimization (KDD 2024, arXiv 2311.09735)",
+          "url": "https://arxiv.org/abs/2311.09735"
+        }
+      ],
+      "measured": null
+    },
+    {
+      "id": "author",
+      "pillar": "geo",
+      "label": "A named author with credentials",
+      "points": 12,
+      "earned": 1.8,
+      "score": 0.15,
+      "status": "fail",
+      "weight": 12,
+      "evidence": [
+        "No author found in markup, meta or byline",
+        "No sameAs profiles"
+      ],
+      "fix": "Add a named author with a role, a two-line bio and links to their other work. Matched pairs: an author box with a photo ≈1.4× citation odds; in a 2026 matched study, listed credentials were cited 71% of the time against 18% for anonymised pages.",
+      "strength": "strong",
+      "sources": [
+        {
+          "label": "SISTRIX matched-pair study, 96,418 URLs / 17,380 domains (Q2 2026)"
+        },
+        {
+          "label": "TJ Digital — 193,507 AI answers / 943,673 citations (Aug–Oct 2026)"
+        }
+      ],
+      "measured": null
+    },
+    {
+      "id": "freshness",
+      "pillar": "geo",
+      "label": "Visible dates and recent updates",
+      "points": 12,
+      "earned": 1.2,
+      "score": 0.1,
+      "status": "fail",
+      "weight": 12,
+      "evidence": [
+        "No publish or update date found",
+        "No year in title or H1",
+        "Matched pairs: current year in title >2× odds of citation; update within 12 months +88% odds"
+      ],
+      "fix": "Show “Updated 12 March 2026” on the page and in dateModified, and put the year in the title when it is honestly current. A stale year in the title measured 0.7× — it works against you.",
+      "strength": "strong",
+      "sources": [
+        {
+          "label": "TJ Digital — 193,507 AI answers / 943,673 citations (Aug–Oct 2026)"
+        },
+        {
+          "label": "SISTRIX matched-pair study, 96,418 URLs / 17,380 domains (Q2 2026)"
+        },
+        {
+          "label": "Ahrefs — 17M citation dates, freshness analysis (2026)"
+        }
+      ],
+      "measured": null
+    },
+    {
+      "id": "entity",
+      "pillar": "geo",
+      "label": "The publisher entity is unambiguous",
+      "points": 8,
+      "earned": 1.6,
+      "score": 0.2,
+      "status": "fail",
+      "weight": 8,
+      "evidence": [
+        "No publisher entity in JSON-LD",
+        "No sameAs links tying the entity together"
+      ],
+      "fix": "Declare the publisher with sameAs links to the profiles that already describe it (Wikipedia, LinkedIn, Crunchbase, GitHub). Models resolve names to entities; ambiguity is how the wrong brand gets cited.",
+      "strength": "mixed",
+      "sources": [
+        {
+          "label": "Google Search Central — Optimizing your website for generative AI features (first published 2026-05-15, updated 2026-07-10)",
+          "url": "https://developers.google.com/search/docs/appearance/ai-features"
+        },
+        {
+          "label": "Kumar et al., GEO-16: audit framework for AI citation (arXiv 2509.10762)",
+          "url": "https://arxiv.org/abs/2509.10762"
+        }
+      ],
+      "measured": null
+    },
+    {
+      "id": "topical-depth",
+      "pillar": "geo",
+      "label": "Covers the sub-questions, not only the head term",
+      "points": 7,
+      "earned": 1.05,
+      "score": 0.15,
+      "status": "fail",
+      "weight": 7,
+      "evidence": [
+        "0 H2 sections covering the topic",
+        "Query fan-out splits one question into several concurrent searches, so each sub-question is a separate slot to win"
+      ],
+      "fix": "Add sections for the follow-up questions a person asks next. Google describes query fan-out as multiple concurrent sub-queries; a page that answers only the head question competes for one slot.",
+      "strength": "strong",
+      "sources": [
+        {
+          "label": "Google Search Central — Optimizing your website for generative AI features (first published 2026-05-15, updated 2026-07-10)",
+          "url": "https://developers.google.com/search/docs/appearance/ai-features"
+        }
+      ],
+      "measured": null
+    },
+    {
+      "id": "llms-txt",
+      "pillar": "geo",
+      "label": "llms.txt published (low impact, reported for completeness)",
+      "points": 2,
+      "earned": 2,
+      "score": 1,
+      "status": "pass",
+      "weight": 2,
+      "evidence": [
+        "/llms.txt found: 0 KB, 2 links",
+        "Google: publishing one “will neither harm nor help ... Google Search ignores them”",
+        "Ahrefs 2026: 28% of 137,210 domains publish one; 97% of those files received zero requests in a month"
+      ],
+      "fix": null,
+      "strength": "google-null",
+      "sources": [
+        {
+          "label": "Google Search Central — Optimizing your website for generative AI features (first published 2026-05-15, updated 2026-07-10)",
+          "url": "https://developers.google.com/search/docs/appearance/ai-features"
+        },
+        {
+          "label": "llmstxt.org — the llms.txt proposal (Jeremy Howard, Sept 2024)",
+          "url": "https://llmstxt.org/"
+        },
+        {
+          "label": "Ahrefs — 137,210 domains, llms.txt request data (2026)"
+        }
+      ],
+      "measured": null
+    },
+    {
+      "id": "keyword-stuffing",
+      "pillar": "geo",
+      "label": "No keyword stuffing",
+      "points": 4,
+      "earned": 0.4,
+      "score": 0.1,
+      "status": "fail",
+      "weight": 4,
+      "evidence": [
+        "Most repeated content word: “seo” ×36 (27.1% of 133 words)",
+        "GEO paper: keyword stuffing was the only tested method that scored below the unmodified baseline (−8.3%)"
+      ],
+      "fix": null,
+      "strength": "strong",
+      "sources": [
+        {
+          "label": "Aggarwal et al., GEO: Generative Engine Optimization (KDD 2024, arXiv 2311.09735)",
+          "url": "https://arxiv.org/abs/2311.09735"
+        },
+        {
+          "label": "Google Search Central — Optimizing your website for generative AI features (first published 2026-05-15, updated 2026-07-10)",
+          "url": "https://developers.google.com/search/docs/appearance/ai-features"
+        }
+      ],
+      "measured": null
+    },
+    {
+      "id": "chunkability",
+      "pillar": "geo",
+      "label": "Content survives being chunked",
+      "points": 6,
+      "earned": 6,
+      "score": 1,
+      "status": "pass",
+      "weight": 6,
+      "evidence": [
+        "1 approximate 170-word chunks, 1 stand alone (100%)",
+        "Google says there is “no requirement to break your content into tiny pieces” — this measures readability of the pieces, not a supposed chunk size"
+      ],
+      "fix": null,
+      "strength": "mixed",
+      "sources": [
+        {
+          "label": "Google Search Central — Optimizing your website for generative AI features (first published 2026-05-15, updated 2026-07-10)",
+          "url": "https://developers.google.com/search/docs/appearance/ai-features"
+        },
+        {
+          "label": "Liu, Zhang & Liang, Evaluating Verifiability in Generative Search Engines (EMNLP 2023 Findings)",
+          "url": "https://arxiv.org/abs/2304.09848"
+        }
+      ],
+      "measured": null
+    }
+  ],
+  "topFixes": [
+    {
+      "id": "question-headings",
+      "pillar": "aeo",
+      "label": "Headings are phrased as the questions people ask",
+      "status": "fail",
+      "pointsLost": 10.8,
+      "fix": "Rewrite section headings as the question a person types (“How much does X cost?”), then answer it in the first sentence underneath. Matched pairs: a question as H2 ≈ 1.4× citation odds.",
+      "evidence": [
+        "0 question-style H2–H4 out of 0"
+      ],
+      "sources": [
+        {
+          "label": "SISTRIX matched-pair study, 96,418 URLs / 17,380 domains (Q2 2026)"
+        },
+        {
+          "label": "Chen & Koudas, What Drives AI Citations? (University of Toronto, 2026)",
+          "url": "https://arxiv.org/abs/2610.15033"
+        }
+      ]
+    },
+    {
+      "id": "extractable-passages",
+      "pillar": "aeo",
+      "label": "Passages are citation-ready",
+      "status": "fail",
+      "pointsLost": 10.8,
+      "fix": "Write some sentences that survive being lifted out: name the subject instead of “it”, keep them under 25 words, and put the number in the sentence rather than in a table far above.",
+      "evidence": [
+        "0 passages are self-contained, 30–95 words and carry a number or an attribution",
+        "No passage qualifies"
+      ],
+      "sources": [
+        {
+          "label": "Liu, Zhang & Liang, Evaluating Verifiability in Generative Search Engines (EMNLP 2023 Findings)",
+          "url": "https://arxiv.org/abs/2304.09848"
+        },
+        {
+          "label": "Aggarwal et al., GEO: Generative Engine Optimization (KDD 2024, arXiv 2311.09735)",
+          "url": "https://arxiv.org/abs/2311.09735"
+        }
+      ]
+    },
+    {
+      "id": "citations",
+      "pillar": "geo",
+      "label": "Claims are attributed to sources",
+      "status": "fail",
+      "pointsLost": 10.8,
+      "fix": "Link the claim to the thing that made it: the study, the dataset, the price list. A citable page cites; that is what makes its own sentences quotable.",
+      "evidence": [
+        "0 outbound links to other sites, 0 to primary or institutional sources",
+        "0 attribution phrases (“according to”, “research from”, …)"
+      ],
+      "sources": [
+        {
+          "label": "Aggarwal et al., GEO: Generative Engine Optimization (KDD 2024, arXiv 2311.09735)",
+          "url": "https://arxiv.org/abs/2311.09735"
+        },
+        {
+          "label": "Liu, Zhang & Liang, Evaluating Verifiability in Generative Search Engines (EMNLP 2023 Findings)",
+          "url": "https://arxiv.org/abs/2304.09848"
+        }
+      ]
+    },
+    {
+      "id": "freshness",
+      "pillar": "geo",
+      "label": "Visible dates and recent updates",
+      "status": "fail",
+      "pointsLost": 10.8,
+      "fix": "Show “Updated 12 March 2026” on the page and in dateModified, and put the year in the title when it is honestly current. A stale year in the title measured 0.7× — it works against you.",
+      "evidence": [
+        "No publish or update date found",
+        "No year in title or H1"
+      ],
+      "sources": [
+        {
+          "label": "TJ Digital — 193,507 AI answers / 943,673 citations (Aug–Oct 2026)"
+        },
+        {
+          "label": "SISTRIX matched-pair study, 96,418 URLs / 17,380 domains (Q2 2026)"
+        },
+        {
+          "label": "Ahrefs — 17M citation dates, freshness analysis (2026)"
+        }
+      ]
+    },
+    {
+      "id": "author",
+      "pillar": "geo",
+      "label": "A named author with credentials",
+      "status": "fail",
+      "pointsLost": 10.2,
+      "fix": "Add a named author with a role, a two-line bio and links to their other work. Matched pairs: an author box with a photo ≈1.4× citation odds; in a 2026 matched study, listed credentials were cited 71% of the time against 18% for anonymised pages.",
+      "evidence": [
+        "No author found in markup, meta or byline",
+        "No sameAs profiles"
+      ],
+      "sources": [
+        {
+          "label": "SISTRIX matched-pair study, 96,418 URLs / 17,380 domains (Q2 2026)"
+        },
+        {
+          "label": "TJ Digital — 193,507 AI answers / 943,673 citations (Aug–Oct 2026)"
+        }
+      ]
+    },
+    {
+      "id": "tables",
+      "pillar": "aeo",
+      "label": "A real table is used for comparisons",
+      "status": "fail",
+      "pointsLost": 9.5,
+      "fix": "If the page compares two or more things, put the comparison in a <table> with a header row. It is one of the strongest structural signals in matched-pair data (≈1.5×; +69% odds in one 2026 study).",
+      "evidence": [
+        "0 table(s), 0 rows, 0 header cells",
+        "No table with header cells"
+      ],
+      "sources": [
+        {
+          "label": "SISTRIX matched-pair study, 96,418 URLs / 17,380 domains (Q2 2026)"
+        },
+        {
+          "label": "TJ Digital — 193,507 AI answers / 943,673 citations (Aug–Oct 2026)"
+        }
+      ]
+    }
+  ],
+  "counts": {
+    "pass": 11,
+    "warn": 6,
+    "fail": 27,
+    "na": 0
+  },
+  "crawlerAccess": [
+    {
+      "ua": "Googlebot",
+      "label": "Googlebot",
+      "operator": "Google",
+      "purpose": "search",
+      "impact": "Indexing and AI Overviews / AI Mode. This is the only Search access lever Google documents.",
+      "allowed": true,
+      "reason": "no rule in group \"*\" matches /weak"
+    },
+    {
+      "ua": "Google-Extended",
+      "label": "Google-Extended",
+      "operator": "Google",
+      "purpose": "training",
+      "impact": "Gemini training and grounding. Google says it does not affect Search inclusion or ranking.",
+      "allowed": true,
+      "reason": "no rule in group \"*\" matches /weak"
+    },
+    {
+      "ua": "Bingbot",
+      "label": "Bingbot",
+      "operator": "Microsoft",
+      "purpose": "search",
+      "impact": "Bing index, which also feeds Copilot answers.",
+      "allowed": true,
+      "reason": "no rule in group \"*\" matches /weak"
+    },
+    {
+      "ua": "GPTBot",
+      "label": "GPTBot",
+      "operator": "OpenAI",
+      "purpose": "training",
+      "impact": "OpenAI model training. Separate from the search crawler.",
+      "allowed": true,
+      "reason": "no rule in group \"*\" matches /weak"
+    },
+    {
+      "ua": "OAI-SearchBot",
+      "label": "OAI-SearchBot",
+      "operator": "OpenAI",
+      "purpose": "search",
+      "impact": "Surfacing sites in ChatGPT search results and its link list.",
+      "allowed": true,
+      "reason": "no rule in group \"*\" matches /weak"
+    },
+    {
+      "ua": "ChatGPT-User",
+      "label": "ChatGPT-User",
+      "operator": "OpenAI",
+      "purpose": "user",
+      "impact": "Live fetch triggered by a person. OpenAI says robots.txt \"may not apply\".",
+      "allowed": true,
+      "reason": "no rule in group \"*\" matches /weak"
+    },
+    {
+      "ua": "ClaudeBot",
+      "label": "ClaudeBot",
+      "operator": "Anthropic",
+      "purpose": "training",
+      "impact": "Anthropic training crawl.",
+      "allowed": true,
+      "reason": "no rule in group \"*\" matches /weak"
+    },
+    {
+      "ua": "Claude-SearchBot",
+      "label": "Claude-SearchBot",
+      "operator": "Anthropic",
+      "purpose": "search",
+      "impact": "Anthropic search-style crawling for citations.",
+      "allowed": true,
+      "reason": "no rule in group \"*\" matches /weak"
+    },
+    {
+      "ua": "PerplexityBot",
+      "label": "PerplexityBot",
+      "operator": "Perplexity",
+      "purpose": "search",
+      "impact": "Surfacing and linking sites in Perplexity answers.",
+      "allowed": true,
+      "reason": "no rule in group \"*\" matches /weak"
+    },
+    {
+      "ua": "Perplexity-User",
+      "label": "Perplexity-User",
+      "operator": "Perplexity",
+      "purpose": "user",
+      "impact": "User-triggered fetch; Perplexity says it generally ignores robots.txt.",
+      "allowed": true,
+      "reason": "no rule in group \"*\" matches /weak"
+    },
+    {
+      "ua": "CCBot",
+      "label": "CCBot",
+      "operator": "Common Crawl",
+      "purpose": "training",
+      "impact": "The corpus many models are trained on.",
+      "allowed": true,
+      "reason": "no rule in group \"*\" matches /weak"
+    },
+    {
+      "ua": "Applebot",
+      "label": "Applebot",
+      "operator": "Apple",
+      "purpose": "search",
+      "impact": "Siri, Spotlight and Safari suggestions.",
+      "allowed": true,
+      "reason": "no rule in group \"*\" matches /weak"
+    },
+    {
+      "ua": "Applebot-Extended",
+      "label": "Applebot-Extended",
+      "operator": "Apple",
+      "purpose": "training",
+      "impact": "Apple generative model training.",
+      "allowed": true,
+      "reason": "no rule in group \"*\" matches /weak"
+    },
+    {
+      "ua": "meta-externalagent",
+      "label": "meta-externalagent",
+      "operator": "Meta",
+      "purpose": "training",
+      "impact": "Meta AI training crawl.",
+      "allowed": true,
+      "reason": "no rule in group \"*\" matches /weak"
+    },
+    {
+      "ua": "Bytespider",
+      "label": "Bytespider",
+      "operator": "ByteDance",
+      "purpose": "training",
+      "impact": "ByteDance training crawl.",
+      "allowed": true,
+      "reason": "no rule in group \"*\" matches /weak"
+    }
+  ],
+  "robots": {
+    "status": 200,
+    "exists": true,
+    "sitemaps": [
+      "http://localhost:39209/sitemap.xml"
+    ],
+    "contentSignals": [],
+    "groups": [
+      {
+        "agents": [
+          "*"
+        ],
+        "rules": [
+          {
+            "type": "allow",
+            "path": "/"
+          }
+        ]
+      }
+    ]
+  },
+  "llmsTxt": {
+    "status": 200,
+    "bytes": 140,
+    "title": "Northline Heating",
+    "links": 2
+  },
+  "sitemap": {
+    "status": 200,
+    "url": "http://localhost:39209/sitemap.xml",
+    "declared": true,
+    "urlCount": 2,
+    "lastmod": "2026-12-02",
+    "isIndex": false
+  },
+  "pageType": "page",
+  "content": {
+    "title": "SEO Services",
+    "description": null,
+    "lang": "",
+    "words": 159,
+    "mainWords": 0,
+    "headings": {
+      "h1": 0,
+      "h2": 0,
+      "h3": 0,
+      "total": 0
+    },
+    "structure": {
+      "tables": 0,
+      "tableRows": 0,
+      "thCells": 0,
+      "listItems": 0,
+      "orderedLists": 0,
+      "unorderedLists": 0,
+      "blockquotes": 0,
+      "citeTags": 0,
+      "details": 0,
+      "definitionLists": 0,
+      "figures": 0,
+      "timeTags": 0,
+      "hasMain": false,
+      "hasArticle": false,
+      "hasHeader": false,
+      "hasNav": false,
+      "hasFooter": false,
+      "hasAside": false,
+      "hasAriaLabels": false,
+      "hasFigcaption": false
+    },
+    "jsonLdTypes": [],
+    "author": null,
+    "dates": {
+      "published": null,
+      "modified": null,
+      "newest": null
+    }
+  },
+  "signals": {
+    "stats": 1,
+    "statsPer500": 3.1,
+    "citations": 0,
+    "authoritativeCitations": 0,
+    "quotes": 0,
+    "questionHeadings": 0,
+    "tables": 0,
+    "lists": 0,
+    "citationReadyPassages": 0,
+    "chunkScore": 100,
+    "avgSentenceWords": 47,
+    "firstHandSignals": 0
+  },
+  "passages": [],
+  "limits": [
+    "One page, one snapshot. Citation sets rotate: in a 2026 study only 14–29% of citations were still there ten weeks later.",
+    "We fetch as an honest generic bot. We cannot verify what Googlebot or GPTBot receive from your CDN without Search Console or server logs.",
+    "Google’s Search Console “Search generative AI” setting is per-property and not publicly visible — if a site opted out, no on-page fix helps.",
+    "No model is called anywhere in this audit. Scores are deterministic and reproducible from the same HTML."
+  ]
+}

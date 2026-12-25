@@ -1,0 +1,567 @@
+{
+  "generatedAt": "2026-12-25T08:19:48.709Z",
+  "scans": [
+    {
+      "name": "weak fixture",
+      "url": "http://localhost:39209/weak",
+      "scannedAt": "2026-12-25T08:19:48.763Z",
+      "pageType": "page",
+      "scores": {
+        "overall": 38,
+        "grade": "E",
+        "crawl": 84.8,
+        "seo": 35.9,
+        "aeo": 17.3,
+        "geo": 23.2
+      },
+      "pillars": [
+        {
+          "id": "crawl",
+          "label": "Crawl access",
+          "score": 84.8,
+          "weight": 0.2,
+          "fails": 1
+        },
+        {
+          "id": "seo",
+          "label": "SEO foundation",
+          "score": 35.9,
+          "weight": 0.3,
+          "fails": 7
+        },
+        {
+          "id": "aeo",
+          "label": "AEO — answer readiness",
+          "score": 17.3,
+          "weight": 0.22,
+          "fails": 10
+        },
+        {
+          "id": "geo",
+          "label": "GEO — generative visibility",
+          "score": 23.2,
+          "weight": 0.28,
+          "fails": 9
+        }
+      ],
+      "counts": {
+        "pass": 11,
+        "warn": 6,
+        "fail": 27,
+        "na": 0
+      },
+      "blockedCrawlers": [],
+      "signals": {
+        "stats": 1,
+        "statsPer500": 3.1,
+        "citations": 0,
+        "authoritativeCitations": 0,
+        "quotes": 0,
+        "questionHeadings": 0,
+        "tables": 0,
+        "lists": 0,
+        "citationReadyPassages": 0,
+        "chunkScore": 100,
+        "avgSentenceWords": 47,
+        "firstHandSignals": 0
+      },
+      "content": {
+        "words": 159,
+        "headings": {
+          "h1": 0,
+          "h2": 0,
+          "h3": 0,
+          "total": 0
+        },
+        "author": null,
+        "dates": {
+          "published": null,
+          "modified": null,
+          "newest": null
+        },
+        "jsonLdTypes": []
+      },
+      "topFixes": [
+        {
+          "id": "question-headings",
+          "label": "Headings are phrased as the questions people ask",
+          "pointsLost": 10.8,
+          "fix": "Rewrite section headings as the question a person types (“How much does X cost?”), then answer it in the first sentence underneath. Matched pairs: a question as H2 ≈ 1.4× citation odds."
+        },
+        {
+          "id": "extractable-passages",
+          "label": "Passages are citation-ready",
+          "pointsLost": 10.8,
+          "fix": "Write some sentences that survive being lifted out: name the subject instead of “it”, keep them under 25 words, and put the number in the sentence rather than in a table far above."
+        },
+        {
+          "id": "citations",
+          "label": "Claims are attributed to sources",
+          "pointsLost": 10.8,
+          "fix": "Link the claim to the thing that made it: the study, the dataset, the price list. A citable page cites; that is what makes its own sentences quotable."
+        },
+        {
+          "id": "freshness",
+          "label": "Visible dates and recent updates",
+          "pointsLost": 10.8,
+          "fix": "Show “Updated 12 March 2026” on the page and in dateModified, and put the year in the title when it is honestly current. A stale year in the title measured 0.7× — it works against you."
+        }
+      ],
+      "file": "fixture-weak"
+    },
+    {
+      "name": "strong fixture",
+      "url": "http://localhost:39209/strong",
+      "scannedAt": "2026-12-25T08:19:48.789Z",
+      "pageType": "article",
+      "scores": {
+        "overall": 93.7,
+        "grade": "A",
+        "crawl": 94.7,
+        "seo": 92.4,
+        "aeo": 100,
+        "geo": 89.3
+      },
+      "pillars": [
+        {
+          "id": "crawl",
+          "label": "Crawl access",
+          "score": 94.7,
+          "weight": 0.2,
+          "fails": 1
+        },
+        {
+          "id": "seo",
+          "label": "SEO foundation",
+          "score": 92.4,
+          "weight": 0.3,
+          "fails": 0
+        },
+        {
+          "id": "aeo",
+          "label": "AEO — answer readiness",
+          "score": 100,
+          "weight": 0.22,
+          "fails": 0
+        },
+        {
+          "id": "geo",
+          "label": "GEO — generative visibility",
+          "score": 89.3,
+          "weight": 0.28,
+          "fails": 0
+        }
+      ],
+      "counts": {
+        "pass": 38,
+        "warn": 6,
+        "fail": 1,
+        "na": 0
+      },
+      "blockedCrawlers": [],
+      "signals": {
+        "stats": 82,
+        "statsPer500": 62.3,
+        "citations": 2,
+        "authoritativeCitations": 0,
+        "quotes": 2,
+        "questionHeadings": 8,
+        "tables": 1,
+        "lists": 8,
+        "citationReadyPassages": 6,
+        "chunkScore": 75,
+        "avgSentenceWords": 15,
+        "firstHandSignals": 5
+      },
+      "content": {
+        "words": 658,
+        "headings": {
+          "h1": 1,
+          "h2": 9,
+          "h3": 3,
+          "total": 13
+        },
+        "author": "Priya Raman",
+        "dates": {
+          "published": "2026-09-14",
+          "modified": "2026-12-02",
+          "newest": {
+            "raw": "2026-12-02",
+            "ageDays": 23
+          }
+        },
+        "jsonLdTypes": [
+          "article",
+          "person",
+          "organization",
+          "faqpage",
+          "question"
+        ]
+      },
+      "topFixes": [
+        {
+          "id": "citations",
+          "label": "Claims are attributed to sources",
+          "pointsLost": 6.6,
+          "fix": "Link the claim to the thing that made it: the study, the dataset, the price list. A citable page cites; that is what makes its own sentences quotable."
+        },
+        {
+          "id": "https-hsts",
+          "label": "HTTPS with HSTS",
+          "pointsLost": 4,
+          "fix": "Serve over HTTPS."
+        },
+        {
+          "id": "internal-links",
+          "label": "Internal links with descriptive anchors",
+          "pointsLost": 3.2,
+          "fix": "Link related pages by name (“pricing”, “the 2026 benchmark”), not “click here”. Internal links are how both crawlers and query fan-out find the rest of the topic."
+        },
+        {
+          "id": "title",
+          "label": "Title tag is present, specific and the right length",
+          "pointsLost": 3,
+          "fix": "Write a title that names the thing and the qualifier a person would type — 50–60 characters. Cited pages’ titles match the prompt far more closely than uncited ones (Ahrefs: 0.602 vs 0.484 similarity)."
+        }
+      ],
+      "file": "fixture-strong"
+    },
+    {
+      "name": "https://github.com/",
+      "url": "https://github.com/",
+      "scannedAt": "2026-12-25T08:19:49.335Z",
+      "pageType": "homepage",
+      "scores": {
+        "overall": 75.6,
+        "grade": "C",
+        "crawl": 100,
+        "seo": 74,
+        "aeo": 51.7,
+        "geo": 78.8
+      },
+      "pillars": [
+        {
+          "id": "crawl",
+          "label": "Crawl access",
+          "score": 100,
+          "weight": 0.2,
+          "fails": 0
+        },
+        {
+          "id": "seo",
+          "label": "SEO foundation",
+          "score": 74,
+          "weight": 0.3,
+          "fails": 2
+        },
+        {
+          "id": "aeo",
+          "label": "AEO — answer readiness",
+          "score": 51.7,
+          "weight": 0.22,
+          "fails": 2
+        },
+        {
+          "id": "geo",
+          "label": "GEO — generative visibility",
+          "score": 78.8,
+          "weight": 0.28,
+          "fails": 1
+        }
+      ],
+      "counts": {
+        "pass": 23,
+        "warn": 10,
+        "fail": 5,
+        "na": 7
+      },
+      "blockedCrawlers": [
+        "Bytespider"
+      ],
+      "signals": {
+        "stats": 54,
+        "statsPer500": 24.4,
+        "citations": 27,
+        "authoritativeCitations": 0,
+        "quotes": 5,
+        "questionHeadings": 1,
+        "tables": 0,
+        "lists": 133,
+        "citationReadyPassages": 0,
+        "chunkScore": 100,
+        "avgSentenceWords": 8,
+        "firstHandSignals": 0
+      },
+      "content": {
+        "words": 1106,
+        "headings": {
+          "h1": 1,
+          "h2": 13,
+          "h3": 15,
+          "total": 29
+        },
+        "author": null,
+        "dates": {
+          "published": null,
+          "modified": null,
+          "newest": {
+            "raw": "2026",
+            "ageDays": 358
+          }
+        },
+        "jsonLdTypes": []
+      },
+      "topFixes": [
+        {
+          "id": "answer-first",
+          "label": "The answer appears in the first paragraph",
+          "pointsLost": 10.8,
+          "fix": "Answer the heading in the first 40–60 words, then elaborate. Engines quote leading sentences; 44.2% of sampled LLM citations come from the first 30% of a page."
+        },
+        {
+          "id": "structured-data",
+          "label": "Structured data describes the page",
+          "pointsLost": 8.5,
+          "fix": "Add Article (or Product/Service) plus Person for the author and Organization for the publisher. Google says there is no AI-specific schema — this one earns rich results and disambiguates the entity."
+        },
+        {
+          "id": "summary-block",
+          "label": "A summary or TL;DR near the top",
+          "pointsLost": 6.4,
+          "fix": "Add three bullets or two sentences under the H1 that state the conclusion. Summary boxes correlate with ~20% more citations between sites."
+        },
+        {
+          "id": "entity",
+          "label": "The publisher entity is unambiguous",
+          "pointsLost": 6.4,
+          "fix": "Declare the publisher with sameAs links to the profiles that already describe it (Wikipedia, LinkedIn, Crunchbase, GitHub). Models resolve names to entities; ambiguity is how the wrong brand gets cited."
+        }
+      ],
+      "file": "github-com"
+    },
+    {
+      "name": "https://pypi.org/project/requests/",
+      "url": "https://pypi.org/project/requests/",
+      "scannedAt": "2026-12-25T08:19:49.461Z",
+      "pageType": "article",
+      "scores": {
+        "overall": 73.1,
+        "grade": "C",
+        "crawl": 100,
+        "seo": 70.9,
+        "aeo": 58.3,
+        "geo": 68
+      },
+      "pillars": [
+        {
+          "id": "crawl",
+          "label": "Crawl access",
+          "score": 100,
+          "weight": 0.2,
+          "fails": 0
+        },
+        {
+          "id": "seo",
+          "label": "SEO foundation",
+          "score": 70.9,
+          "weight": 0.3,
+          "fails": 2
+        },
+        {
+          "id": "aeo",
+          "label": "AEO — answer readiness",
+          "score": 58.3,
+          "weight": 0.22,
+          "fails": 3
+        },
+        {
+          "id": "geo",
+          "label": "GEO — generative visibility",
+          "score": 68,
+          "weight": 0.28,
+          "fails": 4
+        }
+      ],
+      "counts": {
+        "pass": 27,
+        "warn": 8,
+        "fail": 9,
+        "na": 0
+      },
+      "blockedCrawlers": [],
+      "signals": {
+        "stats": 980,
+        "statsPer500": 159.7,
+        "citations": 92,
+        "authoritativeCitations": 44,
+        "quotes": 7,
+        "questionHeadings": 0,
+        "tables": 4,
+        "lists": 138,
+        "citationReadyPassages": 1,
+        "chunkScore": 100,
+        "avgSentenceWords": 9,
+        "firstHandSignals": 0
+      },
+      "content": {
+        "words": 3066,
+        "headings": {
+          "h1": 2,
+          "h2": 33,
+          "h3": 171,
+          "total": 223
+        },
+        "author": null,
+        "dates": {
+          "published": null,
+          "modified": null,
+          "newest": {
+            "raw": "2026-05-14T19:25:26+0000",
+            "ageDays": 225
+          }
+        },
+        "jsonLdTypes": []
+      },
+      "topFixes": [
+        {
+          "id": "answer-first",
+          "label": "The answer appears in the first paragraph",
+          "pointsLost": 10.8,
+          "fix": "Answer the heading in the first 40–60 words, then elaborate. Engines quote leading sentences; 44.2% of sampled LLM citations come from the first 30% of a page."
+        },
+        {
+          "id": "question-headings",
+          "label": "Headings are phrased as the questions people ask",
+          "pointsLost": 10.8,
+          "fix": "Rewrite section headings as the question a person types (“How much does X cost?”), then answer it in the first sentence underneath. Matched pairs: a question as H2 ≈ 1.4× citation odds."
+        },
+        {
+          "id": "author",
+          "label": "A named author with credentials",
+          "pointsLost": 10.2,
+          "fix": "Add a named author with a role, a two-line bio and links to their other work. Matched pairs: an author box with a photo ≈1.4× citation odds; in a 2026 matched study, listed credentials were cited 71% of the time against 18% for anonymised pages."
+        },
+        {
+          "id": "structured-data",
+          "label": "Structured data describes the page",
+          "pointsLost": 8.5,
+          "fix": "Add Article (or Product/Service) plus Person for the author and Organization for the publisher. Google says there is no AI-specific schema — this one earns rich results and disambiguates the entity."
+        }
+      ],
+      "file": "pypi-org-project-requests"
+    },
+    {
+      "name": "https://github.com/pricing",
+      "url": "https://github.com/pricing",
+      "scannedAt": "2026-12-25T08:19:49.829Z",
+      "pageType": "article",
+      "scores": {
+        "overall": 72.9,
+        "grade": "C",
+        "crawl": 100,
+        "seo": 83.8,
+        "aeo": 51.1,
+        "geo": 58.9
+      },
+      "pillars": [
+        {
+          "id": "crawl",
+          "label": "Crawl access",
+          "score": 100,
+          "weight": 0.2,
+          "fails": 0
+        },
+        {
+          "id": "seo",
+          "label": "SEO foundation",
+          "score": 83.8,
+          "weight": 0.3,
+          "fails": 1
+        },
+        {
+          "id": "aeo",
+          "label": "AEO — answer readiness",
+          "score": 51.1,
+          "weight": 0.22,
+          "fails": 4
+        },
+        {
+          "id": "geo",
+          "label": "GEO — generative visibility",
+          "score": 58.9,
+          "weight": 0.28,
+          "fails": 4
+        }
+      ],
+      "counts": {
+        "pass": 29,
+        "warn": 6,
+        "fail": 9,
+        "na": 0
+      },
+      "blockedCrawlers": [
+        "Bytespider"
+      ],
+      "signals": {
+        "stats": 47,
+        "statsPer500": 7.8,
+        "citations": 30,
+        "authoritativeCitations": 0,
+        "quotes": 0,
+        "questionHeadings": 0,
+        "tables": 0,
+        "lists": 155,
+        "citationReadyPassages": 3,
+        "chunkScore": 100,
+        "avgSentenceWords": 12,
+        "firstHandSignals": 0
+      },
+      "content": {
+        "words": 2997,
+        "headings": {
+          "h1": 1,
+          "h2": 10,
+          "h3": 28,
+          "total": 42
+        },
+        "author": null,
+        "dates": {
+          "published": null,
+          "modified": null,
+          "newest": {
+            "raw": "2026",
+            "ageDays": 358
+          }
+        },
+        "jsonLdTypes": []
+      },
+      "topFixes": [
+        {
+          "id": "answer-first",
+          "label": "The answer appears in the first paragraph",
+          "pointsLost": 10.8,
+          "fix": "Answer the heading in the first 40–60 words, then elaborate. Engines quote leading sentences; 44.2% of sampled LLM citations come from the first 30% of a page."
+        },
+        {
+          "id": "question-headings",
+          "label": "Headings are phrased as the questions people ask",
+          "pointsLost": 10.8,
+          "fix": "Rewrite section headings as the question a person types (“How much does X cost?”), then answer it in the first sentence underneath. Matched pairs: a question as H2 ≈ 1.4× citation odds."
+        },
+        {
+          "id": "author",
+          "label": "A named author with credentials",
+          "pointsLost": 10.2,
+          "fix": "Add a named author with a role, a two-line bio and links to their other work. Matched pairs: an author box with a photo ≈1.4× citation odds; in a 2026 matched study, listed credentials were cited 71% of the time against 18% for anonymised pages."
+        },
+        {
+          "id": "tables",
+          "label": "A real table is used for comparisons",
+          "pointsLost": 9.5,
+          "fix": "If the page compares two or more things, put the comparison in a <table> with a header row. It is one of the strongest structural signals in matched-pair data (≈1.5×; +69% odds in one 2026 study)."
+        }
+      ],
+      "file": "github-com-pricing"
+    }
+  ]
+}

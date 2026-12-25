@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SEO, AEO and GEO: what the research actually shows — AEO Checker</title>
+<meta name="description" content="A research note on how search became generative: Google's own documentation, the Stanford citation audit, the GEO paper from KDD 2024, and the 2026 replication wave — including the places where the studies contradict each other.">
+<meta name="author" content="Zerah Labs">
+<link rel="canonical" href="https://aeo-checker.workers.dev/research">
+<meta property="og:type" content="article">
+<meta property="og:title" content="SEO, AEO and GEO: what the research actually shows">
+<meta property="og:description" content="Google's documentation, Stanford's citation audit, the GEO paper, and seven 2026 studies that disagree with each other.">
+<meta property="og:site_name" content="AEO Checker">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/favicon.svg">
+<link rel="stylesheet" href="/assets/app.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "SEO, AEO and GEO: what the research actually shows",
+      "description": "A research note on generative search: Google's documentation, Stanford's verifiability audit, the GEO paper, and the 2026 replication wave.",
+      "datePublished": "2026-12-20",
+      "dateModified": "2026-12-25",
+      "inLanguage": "en",
+      "author": { "@type": "Organization", "name": "Zerah Labs", "url": "https://github.com/zerahlabs/aeo-checker" },
+      "publisher": { "@type": "Organization", "name": "Zerah Labs" },
+      "about": ["Search engine optimization", "Generative engine optimization", "Answer engine optimization", "Retrieval-augmented generation"]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is GEO different from SEO?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Partly. Retrieval still gates everything: a page that cannot be retrieved cannot be cited, which is classic SEO. GEO adds the part that classic SEO never measured — whether a page's individual passages are worth quoting once retrieved. The GEO paper measured that share-of-answer effect and found evidence density (quotations, statistics, citations) moved it by 30–40%." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Google use llms.txt?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Google's generative AI guidance says Search does not use AI text files, and that publishing an llms.txt will neither harm nor help rankings. Ahrefs measured 137,210 domains in 2026 and found 28% publish one and 97% of those files received no requests at all." }
+        },
+        {
+          "@type": "Question",
+          "name": "Which single change has the strongest evidence behind it?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Adding quotations from named people. In the GEO paper, quotation addition produced the largest single gain in position-adjusted visibility (+40.9%). In matched-pair industry studies, a current year in the title and a visible update date have the largest odds ratios, and both are cheap." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="brand-mark">A</span><b>AEO</b><span>Checker</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/">Audit</a>
+      <a href="/research" aria-current="page">Research</a>
+      <a href="/case-study">Case study</a>
+      <a href="/methodology">Method</a>
+      <a class="nav-cta" href="https://github.com/zerahlabs/aeo-checker">Source</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Research note · updated 25 December 2026</p>
+      <h1>Search got a second job. The research is still catching up.</h1>
+      <p class="lede">
+        For twenty-five years the question was: <em>does the page rank?</em> Now there is a second question —
+        <em>does the model quote it?</em> — and a growing pile of peer-reviewed and industry evidence about the
+        second one, much of it contradictory. This note reads the primary sources: what Google actually
+        documents, what Stanford measured, what the GEO paper found, and where seven studies from 2026
+        disagree with each other.
+      </p>
+      <div class="pill-row">
+        <span class="chip">14 primary sources</span>
+        <span class="chip">5 studies with conflicting results</span>
+        <span class="chip">no vendor claims taken at face value</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap with-toc">
+    <aside class="toc" aria-label="Contents">
+      <p class="tiny mono faint" style="text-transform:uppercase;letter-spacing:.12em;margin:2.4rem 0 .6rem">Contents</p>
+      <ol>
+        <li><a href="#three-acronyms">Three acronyms</a></li>
+        <li><a href="#what-changed">What actually changed</a></li>
+        <li><a href="#google">What Google says</a></li>
+        <li><a href="#stanford">Stanford: citation ≠ support</a></li>
+        <li><a href="#geo-paper">The GEO paper</a></li>
+        <li><a href="#replication">The 2026 replication wave</a></li>
+        <li><a href="#disagreement">Where they disagree</a></li>
+        <li><a href="#survives">What survives</a></li>
+        <li><a href="#ignore">What to ignore</a></li>
+        <li><a href="#measure">How to measure it</a></li>
+        <li><a href="#references">References</a></li>
+      </ol>
+    </aside>
+
+    <article class="prose">
+      <h2 id="three-acronyms">1. Three acronyms, and the one that has a paper</h2>
+      <p>
+        <strong>SEO</strong> is the practice of being retrieved and ranked. <strong>AEO</strong> — answer engine
+        optimization — is the practice of being <em>extracted</em>: the snippet, the People Also Ask box, the voice
+        answer, the AI summary. It came out of agency decks rather than a journal, which is why definitions vary.
+        <strong>GEO</strong> — generative engine optimization — does have a paper, and the paper is unusually
+        specific about what it means.
+      </p>
+      <p>
+        <em>GEO: Generative Engine Optimization</em> was posted to arXiv on 16 November 2023 by Pranjal Aggarwal
+        (IIT Delhi), Vishvak Murahari, Karthik Narasimhan and Ameet Deshpande (Princeton), Tanmay Rajpurohit and
+        Ashwin Kalyan (Allen Institute for AI), and published at KDD 2024. It defines a generative engine as four
+        steps, and the definition is the most useful thing in the paper: the query is rewritten into sub-queries;
+        sources are retrieved; each source is summarised; an answer is written with inline citations. Visibility is
+        then the share of that answer attributable to your page, weighted by where in the answer it appears.
+      </p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Practice</th><th>Unit of success</th><th>Measured by</th><th>Strongest source</th></tr></thead>
+          <tbody>
+            <tr><td>SEO</td><td>A ranking position</td><td>Impressions, position, clicks</td><td>Google Search Central documentation</td></tr>
+            <tr><td>AEO</td><td>An extracted answer</td><td>Snippet ownership, answer inclusion</td><td>Google’s snippet and AI-feature docs; matched-pair studies</td></tr>
+            <tr><td>GEO</td><td>A share of a synthesised answer</td><td>Position-adjusted word count, citation presence</td><td>Aggarwal et al., KDD 2024; 2026 replications</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="sign">Note the Units column. All three are measured differently, which is why the three literatures talk past each other.</p>
+
+      <h2 id="what-changed">2. What actually changed, in numbers</h2>
+      <p>
+        The clearest behavioural evidence does not come from an SEO vendor. It comes from Pew Research Center,
+        which tracked the consenting browsing of 900 US adults through 68,879 Google searches in March 2025 and
+        re-ran each query to see whether an AI summary appeared.
+      </p>
+      <div class="callout-grid">
+        <div class="callout"><div class="k">8% vs 15%</div><h4>Clicks fall by half</h4><p>Visits that clicked a traditional result when an AI summary was present, against visits without one.</p></div>
+        <div class="callout"><div class="k">1%</div><h4>Clicks inside the summary</h4><p>How often a visit clicked a link cited <em>inside</em> the AI summary itself.</p></div>
+        <div class="callout"><div class="k">18%</div><h4>Queries with a summary</h4><p>Rising to 60% for who/what/when/why questions and 53% for queries of ten words or more.</p></div>
+        <div class="callout"><div class="k">26% vs 16%</div><h4>Sessions that end there</h4><p>Browsing stopped after the results page, with a summary versus without.</p></div>
+      </div>
+      <p>
+        Google disputes the framing — “this study uses a flawed methodology and skewed queryset that is not
+        representative of Search traffic,” a spokesperson told Search Engine Land — and the study is
+        associational: queries that trigger summaries are longer and more question-shaped by construction. But
+        the direction matches Google’s own reporting of AI Overviews “driving over 10% more queries” for the query
+        types that show them, and the structural point stands regardless: <strong>when the answer is on the results
+        page, fewer people leave it.</strong>
+      </p>
+      <p>
+        The supply side matters too. Cloudflare measures a <em>crawl-to-refer</em> ratio — HTML pages fetched per
+        visit sent back. In data covering January–July 2025, training made up 79% of AI bot activity, search 17%
+        and user-triggered fetches 3.2%. Anthropic crawled roughly 38,000 pages per referred visit in July 2025;
+        OpenAI about 1,091; Google about 5. By Q3 2026 the Anthropic figure had fallen to roughly 988:1 and
+        OpenAI to 309:1, still two orders of magnitude worse than Google’s ~4.9:1. The ratios are noisy and the
+        methodology has been criticised — native apps strip the referrer, so the true ratios are better than
+        published — but the asymmetry is the point: <strong>most AI crawler traffic is not looking for something to
+        cite you for.</strong>
+      </p>
+
+      <h2 id="google">3. What Google says, in its own words</h2>
+      <p>
+        Google has been unusually explicit, and unusually repetitive: there is no separate playbook. Two
+        documents carry the position. <em>AI features and your website</em> went live in May 2025, was last
+        updated 10 December 2025, and was retired on 2 December 2026, redirected to its successor,
+        <em>Optimizing your website for generative AI features on Google Search</em> (first published 15 May 2026,
+        last updated 10 July 2026).
+      </p>
+      <blockquote>
+        “There are no additional requirements to appear in AI Overviews or AI Mode, nor other special
+        optimizations necessary.”
+        <cite>Google Search Central, AI features and your website</cite>
+      </blockquote>
+      <p>Eligibility comes down to three conditions, and only the third is new:</p>
+      <ol>
+        <li>The page is <strong>indexed</strong>.</li>
+        <li>The page is <strong>eligible to show with a snippet</strong> — no <code>nosnippet</code>, no
+          <code>max-snippet:0</code>, no <code>data-nosnippet</code> over the part you want quoted.</li>
+        <li>The site is <strong>included in Search Console’s generative AI control</strong>. Include is the
+          default; the control reached all properties worldwide on 31 August 2026; Exclude takes effect in one to
+          two days and removes your links and content from AI Overviews, AI Mode and Discover’s AI features.</li>
+      </ol>
+      <p>
+        Google also explains how the answers are assembled: AI Overviews and AI Mode “may use a ‘query fan-out’
+        technique — issuing multiple related searches across subtopics and data sources”, defined elsewhere as “a
+        set of concurrent, related queries generated by the model to request more information”. Their own example:
+        <em>how to fix a lawn that’s full of weeds</em> fans out into <em>best herbicides for lawns</em>,
+        <em>remove weeds without chemicals</em> and <em>how to prevent weeds in lawn</em>. That single paragraph is
+        the strongest argument for structuring a page around sub-questions, and it is Google’s, not an agency’s.
+      </p>
+      <h3>What Google says you do not need</h3>
+      <p>
+        The guide contains a section on myths, and it is the most quotable part of the whole literature because it
+        is the only place a platform tells you to stop buying something.
+      </p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Tactic</th><th>Google’s position</th><th>Consequence for this tool</th></tr></thead>
+          <tbody>
+            <tr><td>llms.txt and other “AI text files”</td><td>“You don’t need to create new machine readable files, AI text files, markup, or Markdown … as Google Search itself doesn’t use them.” Publishing one “will neither harm nor help”.</td><td>Reported, worth 2 points out of ~100.</td></tr>
+            <tr><td>AI-specific schema</td><td>“Structured data isn’t required for generative AI search, and there’s no special schema.org markup you need to add.”</td><td>Article/Organization/Person markup is scored for rich results and entity clarity, not as an “AI factor”.</td></tr>
+            <tr><td>Chunking content into small pieces</td><td>“There’s no requirement to break your content into tiny pieces for AI to better understand it”, and “no ideal page length”.</td><td>We measure whether passages read well out of context — not whether they hit a token count.</td></tr>
+            <tr><td>Writing a variant for every long-tail query</td><td>“AI systems can understand synonyms and general meanings.” Doing it to manipulate rankings or AI responses violates the <em>scaled content abuse</em> policy.</td><td>Not rewarded anywhere in the model.</td></tr>
+            <tr><td>Inauthentic brand mentions</td><td>“Seeking inauthentic ‘mentions’ across the web isn’t as helpful as it might seem.”</td><td>Out of scope, and the tool says so.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        The two levers Google does hand you are unglamorous. <code>robots.txt</code> for Googlebot is the control
+        for Search — AI Overviews included, because they are part of Search. <code>Google-Extended</code> is a
+        different token that governs Gemini training and grounding and, in Google’s words, “does not impact a
+        site’s inclusion in Google Search”. Blocking one does nothing to the other. Almost every mistaken AI-SEO
+        decision we see begins with confusing those two.
+      </p>
+      <div class="note">
+        <b>Also gone:</b> FAQ rich results stopped appearing in Google Search on 7 May 2026. FAQPage markup is no
+        longer a route to a rich result in Google — it remains a machine-readable Q&amp;A structure that several
+        engines parse, which is why this tool scores it as an AEO signal and says plainly that the rich result no
+        longer exists.
+      </div>
+
+      <h2 id="stanford">4. Stanford: the citation does not always support the sentence</h2>
+      <p>
+        The most useful piece of research for anyone who wants to be quoted is not about ranking at all.
+        <em>Evaluating Verifiability in Generative Search Engines</em> (Liu, Zhang &amp; Liang, Stanford, Findings
+        of EMNLP 2023) sent 1,450 queries through four commercial engines — Bing Chat, NeevaAI, perplexity.ai and
+        YouChat — and had 34 annotators check every generated statement against the page it cited.
+      </p>
+      <div class="callout-grid">
+        <div class="callout"><div class="k">51.5%</div><h4>Citation recall</h4><p>Share of generated sentences that were fully supported by the citation attached to them.</p></div>
+        <div class="callout"><div class="k">74.5%</div><h4>Citation precision</h4><p>Share of citations that actually supported their sentence — roughly one in four did not.</p></div>
+        <div class="callout"><div class="k">r = −0.96</div><h4>The uncomfortable correlation</h4><p>Citation precision ran inversely with perceived utility. The answers users liked most were the least verifiable.</p></div>
+      </div>
+      <p>
+        Read as a publisher, this is a specification. An engine can only attach a sentence to a source it can
+        defend, so the passage it will lift is the one that says something specific and self-contained, with the
+        attribution already inside it. Vague, pronoun-heavy prose can be summarised but not safely cited. The
+        authors are careful about their own limit — “verifiability is not factuality” — and two of the four
+        engines they tested no longer exist, so the exact percentages are a 2023 snapshot, not a current rate.
+        The mechanism, though, is structural.
+      </p>
+
+      <h2 id="geo-paper">5. The GEO paper: what it measured, and what it did not</h2>
+      <p>
+        The GEO paper is the most cited and most over-read study in this field. Its method: take 10,000 queries
+        (GEO-bench), fetch the top five Google results for each, generate an answer with GPT-3.5-turbo over those
+        five sources, then rewrite <em>one</em> source with a single transformation and measure how much of the
+        answer changed. Visibility is measured two ways: position-adjusted word count (PAWC), where all citations
+        in an answer sum to 1, and a model-graded “subjective impression”.
+      </p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Method</th><th>PAWC</th><th>Δ vs baseline</th><th>Subjective impression</th><th>What it does</th></tr></thead>
+          <tbody>
+            <tr><td>Quotation addition</td><td class="num">27.2</td><td class="num">+40.9%</td><td class="num">24.7 (+28.0%)</td><td>Adds quotes from credible sources</td></tr>
+            <tr><td>Statistics addition</td><td class="num">25.2</td><td class="num">+30.6%</td><td class="num">23.7 (+22.8%)</td><td>Replaces qualitative claims with numbers</td></tr>
+            <tr><td>Fluency optimization</td><td class="num">24.7</td><td class="num">+28.0%</td><td class="num">21.9 (+13.5%)</td><td>Improves readability and flow</td></tr>
+            <tr><td>Cite sources</td><td class="num">24.6</td><td class="num">+27.5%</td><td class="num">21.9 (+13.5%)</td><td>Adds inline citations</td></tr>
+            <tr><td>Technical terms</td><td class="num">22.7</td><td class="num">+17.6%</td><td class="num">21.4 (+10.9%)</td><td>Adds domain vocabulary</td></tr>
+            <tr><td>Easy to understand</td><td class="num">22.0</td><td class="num">+14.0%</td><td class="num">20.5 (+6.2%)</td><td>Simplifies language</td></tr>
+            <tr><td>Authoritative tone</td><td class="num">21.3</td><td class="num">+10.4%</td><td class="num">22.9 (+18.7%)</td><td>More confident phrasing</td></tr>
+            <tr><td>Unique words</td><td class="num">20.5</td><td class="num">+6.2%</td><td class="num">20.4 (+5.7%)</td><td>Rarer vocabulary</td></tr>
+            <tr><td>Keyword stuffing</td><td class="num">17.7</td><td class="num">−8.3%</td><td class="num">20.2 (+4.7%)</td><td>Repeats query terms</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="sign">Baseline PAWC 19.3. Combos: fluency + statistics beat any single method by more than 5.5% on a 200-query subset.</p>
+      <p>
+        Three findings matter more than the headline “up to 40%”. First, the three best methods are not stylistic
+        tricks — they are <strong>evidence</strong>: a quote, a figure, a citation. Second, keyword stuffing was
+        the only method that scored below doing nothing, which is a rare experimental confirmation of something
+        everyone claims. Third, and least quoted: when the researchers optimised <em>every</em> competing source
+        at once, the page ranked fifth in Google gained <strong>115%</strong> visibility from adding citations,
+        while the page ranked first <em>lost</em> 30%. Share of answer is relative, so a well-evidenced page can
+        out-quote a better-ranked one.
+      </p>
+      <blockquote>
+        “While we rigorously test our proposed methods on two generative engines, including a publicly available
+        one, methods may need to adapt over time as GEs evolve.”
+        <cite>Aggarwal et al., GEO, KDD 2024</cite>
+      </blockquote>
+      <p>
+        The caveats are real and the paper states them: the engine was simulated on GPT-3.5-turbo over five
+        Google results; it measured inclusion in an answer, never clicks, traffic or revenue; efficacy varied by
+        domain; and the subjects were GPT-3.5-generated answers, not today’s models. Anyone quoting “40%” as an
+        expected outcome for a business is quoting a ceiling from a two-year-old simulation.
+      </p>
+
+      <h2 id="replication">6. The 2026 replication wave — and it disagrees with itself</h2>
+      <p>
+        In 2026 the industry ran the same experiment at scale with real engines and real pages. Five studies are
+        worth knowing, and they do not say the same things.
+      </p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Study</th><th>Scale</th><th>Headline finding</th><th>What it is good for</th></tr></thead>
+          <tbody>
+            <tr><td><b>SISTRIX</b>, matched pairs, Q2 2026</td><td>96,418 URLs, 17,380 domains, 43 features</td><td>Table with a header row and 10+ bullets ≈1.5×; question as H2 ≈1.4×; TL;DR ≈1.3×; author box with photo ≈1.4×; visible “last updated” ≈1.3×; <b>current year in title ≈2.7×</b>, stale year 0.7×</td><td>Structural and freshness signals, controlled per domain</td></tr>
+            <tr><td><b>AirOps</b>, “From Retrieved to Cited”</td><td>7,500 prompts, 217,508 retrieved pages, 25 signals</td><td>Only ~15% of retrieved pages get cited at all; 5–7 statistics +20.3% on awareness pages, 3 tables +25.7% on comparison pages; short sentences help</td><td>Separating retrieval from selection</td></tr>
+            <tr><td><b>University of Toronto</b> (Chen &amp; Koudas)</td><td>158,099 answers, 468,037 citations, 3 engines</td><td>Retrieval rank dominates; best-paragraph match +15.5% per SD, title match +14.1%; length, headings, lists, tables flat <em>within a site</em>; only 14–29% of citations survive ten weeks</td><td>Humility: most of the variance is retrieval, not page craft</td></tr>
+            <tr><td><b>Ahrefs</b> internal tests</td><td>1.4M prompts; 17M citation dates; 1,885 pages vs 4,000 controls</td><td>Word count ↔ AI Overview citation r = 0.04; schema A/B: +2.4%, +2.2%, −4.6% — indistinguishable from zero; cited pages 25.7% fresher; llms.txt read by nobody (97% of 137,210 domains got zero requests)</td><td>Killing things people sell</td></tr>
+            <tr><td><b>TJ Digital</b>, Oct 2026</td><td>193,507 answers, 943,673 citations</td><td>Year in title &gt;2× odds of citation; updated within 12 months +88%; table +69%, FAQ +26%, list +22%; AI Overviews cite 85–92% of the pages they retrieve, ChatGPT ~27%</td><td>Direction of effect, with domain authority controlled</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="disagreement">7. Where the studies disagree — and how to read that</h2>
+      <p>
+        If you read only vendor blogs you would conclude that everything matters and it all matters a lot. The
+        literature is messier. Three genuine conflicts:
+      </p>
+      <h3>Schema markup: null or strong?</h3>
+      <p>
+        Ahrefs ran the closest thing to a controlled trial: 1,885 pages that added markup against 4,000 control
+        pages, measuring citations in AI Mode, ChatGPT and AI Overviews. The effects were +2.4%, +2.2% and −4.6%.
+        Meanwhile matched-pair and cross-site studies report 1.8× citation rates for Article + Person, and one
+        2026 analysis attributes 40% higher citation weighting to FAQ schema. Both can be true if markup is a
+        proxy for sites that already invest in quality — which is exactly what a between-site correlation means.
+        <strong>Our weighting reflects that:</strong> structured data earns points for rich-result eligibility and
+        entity clarity, not as an AI-citation lever.
+      </p>
+      <h3>Structure: SISTRIX says yes, Toronto says it washes out</h3>
+      <p>
+        SISTRIX found a header-row table at 1.5× and question headings at 1.4×. Toronto found that within a single
+        site, headings, lists, tables and length showed “no effect”. The reconciliation is retrieval: a
+        well-structured page is more likely to be <em>retrieved</em>, and once you hold retrieval constant,
+        structure buys much less. The strongest on-page predictor in the Toronto data was how closely the best
+        paragraph matched the query (+15.5%), with title match next (+14.1%) — which is a way of saying
+        <em>answer the question that was asked, in the words it was asked in</em>. Even the authors note that 75%
+        of the variance is not a fixed property of the page at all, because the engines re-issue their searches
+        every time.
+      </p>
+      <h3>Does anything predict survival?</h3>
+      <p>
+        One 2026 analysis of Google’s late-August AI Mode change found sources per answer fell from 16.3 to 4.3
+        and only 9.3% of previously cited pages kept their citation; on a 497-page scrape, no on-page feature
+        predicted survival. Pages in the top three kept it 46.2% of the time; pages outside the top twenty, 8.3%.
+        That is a sobering result for anyone selling on-page guarantees — and it is why this tool reports a
+        snapshot and says so.
+      </p>
+      <div class="note">
+        <b>Three rules for reading any AI-visibility study.</b> One: was retrieval held constant? If not, you are
+        measuring SEO. Two: is it matched pairs within a domain, or a comparison between sites? Between-site
+        comparisons mostly measure site quality. Three: what was the outcome — inclusion in an answer, a click, or
+        revenue? The GEO paper is inclusion. Pew is clicks. Almost nothing is revenue, and the revenue studies
+        that exist (Kaiser &amp; Schulze, <em>Marketing Science</em> 2026, 973 stores) find ChatGPT referrals
+        converting <em>worse</em> than organic search by about 13%.
+      </div>
+
+      <h2 id="survives">8. What survives all of it</h2>
+      <p>
+        Across the papers, the matched-pair studies and the controlled tests, seven things hold up — and they are
+        the spine of the audit tool.
+      </p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>What to do</th><th>Evidence</th><th>Strength</th></tr></thead>
+          <tbody>
+            <tr><td>Be crawlable and quotable by the retrieval crawlers, not just Googlebot</td><td>Vendor documentation for GPTBot/OAI-SearchBot, ClaudeBot/Claude-SearchBot, PerplexityBot; Cloudflare crawl-to-refer data</td><td>Strong</td></tr>
+            <tr><td>Answer the question in the first 40–60 words, under a heading phrased as the question</td><td>Query fan-out (Google); question-as-H2 ≈1.4× (SISTRIX); best-paragraph match +15.5%/SD (Toronto)</td><td>Strong</td></tr>
+            <tr><td>Put numbers in sentences, with the source named</td><td>Statistics +30.6% (GEO); 5–7 statistics +20.3% (AirOps)</td><td>Strong</td></tr>
+            <tr><td>Quote named people</td><td>Quotation +40.9% (GEO), the single largest effect measured</td><td>Strong</td></tr>
+            <tr><td>Show a real update date, and the current year where it is honest</td><td>Year in title 2.7× (SISTRIX), +88% for update within 12 months (TJ); cited pages 25.7% fresher (Ahrefs)</td><td>Strong</td></tr>
+            <tr><td>Name the author and the publisher entity</td><td>Author box 1.4× (SISTRIX); credentials 71% vs 18% citation (2026 matched study); sameAs entity clarity</td><td>Moderate–strong</td></tr>
+            <tr><td>Use tables for comparisons and lists for steps</td><td>Table ≈1.5× (SISTRIX), +69% (TJ); 3 tables +25.7% on comparison pages (AirOps)</td><td>Moderate</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="ignore">9. What to ignore, with sources</h2>
+      <ul>
+        <li><strong>llms.txt as a ranking play.</strong> Google says it ignores the file, and its guidance was
+          softened from “you don’t need it” to “it’s fine, it neither helps nor hurts”. Ahrefs found 28% of
+          137,210 domains publish one and 97% received zero requests in a month. Lighthouse 13.3 audits it under
+          “agentic browsing”, which is why it is in the report at all — two points, clearly labelled.</li>
+        <li><strong>Keyword stuffing.</strong> −8.3% in the GEO paper. The only method tested that lost ground.</li>
+        <li><strong>Chunk-size optimisation.</strong> Google: “There’s no requirement to break your content into
+          tiny pieces.” What matters is that a passage survives being lifted, not that it hits a token count.</li>
+        <li><strong>An “AI markup” or AI-only schema.</strong> It does not exist. Knowingly implementing one is a
+          way to make the page harder to read.</li>
+        <li><strong>Separate pages per query variant.</strong> Google names this as scaled content abuse when done
+          to manipulate rankings or AI responses.</li>
+        <li><strong>“Citations doubled my traffic.”</strong> The measured effect is on <em>inclusion</em>. Pew
+          found 1% of visits clicked a link inside an AI summary. Where AI referrals do convert well — Ahrefs
+          reports 0.5% of its visits producing 12.1% of signups — the volume is still a rounding error of search.</li>
+      </ul>
+
+      <h2 id="measure">10. How to measure any of this honestly</h2>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Signal</th><th>Where it comes from</th><th>What it does not tell you</th></tr></thead>
+          <tbody>
+            <tr><td>AI feature impressions</td><td>Search Console → Performance → Generative AI report (June 2026, worldwide 31 Aug 2026)</td><td>Impressions only — no clicks, no CTR, no queries</td></tr>
+            <tr><td>Chatbot referrals</td><td>GA4 “AI Assistant” default channel, added 13 May 2026 (referrer-based)</td><td>Google’s own AI clicks land in Organic Search; native apps lose the referrer and fall into Direct</td></tr>
+            <tr><td>Crawler behaviour</td><td>Server logs by user agent; Cloudflare Radar crawl-to-refer</td><td>Training crawls and citation crawls are pooled by platform</td></tr>
+            <tr><td>Citation share</td><td>Prompt panels (ask the engines the questions your buyers ask, weekly)</td><td>Citation sets rotate: 14–29% retention after ten weeks</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        The honest summary: AI answer surfaces are measurable at the impression layer, poorly measurable at the
+        click layer, and effectively unmeasurable at the revenue layer today. Anyone presenting a single number as
+        revenue impact is extrapolating. Track three series — AI-feature impressions, AI-assistant sessions, and
+        branded search volume — and treat the third as the leading indicator nobody attributes correctly.
+      </p>
+      <p class="mt2"><a class="btn" href="/case-study">Read the case studies →</a></p>
+
+      <h2 id="references">11. References</h2>
+      <ol class="reflist">
+        <li><b>Aggarwal, P., Murahari, V., Rajpurohit, T., Kalyan, A., Narasimhan, K., Deshpande, A.</b> “GEO: Generative Engine Optimization.” KDD 2024. <a href="https://arxiv.org/abs/2311.09735" rel="noopener">arXiv:2311.09735</a></li>
+        <li><b>Liu, N. F., Zhang, T., Liang, P.</b> “Evaluating Verifiability in Generative Search Engines.” Findings of EMNLP 2023. <a href="https://arxiv.org/abs/2304.09848" rel="noopener">arXiv:2304.09848</a></li>
+        <li><b>Kumar et al.</b> “GEO-16: a 16-pillar audit framework for AI citation.” 2025. <a href="https://arxiv.org/abs/2509.10762" rel="noopener">arXiv:2509.10762</a></li>
+        <li><b>Chen, M., Koudas, N.</b> “What Drives AI Citations? Content, Retrieval and Model Knowledge in GEO.” University of Toronto, 2026. <a href="https://arxiv.org/abs/2610.15033" rel="noopener">arXiv:2610.15033</a></li>
+        <li><b>Google Search Central.</b> “Optimizing your website for generative AI features on Google Search” (published 2026-05-15, updated 2026-07-10) and the retired “AI features and your website” (2025-12-10). <a href="https://developers.google.com/search/docs/appearance/ai-features" rel="noopener">developers.google.com</a></li>
+        <li><b>Google Search Central.</b> robots.txt specifications; meta robots and snippet controls. <a href="https://developers.google.com/search/docs/crawling-indexing/robots/intro" rel="noopener">developers.google.com</a></li>
+        <li><b>Pew Research Center.</b> “Google users are less likely to click on links when an AI summary appears in the results,” 22 July 2025. <a href="https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/" rel="noopener">pewresearch.org</a></li>
+        <li><b>Cloudflare.</b> “The crawl-to-click gap: data on AI bots, training and referrals.” <a href="https://blog.cloudflare.com/crawlers-click-ai-bots-training" rel="noopener">blog.cloudflare.com</a></li>
+        <li><b>Search Engine Land.</b> “Google’s AI Overviews are hurting clicks: Pew study,” July 2025. <a href="https://searchengineland.com/google-ai-overviews-hurting-clicks-study-459434" rel="noopener">searchengineland.com</a></li>
+        <li><b>Ahrefs.</b> AI search traffic and conversion analysis; llms.txt request study (137,210 domains); schema A/B and citation-date studies, 2025–2026. <a href="https://ahrefs.com/blog/ai-search-traffic-conversions-ahrefs/" rel="noopener">ahrefs.com</a></li>
+        <li><b>SISTRIX.</b> Matched-pair study of cited and uncited pages, 96,418 URLs / 17,380 domains, Q2 2026.</li>
+        <li><b>AirOps.</b> “From Retrieved to Cited,” 7,500 prompts and 217,508 retrieved pages, 2026.</li>
+        <li><b>TJ Digital.</b> “2026 AI Citation Study,” 193,507 answers and 943,673 citations, August–October 2026.</li>
+        <li><b>llmstxt.org</b> — the llms.txt proposal (Jeremy Howard, September 2024). <a href="https://llmstxt.org/" rel="noopener">llmstxt.org</a></li>
+      </ol>
+      <p class="sign mt2">Compiled from primary sources on 20–25 December 2026. Where a study’s sample or framing limits its conclusion, that limit is stated next to the number rather than in a footnote.</p>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <a class="brand" href="/"><span class="brand-mark">A</span><b>AEO</b><span>Checker</span></a>
+      <p class="mt1">An open-source audit tool for the AI-search era. Built as a single Cloudflare Worker.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="/research">Research note</a>
+      <a href="/case-study">Case studies</a>
+      <a href="/methodology">Method &amp; weights</a>
+      <a href="https://github.com/zerahlabs/aeo-checker">GitHub</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
